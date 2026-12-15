@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 15/12/2026 (après-midi)
+- Menu admin F4 vérifié en jeu. Le point d'apparition sur une terrasse ne fait plus arriver sous la maison.
 - Le point d'apparition du serveur marche vraiment : le jeu ramenait le joueur ailleurs après son chargement, le mod le remet au bon endroit avant d'annoncer l'arrivée aux scripts. Et `vector3` est disponible en Lua (calculs de positions et distances).
 - Scripts du jeu : `SetEntityCoords` (téléporter son personnage) et `ClearPedTasksImmediately`. Le jeu annulait parfois un téléport juste après un chargement : le mod le remet maintenant en place.
 - Scripts serveur : nouvelles fonctions `DropPlayer` (exclure un joueur), `GetNumPlayerIndices` et `GetPlayerFromIndex`.
