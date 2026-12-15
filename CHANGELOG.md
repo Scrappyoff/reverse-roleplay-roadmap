@@ -1,6 +1,8 @@
 # Nouveautés
 
 ## 15/12/2026 (après-midi)
+- En RP, seule l'histoire est bloquée maintenant : missions, repaires de gangs, braquages et contacts. Les activités (salle de sport, golf, billard…), les boutiques, les garages et les petits événements de la rue restent actifs.
+- Corrigé : une longue liste de scripts bloqués n'arrivait jamais aux joueurs, et elle pouvait même bloquer les messages suivants du serveur (chat, météo).
 - Étude complète du jeu (« Phase 0 ») : une base de connaissances d'environ 40 fiches sur le moteur, les natives, les scripts, les entités, les sauvegardes et notre propre code. Chaque info est marquée vérifiée, probable ou inconnue. Plus de code à l'aveugle.
 - Architecture choisie : Rust pour le cœur (mod, Lua, réseau, serveur, launcher) et C++ pour l'interface web et l'overlay.
 - Fini l'intro de l'histoire qui revenait en boucle : les scripts interdits sont maintenant bloqués au moment où le jeu veut les lancer, au lieu d'être arrêtés toutes les 2 secondes.
