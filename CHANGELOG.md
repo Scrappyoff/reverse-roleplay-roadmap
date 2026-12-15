@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- **Plus aucune sauvegarde automatique en RP** : le jeu essayait encore d'enregistrer une autosave 40 s après l'arrivée en ville (dans le dossier RP, jamais dans ta sauvegarde Solo) ; c'est maintenant refusé. Le launcher reconnaît aussi l'autosave d'un jeu en français. Testé en jeu.
 - **Le serveur refuse les positions impossibles** : un joueur qui enverrait une position infinie, hors carte ou une vitesse folle n'est plus relayé aux autres (ça pouvait faire planter leur jeu). Testé en jeu, rien de normal n'est refusé.
 - **Menu admin F4 réservé à l'équipe** : le serveur dit à chaque joueur ce qu'il a le droit de faire. Un joueur normal ne peut plus ouvrir le menu F4 (mode dieu, véhicules, téléport…) ; l'hôte, les admins et les modérateurs oui, selon leur rôle (par pseudo ou par licence). Celui qui héberge depuis le launcher devient hôte de son serveur tout seul. Testé en jeu.
 - **State bags écrits par le joueur** : un script côté joueur peut maintenant mettre ses propres infos dans son sac (`LocalPlayer.state:set(clé, valeur, true)`, comme FiveM), par exemple « micro allumé ». Une valeur posée par le serveur (comme le métier) ne peut pas être changée par le joueur : la triche est refusée et corrigée tout de suite. Testé en jeu.
