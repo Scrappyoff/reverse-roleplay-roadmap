@@ -70,9 +70,10 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 `░░░░░░░░░░░░░░░░░░░░`
 - ⏳ Comme QBCore ou ESX, mais écrit par nous : joueurs, personnages, argent, métiers, inventaire, base de données.
 
-## 10. Les optimisations (30 %)
-`██████░░░░░░░░░░░░░░`
-- ✅ Réglages graphiques trouvés et mis par défaut dans le launcher : image nette (DLAA), moins de saccades.
+## 10. Les optimisations (35 %)
+`███████░░░░░░░░░░░░░`
+- ✅ Réglages graphiques trouvés et mis par défaut dans le launcher : image nette (DLSS Ultra qualité), moins de saccades.
+- ✅ Chargement du monde plus rapide (4 fils de lecture au lieu de 2).
 - ⏳ Moins de travail par image pour le mod et le serveur, mesures avant/après.
 
 ---
