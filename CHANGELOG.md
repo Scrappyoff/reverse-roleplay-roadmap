@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- **Sauvegarde pour les ressources** : les scripts Lua du serveur peuvent garder des données (argent, visites, réglages…) qui restent après un redémarrage, comme les KVP de FiveM (`SetResourceKvp`, `GetResourceKvpInt`…). Chaque ressource a ses propres données, dans un fichier texte lisible à côté de `server.cfg`. La ressource d'exemple compte les visites de chaque joueur. Testé avec le serveur relancé.
 - **Licence du joueur** : chaque PC a maintenant sa propre clé, créée au premier lancement et chiffrée par Windows. Le serveur en tire une « licence » que personne ne peut voler. Les bans, la liste d'invités et les rôles (admin, modo) marchent par licence : changer de pseudo ne suffit plus pour revenir après un ban. Les scripts Lua la lisent avec `GetPlayerIdentifiers`, comme sur FiveM. Testé en jeu.
 - Serveur : des mondes séparés (comme les « routing buckets » de FiveM). Un script peut mettre un joueur dans un autre monde (instance, intérieur privé) : il ne voit plus les autres joueurs et eux ne le voient plus, jusqu'à son retour. Le chat reste commun.
 - Serveur : l'accueil des joueurs. Un script peut faire patienter un joueur avec un message, puis le laisser entrer ou le refuser avec une raison (`playerConnecting`, comme FiveM). Sans réponse en 60 s, le joueur est refusé.
