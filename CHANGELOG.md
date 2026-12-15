@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- **Manuel des scripts** : un premier guide pour écrire des ressources Lua (fonctions serveur et joueur, accueil des joueurs, données gardées, réglages, sacs d'état, rôles), livré avec le serveur.
 - **Réglages changés en direct** : `setr NOM VALEUR` dans la console du serveur (ou `SetConvarReplicated` en Lua) change un réglage chez tous les joueurs tout de suite, sans relancer. Testé en jeu.
 - **Plus aucune sauvegarde automatique en RP** : le jeu essayait encore d'enregistrer une autosave 40 s après l'arrivée en ville (dans le dossier RP, jamais dans ta sauvegarde Solo) ; c'est maintenant refusé. Le launcher reconnaît aussi l'autosave d'un jeu en français. Testé en jeu.
 - **Le serveur refuse les positions impossibles** : un joueur qui enverrait une position infinie, hors carte ou une vitesse folle n'est plus relayé aux autres (ça pouvait faire planter leur jeu). Testé en jeu, rien de normal n'est refusé.
