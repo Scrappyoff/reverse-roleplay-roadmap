@@ -1,4 +1,4 @@
-# Annonce chaque mise à jour de la feuille de route sur Discord (embed + @everyone).
+# Annonce chaque mise à jour de la feuille de route sur Discord (embed, sans mention).
 # Le lien du webhook est un secret du dépôt : DISCORD_WEBHOOK (jamais écrit dans un fichier).
 name: Annonce Discord
 
@@ -39,8 +39,8 @@ jobs:
             --arg titre "$TITRE" --arg texte "$TEXTE" --arg url "$COMMIT_URL" --arg repo "$REPO_URL" \
             --arg barre "$BARRE" --arg pct "$PCT" --arg etapes "$ETAPES" \
             '{
-              content: "@everyone",
-              allowed_mentions: { parse: ["everyone"] },
+              content: "",
+              allowed_mentions: { parse: [] },
               username: "Reverse Roleplay",
               embeds: [{
                 author: { name: "Reverse Roleplay : mise à jour", url: $repo },
