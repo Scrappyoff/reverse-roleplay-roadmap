@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 15/12/2026 (après-midi)
+- Scripts du jeu : `SetEntityCoords` (téléporter son personnage) et `ClearPedTasksImmediately`. Le jeu annulait parfois un téléport juste après un chargement : le mod le remet maintenant en place.
 - Scripts serveur : nouvelles fonctions `DropPlayer` (exclure un joueur), `GetNumPlayerIndices` et `GetPlayerFromIndex`.
 - Nouvelle ressource de base `rrp-events` : le serveur et les autres scripts savent quand un joueur meurt, revient à la vie, monte dans un véhicule ou en descend. Le launcher l'ajoute tout seul à ton serveur local.
 - Les scripts Lua peuvent utiliser le jeu : position, santé, véhicule, heure, météo, commandes, caméra… 58 fonctions pour commencer, avec les mêmes noms que sur FiveM (`PlayerPedId`, `GetEntityCoords`…). Chaque appel est vérifié avant d'aller au jeu, pour qu'une erreur dans un script ne le fasse pas planter.
