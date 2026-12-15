@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 15/12/2026 (après-midi)
+- Chat : ton message s’affiche quand le serveur l’a accepté. Un message bloqué par un script n’apparaît donc plus chez toi non plus.
 - Chat côté serveur en Lua, comme FiveM : les scripts voient chaque message (`chatMessage`, qu’ils peuvent bloquer), les commandes `/` des ressources marchent dans le chat, et `SendChatMessage` écrit au nom du serveur. Nouvelle ressource `rrp-chat` : `/me` et une liste de mots interdits dans server.cfg.
 - Chat en jeu : T pour écrire, Entrée pour envoyer, Échap pour annuler. Les messages s’affichent 10 s en haut à gauche avec le nom de chacun. La console et le chat suivent maintenant le vrai clavier (AZERTY, Maj, chiffres, ponctuation).
 - Nouvelle ressource `rrp-spawn` : après une mort, le serveur renvoie le joueur sur un de ses points de réapparition (`rrp_spawns` dans server.cfg), même loin sur la carte. Les serveurs locaux la reçoivent tout seuls.
