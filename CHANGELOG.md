@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- Serveur : un superviseur (comme txAdmin) relance le serveur tout seul s’il plante, avec une limite pour ne pas boucler. Sa fenêtre sert aussi de console du serveur.
 - Console F8 : `reconnect` (ou `connect`) te ramène sur le serveur après un `disconnect`, sans relancer le jeu.
 - Console F8 : `set` et `seta` pour tes propres variables (`seta` les garde sur ton PC). Les variables imposées par le serveur ne peuvent pas être changées.
 - server.cfg : `exec autre.cfg` pour ranger la config dans plusieurs fichiers (par exemple les rôles à part), comme FiveM.
