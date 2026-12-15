@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- **Dossiers des joueurs** : dans la console du serveur, `warn NOM raison` (le joueur le voit), `note NOM texte` (pour l'équipe) et `info NOM` (pseudos utilisés, visites, temps de jeu, avertissements). Gardé par licence : changer de pseudo n'efface rien. L'équipe est prévenue quand un joueur averti revient.
 - **Manuel des scripts** : un premier guide pour écrire des ressources Lua (fonctions serveur et joueur, accueil des joueurs, données gardées, réglages, sacs d'état, rôles), livré avec le serveur.
 - **Réglages changés en direct** : `setr NOM VALEUR` dans la console du serveur (ou `SetConvarReplicated` en Lua) change un réglage chez tous les joueurs tout de suite, sans relancer. Testé en jeu.
 - **Plus aucune sauvegarde automatique en RP** : le jeu essayait encore d'enregistrer une autosave 40 s après l'arrivée en ville (dans le dossier RP, jamais dans ta sauvegarde Solo) ; c'est maintenant refusé. Le launcher reconnaît aussi l'autosave d'un jeu en français. Testé en jeu.
