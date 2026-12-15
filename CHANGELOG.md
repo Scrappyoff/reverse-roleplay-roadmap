@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- Launcher : le serveur local passe par le superviseur. S’il plante, il redémarre tout seul et la console du launcher le dit.
 - Quand le serveur redémarre, le jeu l’écrit (« Le serveur redémarre : tu reviens tout seul… ») au lieu de « connexion perdue ».
 - Serveur : redémarrages programmés (`rrp_restart_times "06:00, 18:00"`). Les joueurs sont prévenus 15, 5 et 1 minute avant, puis reviennent tout seuls sur le serveur.
 - Serveur : un superviseur (comme txAdmin) relance le serveur tout seul s’il plante, avec une limite pour ne pas boucler. Sa fenêtre sert aussi de console du serveur.
