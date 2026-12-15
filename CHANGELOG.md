@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 15/12/2026 (après-midi)
+- Chat en jeu : T pour écrire, Entrée pour envoyer, Échap pour annuler. Les messages s’affichent 10 s en haut à gauche avec le nom de chacun. La console et le chat suivent maintenant le vrai clavier (AZERTY, Maj, chiffres, ponctuation).
 - Nouvelle ressource `rrp-spawn` : après une mort, le serveur renvoie le joueur sur un de ses points de réapparition (`rrp_spawns` dans server.cfg), même loin sur la carte. Les serveurs locaux la reçoivent tout seuls.
 - Console F8 en jeu, comme FiveM : les messages et erreurs des scripts, les commandes des ressources, `help`, `clear`, `resmon`, et Haut pour reprendre la dernière commande. Le personnage ne bouge plus pendant qu’on tape.
 - `rrp-events` dit maintenant qui a tué qui (« X a été tué par Y ») quand un joueur meurt juste après avoir été touché par un autre. Les scripts reçoivent `rrp:playerKilled`.
