@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- Scripts : `GlobalState`, des valeurs que le serveur partage avec tous les joueurs (même ceux qui arrivent après), et `AddStateBagChangeHandler` pour réagir quand elles changent, comme FiveM.
 - Scripts : 31 fonctions du jeu de plus pour les scripts (heure, météo, circulation, caméra, tâches, transparence…), 89 en tout.
 - Launcher : le serveur local passe par le superviseur. S’il plante, il redémarre tout seul et la console du launcher le dit.
 - Quand le serveur redémarre, le jeu l’écrit (« Le serveur redémarre : tu reviens tout seul… ») au lieu de « connexion perdue ».
