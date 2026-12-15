@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- Serveur : l'accueil des joueurs. Un script peut faire patienter un joueur avec un message, puis le laisser entrer ou le refuser avec une raison (`playerConnecting`, comme FiveM). Sans réponse en 60 s, le joueur est refusé.
 - Scripts : des valeurs par joueur (`Player(id).state`, `LocalPlayer.state`), par exemple un métier, que tout le monde voit, effacées quand le joueur part. Les messages internes ne peuvent plus être imités par un script.
 - Scripts : `GlobalState`, des valeurs que le serveur partage avec tous les joueurs (même ceux qui arrivent après), et `AddStateBagChangeHandler` pour réagir quand elles changent, comme FiveM.
 - Scripts : 31 fonctions du jeu de plus pour les scripts (heure, météo, circulation, caméra, tâches, transparence…), 89 en tout.
