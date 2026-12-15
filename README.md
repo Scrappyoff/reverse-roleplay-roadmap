@@ -6,9 +6,9 @@ Refaite le 15/12/2026 après une étude complète de FiveM (idées seulement, co
 
 Mis à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 42 %**
+**Avancement global : 44 %**
 
-`████████░░░░░░░░░░░░` 42 %
+`█████████░░░░░░░░░░░` 44 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, ne marche pas
 
@@ -33,11 +33,13 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 - 🔧 La connexion par étapes : infos, accueil (liste blanche, bans, file d'attente), téléchargement des ressources, apparition.
 - ⏳ Notre écran de chargement par défaut, puis un écran personnalisé en ressource Lua.
 
-## 4. La console F8 et le menu admin F4 (85 %)
-`█████████████████░░░`
+## 4. La console F8 et le menu admin F4 (95 %)
+`███████████████████░`
 - ✅ Le menu admin sur F4, avec notre nom, réservé à l'équipe (droits envoyés par le serveur).
 - ✅ La console F8 : journaux, erreurs, `connect`, `quit`, `resmon`, `bind`, convars `set` / `seta` / `setr`.
-- 🔧 Les dernières commandes de développeur.
+- ✅ La console F8 en Dear ImGui comme FiveM : menus à la souris, Resource Monitor, Réseau, Entités.
+- ✅ Le chat comme FiveM, avec les suggestions de commandes et leurs paramètres.
+- 🔧 Les derniers outils de FiveM : mini-console, cl_drawperf, profiler.
 
 ## 5. Le serveur à part, comme FXServer (75 %)
 `███████████████░░░░░`
@@ -94,8 +96,8 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 - ✅ Relance après un plantage, redémarrages programmés.
 - ⏳ Panneau web, bot Discord, menu F4 relié au panneau.
 
-## 14. L'interface (20 %)
-`████░░░░░░░░░░░░░░░░`
+## 14. L'interface (30 %)
+`██████░░░░░░░░░░░░░░`
 - ✅ Launcher Reverse Roleplay, avec une fenêtre claire quand le jeu plante.
 - ⏳ Notre menu Échap, notre carte, notre téléphone et notre HUD.
 

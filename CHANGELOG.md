@@ -1,5 +1,13 @@
 # Nouveautés
 
+## 16/12/2026
+- **Nouvelle console F8, comme celle de FiveM** : elle est faite avec Dear ImGui, la même bibliothèque que les outils de développeur de FiveM. Elle a une barre de menus en haut (Overlays, Outils, Jeu, Quitter) qu'on ouvre à la souris, avec un curseur. Le journal est transparent et garde les couleurs `^1`, `^2`… La ligne de commande a l'historique (Haut/Bas) et Tab pour compléter. Le bouton « Ouvrir le journal » ouvre le fichier du journal. Testé en jeu.
+- **Resource Monitor comme sur FiveM** : un tableau triable avec, pour chaque ressource, le temps CPU, le % de l'image, la mémoire, et la ligne [Total CPU] en rouge. Il se met à jour en direct.
+- **Fenêtre Réseau** (Outils › Réseau) : le ping, ce que tu reçois et envoies (Ko/s et paquets/s) et trois courbes en direct.
+- **Fenêtre Entités** (Outils › Entités) : les joueurs et véhicules que tu vois sur le réseau, avec leur modèle, leur position, leur distance et leur état.
+- **Plus de lag en ouvrant F8** : la console n'est redessinée que quand quelque chose change, et seulement là où elle s'affiche. Le jeu ne reçoit plus le clavier ni la souris pendant que tu tapes.
+- **Nouveau chat, comme celui de FiveM** : T pour écrire, une boîte arrondie, les accents marchent. Quand tu tapes `/`, les commandes que tu as le droit d'utiliser s'affichent, avec leurs paramètres (par exemple `/donner [ID] [montant]`) et une aide. Les messages s'effacent doucement après 7 s. Les ressources ajoutent leurs propres aides avec `chat:addSuggestion`, comme sur FiveM. Testé en jeu.
+
 ## 16/12/2026 (nuit)
 - **Le launcher te dit quand le jeu plante** : une fenêtre avec la cause en clair et un bouton « Copier le rapport » à coller sur Discord pour l'équipe. Rien ne s'affiche quand tu quittes normalement.
 - **Inventaire** (nouvelle ressource de base `rrp-inventaire`) : des objets avec un poids, un poids maximum par joueur, gardés par sa licence. `/inventaire`, `/donnerobjet ID OBJET`, `/utiliser OBJET` (les autres scripts décident de l'effet). La liste des objets se complète dans un fichier. Testé en jeu.
