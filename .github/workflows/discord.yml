@@ -13,6 +13,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Le numéro du dernier message posté, pour le remplacer (une seule annonce visible).
+      - name: Retrouver la dernière annonce
+        uses: actions/cache/restore@v4
+        with:
+          path: dernier_message.txt
+          key: discord-dernier-${{ github.run_id }}
+          restore-keys: discord-dernier-
+
       - name: Envoyer l'embed
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
@@ -57,4 +65,16 @@ jobs:
                 timestamp: (now | todate)
               }]
             }' > annonce.json
-          curl -sS --fail-with-body -H "Content-Type: application/json" -d @annonce.json "$WEBHOOK"
+          # Supprime l'annonce précédente, puis poste la nouvelle et garde son numéro.
+          if [ -s dernier_message.txt ]; then
+            curl -sS -X DELETE "$WEBHOOK/messages/$(cat dernier_message.txt)" || true
+          fi
+          curl -sS --fail-with-body -H "Content-Type: application/json" -d @annonce.json "$WEBHOOK?wait=true" > reponse.json
+          jq -r .id reponse.json > dernier_message.txt
+
+      - name: Garder le numéro de la nouvelle annonce
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: dernier_message.txt
+          key: discord-dernier-${{ github.run_id }}
