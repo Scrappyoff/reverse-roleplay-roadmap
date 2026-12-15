@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 15/12/2026 (après-midi)
+- Les scripts Lua du jeu et du serveur se parlent : un script peut envoyer un événement au serveur, qui lui répond. Par exemple, à ton arrivée, le serveur te souhaite la bienvenue. Chaque joueur est limité à 30 événements par seconde.
 - Les scripts Lua des ressources tournent aussi dans le jeu. Le launcher télécharge les ressources du serveur avant de lancer la partie, seulement ce qui a changé, et vérifie chaque fichier.
 - Les ressources peuvent ajouter leurs propres commandes à la console du serveur.
 - Le serveur exécute maintenant les scripts Lua des ressources, comme sur FiveM. Chaque ressource tourne à part : une erreur dans l'une ne casse pas les autres. Nouvelle commande `resmon` pour voir ce que coûte chaque ressource.
