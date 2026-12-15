@@ -1,0 +1,60 @@
+# Annonce chaque mise à jour de la feuille de route sur Discord (embed + @everyone).
+# Le lien du webhook est un secret du dépôt : DISCORD_WEBHOOK (jamais écrit dans un fichier).
+name: Annonce Discord
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  annonce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Envoyer l'embed
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          MESSAGE: ${{ github.event.head_commit.message || 'Mise à jour de la feuille de route' }}
+          COMMIT_URL: ${{ github.event.head_commit.url || format('{0}/{1}', github.server_url, github.repository) }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then
+            echo "Pas de secret DISCORD_WEBHOOK : rien n'est envoyé."
+            exit 0
+          fi
+          # Titre = première ligne du message, texte = le reste.
+          TITRE=$(printf '%s\n' "$MESSAGE" | head -n1 | cut -c1-240)
+          TEXTE=$(printf '%s\n' "$MESSAGE" | tail -n +2 | sed '/^Co-Authored-By:/d' | sed '/./,$!d' | cut -c1-3800)
+          [ -z "$TEXTE" ] && TEXTE="La feuille de route a été mise à jour."
+          # Avancement global, lu dans le README.
+          PCT=$(grep -oP 'Avancement global : \K[0-9]+' README.md | head -n1)
+          PCT=${PCT:-0}
+          PLEIN=$(( PCT / 5 ))
+          BARRE=$(printf '█%.0s' $(seq 1 $PLEIN 2>/dev/null))$(printf '░%.0s' $(seq 1 $(( 20 - PLEIN )) 2>/dev/null))
+          # Avancement de chaque étape (lignes « ## N. Nom (X %) »).
+          ETAPES=$(grep -oP '^## \K[0-9]+\. .*\([0-9]+ %\)' README.md | sed -E 's/^([0-9]+)\. (.*) \(([0-9]+) %\)$/`\3 %` \1. \2/' | head -n 15)
+          jq -n \
+            --arg titre "$TITRE" --arg texte "$TEXTE" --arg url "$COMMIT_URL" --arg repo "$REPO_URL" \
+            --arg barre "$BARRE" --arg pct "$PCT" --arg etapes "$ETAPES" \
+            '{
+              content: "@everyone",
+              allowed_mentions: { parse: ["everyone"] },
+              username: "Reverse Roleplay",
+              embeds: [{
+                author: { name: "Reverse Roleplay : mise à jour", url: $repo },
+                title: $titre,
+                url: $url,
+                description: $texte,
+                color: 10181046,
+                fields: [
+                  { name: "Avancement global", value: ("`" + $barre + "` **" + $pct + " %**"), inline: false },
+                  { name: "Les étapes", value: $etapes, inline: false },
+                  { name: "Suivre le projet", value: ("[Feuille de route](" + $repo + ") · [Nouveautés](" + $repo + "/blob/main/CHANGELOG.md)"), inline: false }
+                ],
+                footer: { text: "by Scrappy" },
+                timestamp: (now | todate)
+              }]
+            }' > annonce.json
+          curl -sS --fail-with-body -H "Content-Type: application/json" -d @annonce.json "$WEBHOOK"
