@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 15/12/2026 (après-midi)
+- Scripts serveur : nouvelles fonctions `DropPlayer` (exclure un joueur), `GetNumPlayerIndices` et `GetPlayerFromIndex`.
 - Nouvelle ressource de base `rrp-events` : le serveur et les autres scripts savent quand un joueur meurt, revient à la vie, monte dans un véhicule ou en descend. Le launcher l'ajoute tout seul à ton serveur local.
 - Les scripts Lua peuvent utiliser le jeu : position, santé, véhicule, heure, météo, commandes, caméra… 58 fonctions pour commencer, avec les mêmes noms que sur FiveM (`PlayerPedId`, `GetEntityCoords`…). Chaque appel est vérifié avant d'aller au jeu, pour qu'une erreur dans un script ne le fasse pas planter.
 - Les scripts Lua du jeu et du serveur se parlent : un script peut envoyer un événement au serveur, qui lui répond. Par exemple, à ton arrivée, le serveur te souhaite la bienvenue. Chaque joueur est limité à 30 événements par seconde.
