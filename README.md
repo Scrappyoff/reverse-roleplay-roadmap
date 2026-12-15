@@ -6,101 +6,109 @@ Refaite le 15/12/2026 après une étude complète de FiveM (idées seulement, co
 
 Mis à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 17 %**
+**Avancement global : 42 %**
 
-`███░░░░░░░░░░░░░░░░░` 17 %
+`████████░░░░░░░░░░░░` 42 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, ne marche pas
 
 ---
 
-## 1. Un lancement propre (30 %)
-`██████░░░░░░░░░░░░░░`
+## 1. Un lancement propre (60 %)
+`████████████░░░░░░░░`
 - ✅ Le launcher règle le jeu tout seul : image nette, chargement rapide, plus de réglages qui reviennent.
-- 🔧 JOUER prépare puis lance le jeu, à chaque fois.
+- ✅ JOUER prépare les shaders puis lance le jeu, à chaque fois.
+- 🔧 Rien de l'histoire au départ : intro, missions, contacts refusés au lancement ; reste le téléphone et les objectifs.
+- ✅ Plus de popup « Sauvegarde automatique impossible », plus aucune sauvegarde automatique en RP.
 - ⏳ Plus d'écran multijoueur, de confidentialité ni de choix de profil.
-- ⏳ Rien de l'histoire visible au départ (intro, téléphone, objectifs).
-- ✅ Plus de popup « Sauvegarde automatique impossible ».
 
-## 2. La base Lua (20 %)
+## 2. La base Lua (85 %)
+`█████████████████░░░`
+- ✅ Les ressources comme FiveM (`fxmanifest.lua`, `ensure`, `restart`, dépendances), côté serveur et côté jeu.
+- ✅ Événements dans les deux sens, exports, commandes, convars, erreurs claires ; une ressource cassée n'arrête pas les autres.
+- 🔧 Les fonctions de GTA VI appelables depuis Lua, rangées par famille.
+
+## 3. Le chargement comme FiveM (20 %)
 `████░░░░░░░░░░░░░░░░`
-- ✅ Les ressources comme FiveM côté serveur (`fxmanifest.lua`, `ensure`, dépendances).
-- ⏳ Les scripts Lua qui tournent dans le jeu et sur le serveur.
-- ⏳ Événements, exports, commandes et convars en Lua.
-- ⏳ Les fonctions de GTA VI appelables depuis Lua, rangées par famille.
+- 🔧 La connexion par étapes : infos, accueil (liste blanche, bans, file d'attente), téléchargement des ressources, apparition.
+- ⏳ Notre écran de chargement par défaut, puis un écran personnalisé en ressource Lua.
 
-## 3. Le chargement comme FiveM (5 %)
-`█░░░░░░░░░░░░░░░░░░░`
-- ⏳ La connexion par étapes : infos, accueil, téléchargement des ressources, démarrage, monde, apparition.
-- ⏳ Notre écran de chargement par défaut : la liste des étapes qui défile et le rond en bas à droite.
-- ⏳ Un écran de chargement personnalisé en ressource Lua.
+## 4. La console F8 et le menu admin F4 (85 %)
+`█████████████████░░░`
+- ✅ Le menu admin sur F4, avec notre nom, réservé à l'équipe (droits envoyés par le serveur).
+- ✅ La console F8 : journaux, erreurs, `connect`, `quit`, `resmon`, `bind`, convars `set` / `seta` / `setr`.
+- 🔧 Les dernières commandes de développeur.
 
-## 4. La console F8 et le menu admin F4 (10 %)
-`██░░░░░░░░░░░░░░░░░░`
-- 🔧 Le menu admin passe sur F4, avec notre nom.
-- ⏳ La console F8 : journaux, erreurs, commandes (`connect`, `quit`, `resmon`…), convars.
-
-## 5. Le serveur à part, comme FXServer (40 %)
-`████████░░░░░░░░░░░░`
-- ✅ `server.cfg` façon FiveM, rôles et permissions, liste blanche, bans.
-- ✅ Le launcher affiche les joueurs connectés sur les places.
-- ⏳ Le serveur devient un programme à part, avec sa console.
-- ⏳ Se connecter sans jamais montrer l'adresse du serveur.
+## 5. Le serveur à part, comme FXServer (75 %)
+`███████████████░░░░░`
+- ✅ `server.cfg` façon FiveM, `exec`, rôles et permissions, liste blanche, bans.
+- ✅ Un superviseur qui relance le serveur après un plantage, et les joueurs qui se reconnectent tout seuls.
+- ✅ Infos publiques du serveur sans jamais son adresse.
+- ⏳ Le serveur en programme à part avec sa console ; se connecter par un nom ou un code de serveur.
 
 ## 6. Nettoyer notre mod (5 %)
 `█░░░░░░░░░░░░░░░░░░░`
-- 🔧 Bug des interactions qui s'annulent (il faut appuyer plusieurs fois).
+- 🔧 Bug des interactions qui s'annulent (il faut appuyer plusieurs fois) : à tester ensemble.
 - ⏳ Retirer les anciens bricolages, le moins de travail possible à chaque image.
 
-## 7. Les ressources de base, en Lua (5 %)
-`█░░░░░░░░░░░░░░░░░░░`
-- ⏳ Apparition et réapparition, événements de mort et de véhicule, chat, noms au-dessus des joueurs.
+## 7. Les ressources de base, en Lua (55 %)
+`███████████░░░░░░░░░`
+- 🔧 Apparition et réapparition, événements de mort et de véhicule, chat (`/me`, `/annonce`, mots interdits).
+- ✅ Une ressource d'exemple commentée pour apprendre.
+- ⏳ Les noms au-dessus des joueurs en ressource.
 
 ## 8. Le joueur (10 %)
 `██░░░░░░░░░░░░░░░░░░`
 - ✅ Le RP a ses propres données, le Solo n'est jamais touché.
 - ⏳ Un personnage simple au départ, puis un créateur de personnage homme/femme.
 
-## 9. Le monde (20 %)
-`████░░░░░░░░░░░░░░░░`
+## 9. Le monde (15 %)
+`███░░░░░░░░░░░░░░░░░`
 - ✅ Moins de PNJ et de voitures (réglable).
 - ⏳ PNJ pas agressifs, police réglable, carte dévoilée, intérieurs ouverts.
 - ⏳ Véhicules libres, les vrais noms des lieux.
 
-## 10. Le multijoueur, notre OneSync (30 %)
-`██████░░░░░░░░░░░░░░`
+## 10. Le multijoueur, notre OneSync (40 %)
+`████████░░░░░░░░░░░░`
 - ✅ Joueurs, véhicules et PNJ synchronisés entre les joueurs.
-- ⏳ Le serveur connaît toutes les entités ; chacun ne reçoit que ce qui est près de lui.
-- ⏳ Valeurs partagées (state bags), mondes séparés (instances), tests à plusieurs.
+- 🔧 Chacun reçoit moins souvent ce qui est loin ; valeurs partagées (state bags) ; mondes séparés (instances).
+- ⏳ Le serveur connaît toutes les entités et leur propriétaire ; tests à plusieurs.
 
-## 11. Sécurité et identité (30 %)
-`██████░░░░░░░░░░░░░░`
+## 11. Sécurité et identité (65 %)
+`█████████████░░░░░░░`
+- ✅ La licence : une identité par PC, impossible à voler, pour les bans et la liste blanche.
 - ✅ Rôles, permissions et limite de requêtes par joueur.
-- ⏳ Identifiants (Discord), permissions façon FiveM, le serveur vérifie tout.
+- 🔧 Le serveur vérifie ce que les joueurs envoient (positions impossibles déjà refusées).
+- ⏳ Le compte Discord comme identifiant.
 
-## 12. Notre framework RP (0 %)
-`░░░░░░░░░░░░░░░░░░░░`
-- ⏳ Comme QBCore ou ESX, mais écrit par nous en Lua : personnages, argent, métiers, inventaire, base de données.
+## 12. Notre framework RP (35 %)
+`███████░░░░░░░░░░░░░`
+- ✅ La sauvegarde pour les scripts (KVP), gardée par licence.
+- ✅ L'argent (liquide, banque) et les métiers.
+- ✅ L'inventaire avec poids, donner, utiliser.
+- ⏳ Les personnages, une vraie base de données si besoin.
 
-## 13. Le panneau admin, comme txAdmin (5 %)
-`█░░░░░░░░░░░░░░░░░░░`
-- ⏳ Panneau web : console, ressources, joueurs, bans, avertissements, redémarrages programmés, bot Discord.
-- ⏳ Le menu admin en jeu relié au panneau.
+## 13. Le panneau admin, comme txAdmin (30 %)
+`██████░░░░░░░░░░░░░░`
+- ✅ Dossiers des joueurs dans la console : avertissements, notes, pseudos, temps de jeu.
+- ✅ Relance après un plantage, redémarrages programmés.
+- ⏳ Panneau web, bot Discord, menu F4 relié au panneau.
 
-## 14. L'interface (10 %)
-`██░░░░░░░░░░░░░░░░░░`
-- ✅ Launcher Reverse Roleplay.
+## 14. L'interface (20 %)
+`████░░░░░░░░░░░░░░░░`
+- ✅ Launcher Reverse Roleplay, avec une fenêtre claire quand le jeu plante.
 - ⏳ Notre menu Échap, notre carte, notre téléphone et notre HUD.
 
-## 15. La documentation (10 %)
-`██░░░░░░░░░░░░░░░░░░`
+## 15. La documentation (35 %)
+`███████░░░░░░░░░░░░░`
 - ✅ Cette feuille de route publique et les annonces Discord.
-- ⏳ Manuels du joueur, du serveur et des scripts, une page par fonction de GTA VI, des exemples.
+- ✅ Le manuel des scripts (ressources, événements, state bags, argent, inventaire).
+- ⏳ Manuels du joueur et du serveur, une page par fonction de GTA VI, des exemples.
 
-## 16. Les optimisations (tout du long) (40 %)
-`████████░░░░░░░░░░░░`
+## 16. Les optimisations (tout du long) (45 %)
+`█████████░░░░░░░░░░░`
 - ✅ Réglages graphiques mesurés et mis par défaut dans le launcher.
-- ✅ Chargement du monde plus rapide.
+- ✅ Chargement du monde plus rapide ; les joueurs lointains envoyés moins souvent.
 - ⏳ Moins de travail par image, mesures avant/après.
 
 ---
