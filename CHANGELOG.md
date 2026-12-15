@@ -1,5 +1,11 @@
 # Nouveautés
 
+## 16/12/2026 (nuit)
+- Étude complète du jeu (« Phase 0 ») : une base de connaissances d'environ 40 fiches sur le moteur, les natives, les scripts, les entités, les sauvegardes et notre propre code. Chaque info est marquée vérifiée, probable ou inconnue. Plus de code à l'aveugle.
+- Architecture choisie : Rust pour le cœur (mod, Lua, réseau, serveur, launcher) et C++ pour l'interface web et l'overlay.
+- Fini l'intro de l'histoire qui revenait en boucle : les scripts interdits sont maintenant bloqués au moment où le jeu veut les lancer, au lieu d'être arrêtés toutes les 2 secondes.
+- Corrigé : l'écran des mentions légales qui revenait parfois en RP avec une « Erreur de chargement ». Le launcher reprend maintenant le profil Solo complet et intact.
+
 ## 15/12/2026 (soir)
 - Nouvelle feuille de route en 16 étapes, dans l'ordre logique, après une étude complète de FiveM (son code source, sa doc, ses ressources de base, ses natives et txAdmin). On en prend les idées, le code est écrit par nous.
 - Priorités : un lancement propre, puis la base Lua (tout sera en ressources Lua, comme sur FiveM), puis le chargement comme FiveM avec notre écran de chargement, puis la console F8.
