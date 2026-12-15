@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- server.cfg : `exec autre.cfg` pour ranger la config dans plusieurs fichiers (par exemple les rôles à part), comme FiveM.
 - Serveur : la liste des joueurs connectés et le nombre de places sont lisibles en public (`players.json`, `dynamic.json`), sans jamais d’adresse IP. Les téléchargements de ressources peuvent reprendre là où ils ont été coupés.
 - Pour apprendre à faire des scripts : une ressource d’exemple commentée (`rrp-exemple` : commandes, chat, événements, variables). Elle est livrée avec le serveur local, à lancer quand tu veux.
 - Scripts : `setr` dans server.cfg envoie une variable aux joueurs, que les scripts client lisent avec `GetConvar` (comme FiveM).
