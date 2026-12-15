@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- Scripts : `setr` dans server.cfg envoie une variable aux joueurs, que les scripts client lisent avec `GetConvar` (comme FiveM).
 - Console F8 : `bind F5 resmon` lie une touche à une commande (gardé sur ton PC), `unbind F5` la retire, `bind` les liste.
 - Console F8 : `cl_drawfps` affiche tes images par seconde en haut à gauche (`cl_drawfps 0` pour le cacher).
 - Console F8 : `disconnect` quitte le serveur proprement, `quit` ferme le jeu (en prévenant le serveur, qui libère ta place tout de suite).
