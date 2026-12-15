@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- **Inventaire** (nouvelle ressource de base `rrp-inventaire`) : des objets avec un poids, un poids maximum par joueur, gardés par sa licence. `/inventaire`, `/donnerobjet ID OBJET`, `/utiliser OBJET` (les autres scripts décident de l'effet). La liste des objets se complète dans un fichier. Testé en jeu.
 - **Argent et métiers** (nouvelle ressource de base `rrp-joueurs`) : chaque joueur a du liquide, un compte en banque et un métier, gardés par sa licence. `/argent` pour voir, `/donner ID MONTANT` pour donner à quelqu'un ; l'équipe peut en donner, en retirer et changer le métier. Les autres scripts s'en servent (salaires, magasins…). Testé en jeu.
 - **Dossiers des joueurs** : dans la console du serveur, `warn NOM raison` (le joueur le voit), `note NOM texte` (pour l'équipe) et `info NOM` (pseudos utilisés, visites, temps de jeu, avertissements). Gardé par licence : changer de pseudo n'efface rien. L'équipe est prévenue quand un joueur averti revient.
 - **Manuel des scripts** : un premier guide pour écrire des ressources Lua (fonctions serveur et joueur, accueil des joueurs, données gardées, réglages, sacs d'état, rôles), livré avec le serveur.
