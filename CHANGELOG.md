@@ -1,5 +1,8 @@
 # Nouveautés
 
+## 16/12/2026 (nuit)
+- Console F8 : `disconnect` quitte le serveur proprement, `quit` ferme le jeu (en prévenant le serveur, qui libère ta place tout de suite).
+
 ## 15/12/2026 (après-midi)
 - Le jeu te prévient quand la connexion au serveur est perdue, puis quand tu es reconnecté. Les longs messages du chat passent à la ligne au lieu de traverser l’écran.
 - Si le serveur redémarre ou plante, ton jeu se reconnecte tout seul dès qu’il revient (pendant 10 minutes). Pas après une exclusion ou un ban.
