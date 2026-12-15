@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 15/12/2026 (après-midi)
+- Si le serveur redémarre ou plante, ton jeu se reconnecte tout seul dès qu’il revient (pendant 10 minutes). Pas après une exclusion ou un ban.
 - Commandes réservées aux admins : les rôles du server.cfg marchent maintenant pour les scripts (`IsPlayerAceAllowed`, droit `command.<nom>`). Nouvelle commande `/annonce` pour le staff.
 - Chat : ton message s’affiche quand le serveur l’a accepté. Un message bloqué par un script n’apparaît donc plus chez toi non plus.
 - Chat côté serveur en Lua, comme FiveM : les scripts voient chaque message (`chatMessage`, qu’ils peuvent bloquer), les commandes `/` des ressources marchent dans le chat, et `SendChatMessage` écrit au nom du serveur. Nouvelle ressource `rrp-chat` : `/me` et une liste de mots interdits dans server.cfg.
