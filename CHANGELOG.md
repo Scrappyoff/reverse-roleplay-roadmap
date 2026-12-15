@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 15/12/2026 (après-midi)
+- Le jeu te prévient quand la connexion au serveur est perdue, puis quand tu es reconnecté. Les longs messages du chat passent à la ligne au lieu de traverser l’écran.
 - Si le serveur redémarre ou plante, ton jeu se reconnecte tout seul dès qu’il revient (pendant 10 minutes). Pas après une exclusion ou un ban.
 - Commandes réservées aux admins : les rôles du server.cfg marchent maintenant pour les scripts (`IsPlayerAceAllowed`, droit `command.<nom>`). Nouvelle commande `/annonce` pour le staff.
 - Chat : ton message s’affiche quand le serveur l’a accepté. Un message bloqué par un script n’apparaît donc plus chez toi non plus.
