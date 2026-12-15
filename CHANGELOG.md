@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 15/12/2026 (après-midi)
+- Console F8 en jeu, comme FiveM : les messages et erreurs des scripts, les commandes des ressources, `help`, `clear`, `resmon`, et Haut pour reprendre la dernière commande. Le personnage ne bouge plus pendant qu’on tape.
 - `rrp-events` dit maintenant qui a tué qui (« X a été tué par Y ») quand un joueur meurt juste après avoir été touché par un autre. Les scripts reçoivent `rrp:playerKilled`.
 - Menu admin F4 vérifié en jeu. Le point d'apparition sur une terrasse ne fait plus arriver sous la maison.
 - Le point d'apparition du serveur marche vraiment : le jeu ramenait le joueur ailleurs après son chargement, le mod le remet au bon endroit avant d'annoncer l'arrivée aux scripts. Et `vector3` est disponible en Lua (calculs de positions et distances).
