@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- Scripts : 31 fonctions du jeu de plus pour les scripts (heure, météo, circulation, caméra, tâches, transparence…), 89 en tout.
 - Launcher : le serveur local passe par le superviseur. S’il plante, il redémarre tout seul et la console du launcher le dit.
 - Quand le serveur redémarre, le jeu l’écrit (« Le serveur redémarre : tu reviens tout seul… ») au lieu de « connexion perdue ».
 - Serveur : redémarrages programmés (`rrp_restart_times "06:00, 18:00"`). Les joueurs sont prévenus 15, 5 et 1 minute avant, puis reviennent tout seuls sur le serveur.
