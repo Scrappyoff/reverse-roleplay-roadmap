@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- Console F8 : `cl_drawfps` affiche tes images par seconde en haut à gauche (`cl_drawfps 0` pour le cacher).
 - Console F8 : `disconnect` quitte le serveur proprement, `quit` ferme le jeu (en prévenant le serveur, qui libère ta place tout de suite).
 
 ## 15/12/2026 (après-midi)
