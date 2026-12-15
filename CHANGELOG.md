@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- Serveur : redémarrages programmés (`rrp_restart_times "06:00, 18:00"`). Les joueurs sont prévenus 15, 5 et 1 minute avant, puis reviennent tout seuls sur le serveur.
 - Serveur : un superviseur (comme txAdmin) relance le serveur tout seul s’il plante, avec une limite pour ne pas boucler. Sa fenêtre sert aussi de console du serveur.
 - Console F8 : `reconnect` (ou `connect`) te ramène sur le serveur après un `disconnect`, sans relancer le jeu.
 - Console F8 : `set` et `seta` pour tes propres variables (`seta` les garde sur ton PC). Les variables imposées par le serveur ne peuvent pas être changées.
