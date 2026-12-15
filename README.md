@@ -1,80 +1,107 @@
 # Reverse Roleplay : feuille de route
 
-Un serveur RP propre sur GTA VI, dans l'esprit de FiveM : un monde vide au départ, et nos propres scripts, API et framework par-dessus.
+Une plateforme RP sur GTA VI, dans l'esprit de FiveM : un monde propre au départ, des ressources en Lua, un serveur à part avec son panneau admin, et notre propre framework RP par-dessus.
 
-Mis à jour à chaque avancée. Chaque mise à jour est annoncée sur le Discord.
+Refaite le 15/12/2026 après une étude complète de FiveM (idées seulement, code écrit par nous). On avance **dans l'ordre** : chaque étape s'appuie sur la précédente.
 
-**Avancement global : 18 %**
+Mis à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-`███░░░░░░░░░░░░░░░░░` 18 %
+**Avancement global : 17 %**
+
+`███░░░░░░░░░░░░░░░░░` 17 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, ne marche pas
 
 ---
 
-## 1. La fondation : un départ sans histoire (35 %)
-`███████░░░░░░░░░░░░░`
-- ✅ Compris comment le jeu choisit son mode de jeu.
-- ❌ Démarrer sur un mode vide : le jeu le refuse (le mode histoire est le seul jouable dans cette version). On garde donc l'histoire, mais vidée de ses éléments.
-- ✅ Plus de sauvegarde automatique de l'histoire en RP, ni de l'écran « Sauvegarde automatique impossible ».
-- ⏳ L'histoire dans un état « terminé / vide » : plus de missions, rappels, appels, objectifs.
-- ⏳ Plus d'écran de choix de profil : le jeu arrive direct.
-- ⏳ Un personnage simple au départ, le serveur choisit le point d'apparition.
+## 1. Un lancement propre (30 %)
+`██████░░░░░░░░░░░░░░`
+- ✅ Le launcher règle le jeu tout seul : image nette, chargement rapide, plus de réglages qui reviennent.
+- 🔧 JOUER prépare puis lance le jeu, à chaque fois.
+- ⏳ Plus d'écran multijoueur, de confidentialité ni de choix de profil.
+- ⏳ Rien de l'histoire visible au départ (intro, téléphone, objectifs).
+- ✅ Plus de popup « Sauvegarde automatique impossible ».
 
-## 2. Nettoyer notre mod (10 %)
+## 2. La base Lua (20 %)
+`████░░░░░░░░░░░░░░░░`
+- ✅ Les ressources comme FiveM côté serveur (`fxmanifest.lua`, `ensure`, dépendances).
+- ⏳ Les scripts Lua qui tournent dans le jeu et sur le serveur.
+- ⏳ Événements, exports, commandes et convars en Lua.
+- ⏳ Les fonctions de GTA VI appelables depuis Lua, rangées par famille.
+
+## 3. Le chargement comme FiveM (5 %)
+`█░░░░░░░░░░░░░░░░░░░`
+- ⏳ La connexion par étapes : infos, accueil, téléchargement des ressources, démarrage, monde, apparition.
+- ⏳ Notre écran de chargement par défaut : la liste des étapes qui défile et le rond en bas à droite.
+- ⏳ Un écran de chargement personnalisé en ressource Lua.
+
+## 4. La console F8 et le menu admin F4 (10 %)
 `██░░░░░░░░░░░░░░░░░░`
+- 🔧 Le menu admin passe sur F4, avec notre nom.
+- ⏳ La console F8 : journaux, erreurs, commandes (`connect`, `quit`, `resmon`…), convars.
+
+## 5. Le serveur à part, comme FXServer (40 %)
+`████████░░░░░░░░░░░░`
+- ✅ `server.cfg` façon FiveM, rôles et permissions, liste blanche, bans.
+- ✅ Le launcher affiche les joueurs connectés sur les places.
+- ⏳ Le serveur devient un programme à part, avec sa console.
+- ⏳ Se connecter sans jamais montrer l'adresse du serveur.
+
+## 6. Nettoyer notre mod (5 %)
+`█░░░░░░░░░░░░░░░░░░░`
 - 🔧 Bug des interactions qui s'annulent (il faut appuyer plusieurs fois).
-- ⏳ Retirer les anciens bricolages devenus inutiles.
-- ⏳ Le moins de travail possible à chaque image.
+- ⏳ Retirer les anciens bricolages, le moins de travail possible à chaque image.
 
-## 3. Le joueur (15 %)
-`███░░░░░░░░░░░░░░░░░`
+## 7. Les ressources de base, en Lua (5 %)
+`█░░░░░░░░░░░░░░░░░░░`
+- ⏳ Apparition et réapparition, événements de mort et de véhicule, chat, noms au-dessus des joueurs.
+
+## 8. Le joueur (10 %)
+`██░░░░░░░░░░░░░░░░░░`
 - ✅ Le RP a ses propres données, le Solo n'est jamais touché.
-- ⏳ Créateur de personnage homme/femme à la première connexion.
-- ⏳ Écran de chargement Reverse Roleplay, apparition et réapparition gérées par le serveur.
+- ⏳ Un personnage simple au départ, puis un créateur de personnage homme/femme.
 
-## 4. Le monde (20 %)
+## 9. Le monde (20 %)
 `████░░░░░░░░░░░░░░░░`
 - ✅ Moins de PNJ et de voitures (réglable).
-- ⏳ PNJ pas agressifs et pas armés.
-- ⏳ Police réglable.
-- ⏳ Carte dévoilée, intérieurs ouverts.
-- ⏳ Véhicules libres, puis nos propres clés.
-- ⏳ Les vrais noms des lieux.
+- ⏳ PNJ pas agressifs, police réglable, carte dévoilée, intérieurs ouverts.
+- ⏳ Véhicules libres, les vrais noms des lieux.
 
-## 5. Nos API, comme FiveM (5 %)
-`█░░░░░░░░░░░░░░░░░░░`
-- ⏳ Scripts Lua des ressources, côté jeu et côté serveur.
-- ⏳ API : apparence, véhicules, armes, argent, objets, interactions. C'est le serveur qui décide.
-
-## 6. Le multijoueur (35 %)
-`███████░░░░░░░░░░░░░`
+## 10. Le multijoueur, notre OneSync (30 %)
+`██████░░░░░░░░░░░░░░`
 - ✅ Joueurs, véhicules et PNJ synchronisés entre les joueurs.
-- ⏳ Notre « OneSync » : le serveur connaît tout le monde.
-- ⏳ Chaque joueur ne reçoit que ce qui est près de lui.
-- ⏳ Tests à plusieurs.
+- ⏳ Le serveur connaît toutes les entités ; chacun ne reçoit que ce qui est près de lui.
+- ⏳ Valeurs partagées (state bags), mondes séparés (instances), tests à plusieurs.
 
-## 7. L'interface (10 %)
+## 11. Sécurité et identité (30 %)
+`██████░░░░░░░░░░░░░░`
+- ✅ Rôles, permissions et limite de requêtes par joueur.
+- ⏳ Identifiants (Discord), permissions façon FiveM, le serveur vérifie tout.
+
+## 12. Notre framework RP (0 %)
+`░░░░░░░░░░░░░░░░░░░░`
+- ⏳ Comme QBCore ou ESX, mais écrit par nous en Lua : personnages, argent, métiers, inventaire, base de données.
+
+## 13. Le panneau admin, comme txAdmin (5 %)
+`█░░░░░░░░░░░░░░░░░░░`
+- ⏳ Panneau web : console, ressources, joueurs, bans, avertissements, redémarrages programmés, bot Discord.
+- ⏳ Le menu admin en jeu relié au panneau.
+
+## 14. L'interface (10 %)
 `██░░░░░░░░░░░░░░░░░░`
 - ✅ Launcher Reverse Roleplay.
 - ⏳ Notre menu Échap, notre carte, notre téléphone et notre HUD.
-- ⏳ Notre propre menu admin.
-- ⏳ Console F8 en jeu.
 
-## 8. La documentation et le public (15 %)
-`███░░░░░░░░░░░░░░░░░`
+## 15. La documentation (10 %)
+`██░░░░░░░░░░░░░░░░░░`
 - ✅ Cette feuille de route publique et les annonces Discord.
-- ⏳ Documentation comme docs.fivem.net : blips, armes, véhicules, peds, natives, nos API.
+- ⏳ Manuels du joueur, du serveur et des scripts, une page par fonction de GTA VI, des exemples.
 
-## 9. Notre framework RP (0 %)
-`░░░░░░░░░░░░░░░░░░░░`
-- ⏳ Comme QBCore ou ESX, mais écrit par nous : joueurs, personnages, argent, métiers, inventaire, base de données.
-
-## 10. Les optimisations (35 %)
-`███████░░░░░░░░░░░░░`
-- ✅ Réglages graphiques trouvés et mis par défaut dans le launcher : image nette (DLSS Ultra qualité), moins de saccades.
-- ✅ Chargement du monde plus rapide (4 fils de lecture au lieu de 2).
-- ⏳ Moins de travail par image pour le mod et le serveur, mesures avant/après.
+## 16. Les optimisations (tout du long) (40 %)
+`████████░░░░░░░░░░░░`
+- ✅ Réglages graphiques mesurés et mis par défaut dans le launcher.
+- ✅ Chargement du monde plus rapide.
+- ⏳ Moins de travail par image, mesures avant/après.
 
 ---
 

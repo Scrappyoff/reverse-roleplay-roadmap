@@ -1,5 +1,11 @@
 # Nouveautés
 
+## 15/12/2026 (soir)
+- Nouvelle feuille de route en 16 étapes, dans l'ordre logique, après une étude complète de FiveM (son code source, sa doc, ses ressources de base, ses natives et txAdmin). On en prend les idées, le code est écrit par nous.
+- Priorités : un lancement propre, puis la base Lua (tout sera en ressources Lua, comme sur FiveM), puis le chargement comme FiveM avec notre écran de chargement, puis la console F8.
+- Le menu admin passe sur F4, avec notre nom.
+- Le launcher affiche les joueurs connectés sur les places du serveur, et JOUER prépare puis lance le jeu.
+
 ## 15/12/2026
 - Image bien plus nette : le launcher passe en DLSS Ultra qualité avec le ray tracing. Fini l'image pixelisée du mode « équilibré ».
 - Plus fluide : génération d'images coupée par défaut (elle donnait un effet « cloud gaming »), pipelines complètes.
