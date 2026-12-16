@@ -1,5 +1,13 @@
 # Nouveautés
 
+## 17/12/2026 (nuit)
+- **Notre ancienne base FiveM tourne en jeu** : qb-core et ox_lib démarrent sur le serveur et dans le jeu, sans erreur. En arrivant, le joueur est connecté à qb-core, et son personnage est créé puis sauvé dans la base de données (en attendant le créateur de personnage).
+- **Gros envois** : les événements de plus de 800 octets (données du personnage, listes) partent en morceaux et sont recollés à l'arrivée, jusqu'à 1 Mo.
+- **Exports complets** : on peut maintenant se passer des fonctions et des objets entre ressources, comme sur FiveM (`exports['qb-core']:GetCoreObject()`).
+- **Filet de sécurité** : une fonction de GTA V qui n'existe pas encore sur GTA VI ne fait plus tomber tout le script ; elle est ignorée et notée une fois dans le journal.
+- Le serveur connaît la position de chaque joueur pour les scripts (`GetPlayerPed`, `GetEntityCoords`).
+- Les repaires des missions de l'histoire (`compound*`) sont de nouveau bloqués : ils avaient sauté par erreur de la liste.
+
 ## 16/12/2026 (nuit)
 - **Base de données** : MariaDB tourne en local (seulement sur ce PC) et le serveur s'y connecte tout seul. Les scripts FiveM écrivent `MySQL.query`, `MySQL.insert.await`… comme avec oxmysql, sans rien changer. Les tables de qb-core sont créées. Tout testé sur la vraie base, y compris les tentatives d'injection SQL (bloquées).
 - Les codes couleur des scripts FiveM (`^1`, `^2`…) ne s'affichent plus en clair dans la console du serveur.

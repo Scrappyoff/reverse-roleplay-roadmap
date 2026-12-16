@@ -6,9 +6,9 @@ Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : 
 
 On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 25 %**
+**Avancement global : 27 %**
 
-`█████░░░░░░░░░░░░░░░` 25 %
+`█████░░░░░░░░░░░░░░░` 27 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
@@ -31,7 +31,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Plus d'écrans multijoueur ni de confidentialité au lancement.
 - ⏳ Les PNJ qui restent (« gros bug PNJ ») trouvés et retirés proprement.
 
-## 2. La base Lua, comme FiveM (53 %)
+## 2. La base Lua, comme FiveM (68 %)
 <!-- poids 6 -->
 - ✅ `fxmanifest.lua`, `ensure`, `restart`, `refresh`, dépendances.
 - ✅ Scripts serveur, client et partagés ; les fichiers client sont envoyés avec un cache.
@@ -42,21 +42,24 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Stockage KVP côté serveur.
 - ✅ `CreateThread`, `Wait`, `SetTimeout`, `vector3`.
 - ✅ Une ressource cassée n'arrête pas les autres, avec des erreurs claires.
-- 🔧 `json.encode` / `json.decode`, `promise` et `Citizen.Await`, `vector4`, `table.clone` (marchent sur le serveur, reste le test en jeu).
-- 🔧 Fichiers d'une autre ressource dans le manifeste (`@ox_lib/init.lua`…), manifestes FiveM (`cerulean`) acceptés.
+- ✅ `json.encode` / `json.decode`, `promise` et `Citizen.Await`, `vector4`, `table.clone`, `table.wipe` (utilisés par qb-core et ox_lib, en jeu).
+- ✅ Fichiers d'une autre ressource dans le manifeste (`@ox_lib/init.lua`…), manifestes FiveM (`cerulean`) acceptés.
+- ✅ Fonctions et objets passés d'une ressource à l'autre par les exports (rappels, objets avec méthodes, comme `GetCoreObject`).
+- ✅ Gros événements réseau (plus de 800 octets) envoyés en morceaux et recollés : jusqu'à 1 Mo vers le joueur, 64 Ko vers le serveur.
 - 🔧 `LoadResourceFile`, `GetResourceState`, `GetInvokingResource`, `GetResourceMetadata`, `ExecuteCommand`.
 - 🔧 La syntaxe Lua propre à FiveM acceptée (`a?.b`, `x += 1`, `` `hash` ``, `!=`), sans changer les numéros de ligne des erreurs.
-- ⏳ `RegisterKeyMapping` (touches réglables).
-- ⏳ KVP côté client.
+- 🔧 `RegisterKeyMapping` (touches réglables) : gardé, reste à relier aux touches.
+- 🔧 KVP côté client (gardé pendant la partie, reste à l'écrire sur le disque).
 - ⏳ Rechargement à chaud d'une ressource côté jeu, sans relancer.
 - ⏳ Les clés `ui_page`, `files`, `loadscreen` du manifeste.
 
-## 3. Les fonctions de GTA VI pour les scripts (20 %)
+## 3. Les fonctions de GTA VI pour les scripts (36 %)
 <!-- poids 5 -->
 - ✅ Les fonctions du jeu appelées depuis l'intérieur de ses scripts (comme ViceHook).
 - ✅ Nos fonctions maison : `RevivePlayer`, `IsPlayerDowned`.
 - 🔧 Une centaine de fonctions typées et testées (joueur, véhicule, heure, météo, contrôles).
-- ⏳ Les familles de base complètes : entités, personnages, véhicules, caméra, chargement des modèles.
+- ✅ Filet de sécurité : une fonction de GTA V absente est ignorée et notée une fois, au lieu de faire tomber tout le script.
+- ✅ Fonctions FiveM du joueur : `PlayerId`, `GetPlayerServerId`, `GetPlayerPed` (aussi sur le serveur, avec sa position et son cap).- ⏳ Les familles de base complètes : entités, personnages, véhicules, caméra, chargement des modèles.
 - ⏳ Créer et supprimer des personnages, véhicules et objets depuis Lua.
 - ⏳ Animations et tâches (`TaskPlayAnim`, entrer dans un véhicule…).
 - ⏳ Blips sur la carte, marqueurs et texte à l'écran.
@@ -155,7 +158,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ MariaDB en local (XAMPP), fermée au réseau : seul ce PC peut s'y connecter.
 - ✅ Requêtes depuis Lua, comme oxmysql (`query`, `single`, `scalar`, `insert`, `update`, anciens noms `MySQL.Async` / `Sync`), avec un connecteur intégré au serveur.
 - ✅ Paramètres échappés (`?`, `@nom`, `:nom`) et transactions (une erreur annule tout).
-- ⏳ Rappels passés par `exports.oxmysql:…` depuis une autre ressource.
+- 🔧 Rappels passés par `exports.oxmysql:…` depuis une autre ressource (marchent sur la vraie base, reste le test en jeu).
 - ⏳ Tables créées par chaque ressource.
 - ⏳ Journal des requêtes lentes.
 
@@ -175,13 +178,14 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Rayon depuis la caméra.
 - ⏳ Propriétés des véhicules (lire et appliquer).
 
-## 12. Le cœur du framework RP (15 %)
+## 12. Le cœur du framework RP (36 %)
 <!-- poids 8 -->
 - ✅ Argent liquide et banque par joueur.
 - ✅ Un métier simple.
-- 🔧 qb-core et ox_lib de notre ancienne base FiveM démarrent sur notre serveur (côté serveur, branchés à la vraie base de données).
+- ✅ qb-core et ox_lib de notre ancienne base FiveM tournent sur notre serveur **et en jeu**, sans erreur.
+- ✅ Un joueur est connecté à qb-core en arrivant : son personnage est créé, puis retrouvé, dans la base (connexion automatique en attendant le créateur de personnage).
 - ⏳ Plusieurs personnages par joueur.
-- ⏳ L'objet joueur avec ses fonctions.
+- ✅ L'objet joueur avec ses fonctions (sauvegarde testée).
 - ⏳ Grades et prise de service.
 - ⏳ Gangs.
 - ⏳ Faim, soif, stress.
