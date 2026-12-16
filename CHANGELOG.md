@@ -1,5 +1,8 @@
 # Nouveautés
 
+## 16/12/2026 (fin d'après-midi)
+- **Fini les gros flashs blancs** : l'écran devenait tout blanc pendant les freezes, de jour comme de nuit. La cause était dans le moteur Vodka : une réserve qui sert à dessiner l'image se remplissait à 100 % pendant les ralentissements, et le moteur sautait alors des étapes du dessin, dont celle qui règle la luminosité. Notre version de Vodka répartit autrement ses réserves (même total, donc rien de plus lourd pour la carte graphique). Testé en jeu : plus de 4 min à traverser toute la carte en noclip, sans flash, et la réserve ne dépasse plus la moitié.
+
 ## 16/12/2026 (après-midi)
 - **Jason et Lucia ne traînent plus dans le monde** : à la fin du chargement, le jeu remettait les deux héros de l'histoire comme personnages. Le mod sait maintenant agir depuis l'intérieur des scripts du jeu (comme le font les outils de la communauté, par exemple ViceHook) : il prend la main sur ces deux personnages puis les retire, sans toucher aux joueurs. Testé en jeu, sans plantage.
 - Ça ouvre la porte au reste : retirer proprement ce que les scripts du jeu gardent, et utiliser des fonctions du jeu qui ne marchaient pas avant.

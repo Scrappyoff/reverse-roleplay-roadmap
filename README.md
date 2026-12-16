@@ -118,11 +118,12 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 - ✅ Le manuel des scripts (ressources, événements, state bags, argent, inventaire).
 - ⏳ Manuels du joueur et du serveur, une page par fonction de GTA VI, des exemples.
 
-## 16. Les optimisations (tout du long) (50 %)
-`██████████░░░░░░░░░░`
+## 16. Les optimisations (tout du long) (55 %)
+`███████████░░░░░░░░░`
 - ✅ Réglages graphiques mesurés et mis par défaut dans le launcher.
 - ✅ Préréglages « SHADDER » dans le launcher (Fluide, FPS max, Élevé, Ultra) : génération d'images 2x et réglages allégés en un clic.
 - ✅ Chargement du monde plus rapide ; les joueurs lointains envoyés moins souvent.
+- ✅ Plus de flash blanc pendant les freezes : notre Vodka répartit autrement les réserves de dessin (testé en jeu).
 - ⏳ Moins de travail par image, mesures avant/après.
 
 ---
