@@ -1,5 +1,12 @@
 # Nouveautés
 
+## 16/12/2026 (soir)
+- **Noclip comme dans notre base FiveM** : N pour l'activer (réservé à l'équipe), la souris donne la direction, W/A/S/D pour avancer et aller de côté, E ou Espace pour monter, Q ou Ctrl pour descendre, Maj pour aller vite. Le personnage devient transparent et ne prend pas de dégâts ; en coupant, il est reposé au sol. Testé en jeu.
+- **Encore moins du jeu de base** : plus de gardes ni de personnages dans les bâtiments (banques…), plus d'armes ni d'objets à ramasser, plus de caméra cinématique quand on ne bouge plus. Testé en jeu. La roue de personnages et le téléphone du jeu sont aussi coupés (à vérifier en jeu).
+- **Échap n'ouvre plus le menu pause de GTA** (collections, exploration, progression). Pour quitter : F10. Notre propre menu Échap viendra avec l'interface.
+- **Préréglages « SHADDER » dans le launcher** : quatre boutons (Fluide, FPS max, Élevé, Ultra) qui reprennent les réglages du launcher SHADDER : génération d'images 2x, DLSS Qualité, Reflex Boost, textures et effets allégés. Le jeu démarre aussi en priorité « au-dessus de la normale ».
+- **Launcher** : un bouton pour revenir à la version d'avant de Vodka, et une option pour garder la version installée.
+
 ## 16/12/2026
 - **Un monde vide, comme sur FiveM** : plus de passants, plus de circulation, plus de voitures garées, plus de trains ni de bateaux. Le jeu ne les crée presque plus, et ce qui apparaît quand même est retiré tout de suite. Tes voitures, celles des autres joueurs, celles du menu F4 et tout ce que créent les ressources restent. Pour remettre du monde : `setr rrp_population 0.5` dans server.cfg. Testé en jeu.
 - **Plus rien du mode histoire** : en plus des missions, les boutiques, garages, immobilier, activités (salle de sport, golf, billard…) et les événements de la rue ne démarrent plus.

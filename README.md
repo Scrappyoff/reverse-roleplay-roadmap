@@ -6,9 +6,9 @@ Refaite le 15/12/2026 après une étude complète de FiveM (idées seulement, co
 
 Mis à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 46 %**
+**Avancement global : 47 %**
 
-`█████████░░░░░░░░░░░` 46 %
+`█████████░░░░░░░░░░░` 47 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, ne marche pas
 
@@ -41,6 +41,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 - ✅ La console F8 : journaux, erreurs, `connect`, `quit`, `resmon`, `bind`, convars `set` / `seta` / `setr`.
 - ✅ La console F8 en Dear ImGui comme FiveM : menus à la souris, Resource Monitor, Réseau, Entités.
 - ✅ Le chat comme FiveM, avec les suggestions de commandes et leurs paramètres.
+- ✅ Le noclip comme dans notre base FiveM (touche N, souris + W/A/S/D).
 - 🔧 Les derniers outils de FiveM : mini-console, cl_drawperf, profiler.
 
 ## 5. Le serveur à part, comme FXServer (75 %)
@@ -66,9 +67,10 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 - ✅ Le RP a ses propres données, le Solo n'est jamais touché.
 - ⏳ Un personnage simple au départ, puis un créateur de personnage homme/femme.
 
-## 9. Le monde (35 %)
-`███████░░░░░░░░░░░░░`
+## 9. Le monde (45 %)
+`█████████░░░░░░░░░░░`
 - ✅ Un monde vide comme sur FiveM : ni passants, ni circulation, ni voitures garées, ni trains, ni bateaux. Les ressources ajoutent ce qu'elles veulent (`setr rrp_population` pour remettre du monde).
+- ✅ Plus rien du jeu de base : ni gardes dans les bâtiments, ni armes ou objets à ramasser, ni caméra cinématique quand on ne bouge plus.
 - ⏳ PNJ pas agressifs, police réglable, carte dévoilée, intérieurs ouverts.
 - ⏳ Véhicules libres, les vrais noms des lieux.
 
@@ -99,9 +101,10 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 - ✅ Relance après un plantage, redémarrages programmés.
 - ⏳ Panneau web, bot Discord, menu F4 relié au panneau.
 
-## 14. L'interface (30 %)
-`██████░░░░░░░░░░░░░░`
+## 14. L'interface (35 %)
+`███████░░░░░░░░░░░░░`
 - ✅ Launcher Reverse Roleplay, avec une fenêtre claire quand le jeu plante.
+- 🔧 Coupés, à tester : la roue de personnages, le téléphone du jeu, et le menu pause de GTA sur Échap (collections, progression ; F10 pour quitter), à tester. Restent du HUD de GTA : le souffle sous l'eau, les aides et le nom du quartier.
 - ⏳ Notre menu Échap, notre carte, notre téléphone et notre HUD.
 
 ## 15. La documentation (35 %)
@@ -110,9 +113,10 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 - ✅ Le manuel des scripts (ressources, événements, state bags, argent, inventaire).
 - ⏳ Manuels du joueur et du serveur, une page par fonction de GTA VI, des exemples.
 
-## 16. Les optimisations (tout du long) (45 %)
-`█████████░░░░░░░░░░░`
+## 16. Les optimisations (tout du long) (50 %)
+`██████████░░░░░░░░░░`
 - ✅ Réglages graphiques mesurés et mis par défaut dans le launcher.
+- ✅ Préréglages « SHADDER » dans le launcher (Fluide, FPS max, Élevé, Ultra) : génération d'images 2x et réglages allégés en un clic.
 - ✅ Chargement du monde plus rapide ; les joueurs lointains envoyés moins souvent.
 - ⏳ Moins de travail par image, mesures avant/après.
 
