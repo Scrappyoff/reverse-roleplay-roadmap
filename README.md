@@ -31,8 +31,9 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 - ✅ Événements dans les deux sens, exports, commandes, convars, erreurs claires ; une ressource cassée n'arrête pas les autres.
 - 🔧 Les fonctions de GTA VI appelables depuis Lua, rangées par famille.
 
-## 3. Le chargement comme FiveM (20 %)
-`████░░░░░░░░░░░░░░░░`
+## 3. Le chargement comme FiveM (25 %)
+`█████░░░░░░░░░░░░░░░`
+- ✅ F8 montre tout ce qui se charge dès le lancement, comme FiveM (fichiers, shaders avec leur hash, mémoire, étapes de l'écran de chargement, scripts du jeu).
 - 🔧 La connexion par étapes : infos, accueil (liste blanche, bans, file d'attente), téléchargement des ressources, apparition.
 - ⏳ Notre écran de chargement par défaut, puis un écran personnalisé en ressource Lua.
 
@@ -43,6 +44,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 - ✅ La console F8 en Dear ImGui comme FiveM : menus à la souris, Resource Monitor, Réseau, Entités.
 - ✅ Le chat comme FiveM, avec les suggestions de commandes et leurs paramètres.
 - ✅ Le noclip comme dans notre base FiveM (touche N, souris + W/A/S/D).
+- ✅ La commande F8 `entites` : tout ce qui est autour de toi (personnages, véhicules, objets) avec le modèle et la distance, et la liste complète dans un fichier.
 - 🔧 Les derniers outils de FiveM : mini-console, cl_drawperf, profiler.
 
 ## 5. Le serveur à part, comme FXServer (75 %)

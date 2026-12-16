@@ -1,5 +1,11 @@
 # Nouveautés
 
+## 16/12/2026 (fin de matinée)
+- **F8 comme sur FiveM, dès le lancement** : tout ce que le moteur charge défile dans la console (fichiers du jeu, shaders avec leur hash, mémoire vidéo, réglages), avec les étapes de l'écran de chargement et chaque script du jeu qui démarre. Testé en jeu.
+- **Commande F8 `entites`** : la liste de tout ce qui est autour de toi à 200 m (personnages, véhicules, objets), avec le modèle, la distance et si un script du jeu le tient. Les plus proches dans F8, tout dans un fichier. Testé en jeu.
+- **Image plus propre** : le launcher ne met plus la génération d'images (elle ajoutait du retard) et met les textures en qualité complète à partir de 8 Go de mémoire vidéo. Testé en jeu.
+- **Les aides d'interaction reviennent** (Triangle / F : ouvrir, fermer…) : les cacher empêchait de savoir ce qu'on pouvait faire.
+
 ## 16/12/2026 (matin)
 - **Le jeu ne reste plus bloqué au chargement** : il restait sur les images de Jason et Lucia, parce que le serveur bloquait deux scripts dont le jeu a besoin pour finir de charger (la maison de départ et le script qui ferme l'écran de chargement). Le second tourne maintenant une seule fois, juste pour finir le chargement, puis il est refusé : plus d'écran noir de l'intro, et les touches marchent dès l'arrivée. Testé en jeu. Il reste le titre « Vice City » pendant 3 s, qui sera caché par notre écran de chargement.
 - **Plus de plantage dans le monde vide** : le mod ne force plus la reprise des voitures et passants du jeu (ça faisait planter). Testé en jeu.
