@@ -31,7 +31,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Plus d'écrans multijoueur ni de confidentialité au lancement.
 - ⏳ Les PNJ qui restent (« gros bug PNJ ») trouvés et retirés proprement.
 
-## 2. La base Lua, comme FiveM (56 %)
+## 2. La base Lua, comme FiveM (53 %)
 <!-- poids 6 -->
 - ✅ `fxmanifest.lua`, `ensure`, `restart`, `refresh`, dépendances.
 - ✅ Scripts serveur, client et partagés ; les fichiers client sont envoyés avec un cache.
@@ -42,9 +42,10 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Stockage KVP côté serveur.
 - ✅ `CreateThread`, `Wait`, `SetTimeout`, `vector3`.
 - ✅ Une ressource cassée n'arrête pas les autres, avec des erreurs claires.
-- ⏳ `json.encode` / `json.decode`, `promise` et `Citizen.Await`.
-- ⏳ Fichiers d'une autre ressource dans le manifeste (`@ox_lib/init.lua`…), `lua54`.
-- ⏳ `LoadResourceFile`, `GetResourceState`, `GetInvokingResource`.
+- 🔧 `json.encode` / `json.decode`, `promise` et `Citizen.Await`, `vector4`, `table.clone` (marchent sur le serveur, reste le test en jeu).
+- 🔧 Fichiers d'une autre ressource dans le manifeste (`@ox_lib/init.lua`…), manifestes FiveM (`cerulean`) acceptés.
+- 🔧 `LoadResourceFile`, `GetResourceState`, `GetInvokingResource`, `GetResourceMetadata`, `ExecuteCommand`.
+- 🔧 La syntaxe Lua propre à FiveM acceptée (`a?.b`, `x += 1`, `` `hash` ``, `!=`), sans changer les numéros de ligne des erreurs.
 - ⏳ `RegisterKeyMapping` (touches réglables).
 - ⏳ KVP côté client.
 - ⏳ Rechargement à chaud d'une ressource côté jeu, sans relancer.
@@ -171,10 +172,11 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Rayon depuis la caméra.
 - ⏳ Propriétés des véhicules (lire et appliquer).
 
-## 12. Le cœur du framework RP (17 %)
+## 12. Le cœur du framework RP (15 %)
 <!-- poids 8 -->
 - ✅ Argent liquide et banque par joueur.
 - ✅ Un métier simple.
+- 🔧 qb-core et ox_lib de notre ancienne base FiveM démarrent sur notre serveur (côté serveur, sans base de données pour l'instant).
 - ⏳ Plusieurs personnages par joueur.
 - ⏳ L'objet joueur avec ses fonctions.
 - ⏳ Grades et prise de service.

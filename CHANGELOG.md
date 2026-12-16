@@ -1,5 +1,10 @@
 # Nouveautés
 
+## 16/12/2026 (nuit)
+- **Les scripts FiveM se chargent sur notre serveur** : on a pris qb-core et ox_lib de notre ancienne base FiveM pour un essai, et ils démarrent maintenant sans erreur côté serveur. Pour ça, notre moteur Lua comprend désormais les ajouts de FiveM : `json`, `promise`/`Citizen.Await`, `vector4`, la syntaxe `a?.b` et `x += 1`, les hash `` `nom` ``, les fichiers d'une autre ressource (`@ox_lib/init.lua`), `LoadResourceFile`, `GetResourceState`, `ExecuteCommand`… Reste : la base de données, le côté jeu, puis les menus en page web.
+- **Sécurité** : un script ne peut pas se donner de droits (`add_ace` refusé hors de server.cfg), ne peut pas charger de code compilé, et ne peut pas appeler Internet (ça donnerait l'adresse du serveur au site appelé).
+- Vérifié en jeu avec le nouveau moteur : les ressources tournent sans erreur, la mort façon FiveM et le chat marchent toujours.
+
 ## 16/12/2026 (soir)
 - **Nouvelle feuille de route, bien plus détaillée** : après une étude complète de FiveM (citizenfx, OneSync, Qbox, QBCore, ox_lib, ox_target), 24 étapes et environ 250 petites tâches, cochées une à une. Le pourcentage est maintenant calculé tout seul : tâches faites et testées en jeu, divisé par le total. Résultat honnête : **23 %** (l'ancienne version disait 50 % parce qu'elle oubliait la NUI, la base de données, la voix, le téléphone, ox_lib…).
 - **Plus d'intro « Vice City » à l'arrivée** : le script de l'intro est de nouveau refusé, et on passe directement du chargement au monde, avec le contrôle du personnage. Testé en jeu sur trois lancements de suite.
