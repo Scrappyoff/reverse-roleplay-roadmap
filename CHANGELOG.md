@@ -1,5 +1,13 @@
 # Nouveautés
 
+## 16/12/2026 (soir)
+- **Nouvelle feuille de route, bien plus détaillée** : après une étude complète de FiveM (citizenfx, OneSync, Qbox, QBCore, ox_lib, ox_target), 24 étapes et environ 250 petites tâches, cochées une à une. Le pourcentage est maintenant calculé tout seul : tâches faites et testées en jeu, divisé par le total. Résultat honnête : **23 %** (l'ancienne version disait 50 % parce qu'elle oubliait la NUI, la base de données, la voix, le téléphone, ox_lib…).
+- **Plus d'intro « Vice City » à l'arrivée** : le script de l'intro est de nouveau refusé, et on passe directement du chargement au monde, avec le contrôle du personnage. Testé en jeu sur trois lancements de suite.
+- **Plus de ralenti avec la roue des armes / de la radio** : mesuré en jeu, la roue faisait tourner le jeu à 16–29 % de sa vitesse ; elle ne ralentit plus rien. Pratique en multijoueur, où le temps ne doit pas ralentir pour un seul joueur. Testé en jeu.
+- **Les aides du jeu (« F ») et les roues sont de nouveau affichées** : l'interface de GTA n'est plus cachée par défaut, et la minicarte et l'argent de l'histoire ne reviennent pas. Le réglage du launcher pour tout cacher existe toujours, désactivé par défaut. Reste à vérifier les aides devant chaque type d'objet.
+- **Plus de sang ni de blessures quand on se relève** après être tombé à terre. Testé en jeu.
+- Vidéo de présentation (mort façon FiveM, F8, resmon, chat) postée sur le Discord.
+
 ## 16/12/2026 (début de soirée)
 - **La mort comme sur FiveM** : quand tu prends trop de dégâts, tu tombes à terre au lieu de mourir. Plus d'écran rouge, plus d'écran noir, et plus de réveil ailleurs avec la caméra bloquée (la mort du jeu n'allait jamais au bout sur notre serveur). Un message montre le temps qui reste ; après 20 s, **E** te relève là où tu es tombé. Testé en jeu : à terre, E, debout au même endroit, le personnage bouge normalement.
 - **`/revive [ID]`** pour l'équipe : relève un joueur à terre (toi-même sans ID). Testé en jeu.

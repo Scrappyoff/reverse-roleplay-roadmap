@@ -2,130 +2,317 @@
 
 Une plateforme RP sur GTA VI, dans l'esprit de FiveM : un monde propre au départ, des ressources en Lua, un serveur à part avec son panneau admin, et notre propre framework RP par-dessus.
 
-Refaite le 15/12/2026 après une étude complète de FiveM (idées seulement, code écrit par nous). On avance **dans l'ordre** : chaque étape s'appuie sur la précédente.
+Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : citizenfx, OneSync, Qbox, QBCore, ox_lib, ox_inventory, ox_target. On n'en a pris que les idées, et tout le code est écrit par nous. Chaque étape est découpée en petites tâches, cochées une à une. Le % d'une étape, c'est le nombre de tâches faites **et testées en jeu**, divisé par le nombre total de tâches. L'ancienne version annonçait 50 % parce qu'elle oubliait des pans entiers ; celle-ci compte tout.
 
-Mis à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
+On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 50 %**
+**Avancement global : 23 %**
 
-`██████████░░░░░░░░░░` 50 %
+`████░░░░░░░░░░░░░░░░` 23 %
 
-Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, ne marche pas
+Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
 ---
 
-## 1. Un lancement propre (75 %)
-`███████████████░░░░░`
-- ✅ Le launcher règle le jeu tout seul : image nette, chargement rapide, plus de réglages qui reviennent.
-- ✅ JOUER prépare les shaders puis lance le jeu, à chaque fois.
-- ✅ Rien de l'histoire au départ : intro, missions, contacts, mais aussi boutiques, garages, activités et événements de rue refusés au lancement.
-- ✅ L'argent de l'histoire retiré : 0 $ au départ, l'argent du RP est celui des ressources.
-- 🔧 Reste : le téléphone, les objectifs et le menu pause du jeu.
-- ✅ Plus de popup « Sauvegarde automatique impossible », plus aucune sauvegarde automatique en RP.
-- ✅ Le chargement va jusqu'au monde sans rester bloqué, et les commandes marchent dès l'arrivée.
-- ⏳ Plus d'écran multijoueur, de confidentialité ni de choix de profil.
+## 1. Un lancement propre, un monde vierge (64 %)
+<!-- poids 4 -->
+- ✅ Le launcher règle le jeu tout seul (image nette, chargement rapide).
+- ✅ JOUER prépare les shaders puis lance le jeu.
+- ✅ Les scripts de l'histoire sont refusés au lancement (missions, contacts, boutiques, activités, événements de rue).
+- ✅ L'argent de l'histoire est retiré : 0 $ au départ.
+- ✅ Plus de sauvegarde automatique en RP.
+- ✅ Un monde vide : plus de passants, de circulation ni de voitures garées.
+- ✅ Jason et Lucia ne traînent plus dans le monde.
+- ✅ Plus d'intro « Vice City » à l'arrivée : on passe directement du chargement au monde.
+- ✅ Plus de ralenti quand on ouvre la roue des armes ou de la radio.
+- 🔧 Les aides du jeu (« F » pour ouvrir, entrer…) et les roues sont de nouveau affichées, sans la minicarte ni l'argent de l'histoire.
+- 🔧 Le téléphone, les rappels et les objectifs de l'histoire coupés.
+- ⏳ Le profil choisi tout seul (plus besoin d'appuyer sur Maj).
+- ⏳ Plus d'écrans multijoueur ni de confidentialité au lancement.
+- ⏳ Les PNJ qui restent (« gros bug PNJ ») trouvés et retirés proprement.
 
-## 2. La base Lua (85 %)
-`█████████████████░░░`
-- ✅ Les ressources comme FiveM (`fxmanifest.lua`, `ensure`, `restart`, dépendances), côté serveur et côté jeu.
-- ✅ Événements dans les deux sens, exports, commandes, convars, erreurs claires ; une ressource cassée n'arrête pas les autres.
-- 🔧 Les fonctions de GTA VI appelables depuis Lua, rangées par famille.
+## 2. La base Lua, comme FiveM (56 %)
+<!-- poids 6 -->
+- ✅ `fxmanifest.lua`, `ensure`, `restart`, `refresh`, dépendances.
+- ✅ Scripts serveur, client et partagés ; les fichiers client sont envoyés avec un cache.
+- ✅ Événements locaux et réseau, `source`, filtre `RegisterNetEvent`.
+- ✅ Exports entre ressources.
+- ✅ `RegisterCommand` avec droits.
+- ✅ Convars (`GetConvar`, `setr`).
+- ✅ Stockage KVP côté serveur.
+- ✅ `CreateThread`, `Wait`, `SetTimeout`, `vector3`.
+- ✅ Une ressource cassée n'arrête pas les autres, avec des erreurs claires.
+- ⏳ `json.encode` / `json.decode`, `promise` et `Citizen.Await`.
+- ⏳ Fichiers d'une autre ressource dans le manifeste (`@ox_lib/init.lua`…), `lua54`.
+- ⏳ `LoadResourceFile`, `GetResourceState`, `GetInvokingResource`.
+- ⏳ `RegisterKeyMapping` (touches réglables).
+- ⏳ KVP côté client.
+- ⏳ Rechargement à chaud d'une ressource côté jeu, sans relancer.
+- ⏳ Les clés `ui_page`, `files`, `loadscreen` du manifeste.
 
-## 3. Le chargement comme FiveM (25 %)
-`█████░░░░░░░░░░░░░░░`
-- ✅ F8 montre tout ce qui se charge dès le lancement, comme FiveM (fichiers, shaders avec leur hash, mémoire, étapes de l'écran de chargement, scripts du jeu).
-- 🔧 La connexion par étapes : infos, accueil (liste blanche, bans, file d'attente), téléchargement des ressources, apparition.
-- ⏳ Notre écran de chargement par défaut, puis un écran personnalisé en ressource Lua.
+## 3. Les fonctions de GTA VI pour les scripts (20 %)
+<!-- poids 5 -->
+- ✅ Les fonctions du jeu appelées depuis l'intérieur de ses scripts (comme ViceHook).
+- ✅ Nos fonctions maison : `RevivePlayer`, `IsPlayerDowned`.
+- 🔧 Une centaine de fonctions typées et testées (joueur, véhicule, heure, météo, contrôles).
+- ⏳ Les familles de base complètes : entités, personnages, véhicules, caméra, chargement des modèles.
+- ⏳ Créer et supprimer des personnages, véhicules et objets depuis Lua.
+- ⏳ Animations et tâches (`TaskPlayAnim`, entrer dans un véhicule…).
+- ⏳ Blips sur la carte, marqueurs et texte à l'écran.
+- ⏳ Fonctions qui renvoient plusieurs valeurs (pointeurs) et textes.
+- ⏳ Une page de doc par fonction, générée automatiquement.
+- ⏳ Un traceur de fonctions dans F8.
 
-## 4. La console F8 et le menu admin F4 (95 %)
-`███████████████████░`
-- ✅ Le menu admin sur F4, avec notre nom, réservé à l'équipe (droits envoyés par le serveur).
-- ✅ La console F8 : journaux, erreurs, `connect`, `quit`, `resmon`, `bind`, convars `set` / `seta` / `setr`.
-- ✅ La console F8 en Dear ImGui comme FiveM : menus à la souris, Resource Monitor, Réseau, Entités.
-- ✅ Le chat comme FiveM, avec les suggestions de commandes et leurs paramètres.
-- ✅ Le noclip comme dans notre base FiveM (touche N, souris + W/A/S/D).
-- ✅ La commande F8 `entites` : tout ce qui est autour de toi (personnages, véhicules, objets) avec le modèle et la distance, et la liste complète dans un fichier.
-- 🔧 Les derniers outils de FiveM : mini-console, cl_drawperf, profiler.
+## 4. Le serveur, comme FXServer (50 %)
+<!-- poids 5 -->
+- ✅ `server.cfg` : `exec`, `set`, `setr`, `sets`, `ensure`.
+- ✅ Infos du serveur et liste des joueurs, sans jamais montrer l'adresse.
+- ✅ Serveur de fichiers pour les ressources.
+- ✅ Superviseur qui relance le serveur après un plantage.
+- ✅ Reconnexion automatique des joueurs.
+- ⏳ Le serveur dans sa propre fenêtre de console, plus pratique.
+- ⏳ Rejoindre par un nom ou un code, sans adresse.
+- ⏳ Places max qui comptent aussi les joueurs en train de se connecter.
+- ⏳ File d'attente avec priorités.
+- ⏳ Journal des connexions (adresse masquée).
 
-## 5. Le serveur à part, comme FXServer (75 %)
-`███████████████░░░░░`
-- ✅ `server.cfg` façon FiveM, `exec`, rôles et permissions, liste blanche, bans.
-- ✅ Un superviseur qui relance le serveur après un plantage, et les joueurs qui se reconnectent tout seuls.
-- ✅ Infos publiques du serveur sans jamais son adresse.
-- ⏳ Le serveur en programme à part avec sa console ; se connecter par un nom ou un code de serveur.
+## 5. Sécurité et identité (30 %)
+<!-- poids 5 -->
+- ✅ Une licence par PC.
+- ✅ Les droits comme FiveM (`add_ace`, `add_principal`, `command.<nom>`).
+- ✅ Limites d'événements par joueur.
+- 🔧 Les positions impossibles refusées.
+- ⏳ Les abus d'événements jetés, puis le joueur expulsé s'il insiste.
+- ⏳ Commandes `test_ace` et `list_aces` pour vérifier les droits.
+- ⏳ Identifiant Discord.
+- ⏳ Liste blanche des événements qu'un joueur peut envoyer.
+- ⏳ Vérifications côté serveur (distances, montants).
+- ⏳ Vérification que le jeu du joueur n'est pas modifié.
 
-## 6. Nettoyer notre mod (5 %)
-`█░░░░░░░░░░░░░░░░░░░`
-- 🔧 Bug des interactions qui s'annulent (il faut appuyer plusieurs fois) : à tester ensemble.
-- ⏳ Retirer les anciens bricolages, le moins de travail possible à chaque image.
+## 6. La connexion et le chargement, comme FiveM (25 %)
+<!-- poids 4 -->
+- ✅ Chaque étape du chargement affichée dans F8.
+- ✅ Les messages du serveur pendant la connexion (attente, refus).
+- ⏳ Ces messages affichés à l'écran.
+- ⏳ Notre écran de chargement, de l'appui sur JOUER jusqu'au monde.
+- ⏳ L'écran de chargement en ressource (le loading screen de la base Reverse).
+- ⏳ L'écran fermé par la ressource quand le joueur est prêt.
+- ⏳ Le joueur figé et caché jusqu'à ce que le sol soit chargé, puis un fondu.
+- ⏳ Une barre de progression qui suit vraiment le chargement.
 
-## 7. Les ressources de base, en Lua (60 %)
-`████████████░░░░░░░░`
-- 🔧 Apparition et réapparition, événements de mort et de véhicule, chat (`/me`, `/annonce`, mots interdits).
-- ✅ La mort comme sur FiveM : à terre au lieu de la mort du jeu (plus d'écran rouge ni noir), E après 20 s pour se relever sur place, `/revive [ID]` pour l'équipe.
-- ✅ Une ressource d'exemple commentée pour apprendre.
+## 7. La console F8 et les outils de dev (38 %)
+<!-- poids 3 -->
+- ✅ Console F8 comme FiveM (ImGui, couleurs, historique, Tab).
+- ✅ `connect`, `quit`, `disconnect`, `bind`, `cl_drawfps`, `set`.
+- ✅ Resource Monitor, fenêtre Réseau.
+- ✅ Noclip (N).
+- ✅ `entites` : tout ce qui est autour avec son vrai nom.
+- ⏳ `/tpm` : aller au point posé sur la carte.
+- ⏳ `/tp x y z`, `/tp ID`, `/bring`, `/back`.
+- ⏳ `/coords` à l'écran et `/copycoords` dans le presse-papiers.
+- ⏳ `/car`, `/dv`, `/fix`, `/heal`, `/god`.
+- ⏳ Infos du véhicule à l'écran (vitesse, rapport, régime, état).
+- ⏳ L'inspecteur : tout sur ce qu'on vise (modèle, état, propriétaire).
+- ⏳ Créateur de zones et outil pour placer des objets.
+- ⏳ Navigateurs de personnages, véhicules et objets.
+
+## 8. Les pages web en jeu (NUI) (0 %)
+<!-- poids 8 -->
+- ⏳ Le moteur web, au-dessus de l'image du jeu.
+- ⏳ `ui_page` d'une ressource.
+- ⏳ `SendNUIMessage`, du Lua vers la page.
+- ⏳ `RegisterNUICallback`, de la page vers le Lua.
+- ⏳ `SetNuiFocus` : clavier et souris pour la page.
+- ⏳ Plusieurs pages affichées en même temps.
+- ⏳ Une page affichée sur un écran dans le monde.
+- ⏳ Outils de développeur pour les pages.
+
+## 9. Notre OneSync (31 %)
+<!-- poids 12 -->
+- ✅ Les joueurs synchronisés (position, animations, véhicules).
+- ✅ Véhicules et PNJ relayés d'un joueur à l'autre.
+- ✅ Les joueurs lointains envoyés moins souvent.
+- ✅ State bags (`GlobalState`, `Player(id).state`).
+- ✅ Routing buckets pour les joueurs (instances).
+- ⏳ `Entity(netId).state`.
+- ⏳ Le serveur connaît chaque entité (numéro réseau, modèle, position, instance).
+- ⏳ Un seul propriétaire par entité, qui passe au joueur le plus proche.
+- ⏳ Ce qui arrive à une entité quand son propriétaire part.
+- ⏳ Véhicules créés par le serveur, qui restent.
+- ⏳ Fonctions serveur qui lisent l'état des entités.
+- ⏳ Contrôle de qui peut créer des entités.
+- ⏳ Instances complètes, avec leurs entités.
+- ⏳ Événements de création et de suppression d'entités, dégâts annulables.
+- ⏳ Tests avec plusieurs vrais joueurs, puis des bots à 32 et 64.
+- ⏳ 128 joueurs et plus, avec la bande passante mesurée.
+
+## 10. La base de données (17 %)
+<!-- poids 4 -->
+- ✅ Stockage simple (KVP) en attendant.
+- ⏳ MariaDB en local.
+- ⏳ Requêtes depuis Lua, comme oxmysql (`query`, `single`, `insert`, `update`).
+- ⏳ Requêtes préparées et transactions.
+- ⏳ Tables créées par chaque ressource.
+- ⏳ Journal des requêtes lentes.
+
+## 11. La bibliothèque des scripts, comme ox_lib (0 %)
+<!-- poids 6 -->
+- ⏳ Callbacks entre jeu et serveur.
+- ⏳ Notifications.
+- ⏳ Barres de progression.
+- ⏳ Menus (contextuel et au clavier).
+- ⏳ Fenêtres de saisie et d'alerte.
+- ⏳ Texte d'aide à l'écran.
+- ⏳ Zones (boîte, sphère, polygone) et points.
+- ⏳ Langues.
+- ⏳ Commandes avec aide et droits, touches réglables.
+- ⏳ Trouver le joueur, le véhicule ou l'objet le plus proche.
+- ⏳ Chargement des modèles et animations.
+- ⏳ Rayon depuis la caméra.
+- ⏳ Propriétés des véhicules (lire et appliquer).
+
+## 12. Le cœur du framework RP (17 %)
+<!-- poids 8 -->
+- ✅ Argent liquide et banque par joueur.
+- ✅ Un métier simple.
+- ⏳ Plusieurs personnages par joueur.
+- ⏳ L'objet joueur avec ses fonctions.
+- ⏳ Grades et prise de service.
+- ⏳ Gangs.
+- ⏳ Faim, soif, stress.
+- ⏳ Listes partagées : objets, métiers, véhicules.
+- ⏳ Paie.
+- ⏳ Sauvegarde régulière et au départ du joueur.
+- ⏳ Événements « joueur chargé » et « joueur parti ».
+- ⏳ Droits selon le métier et le gang.
+
+## 13. Le personnage et l'apparition (33 %)
+<!-- poids 6 -->
+- ✅ Points de réapparition choisis par le serveur.
+- ✅ La mort comme sur FiveM : à terre, E pour se relever, `/revive`.
+- ✅ Plus de sang ni de blessures sur le corps quand on se relève.
+- ⏳ Deux personnages de base, homme et femme, neutres.
+- ⏳ Choix du personnage, à part des autres joueurs.
+- ⏳ Création de l'identité (nom, date de naissance).
+- ⏳ Créateur d'apparence (le créateur de la base Reverse).
+- ⏳ Tenues enregistrées.
+- ⏳ Choix du lieu d'apparition.
+
+## 14. Les ressources de base (38 %)
+<!-- poids 4 -->
+- ✅ Le chat (T, `/me`, `/annonce`, mots interdits).
+- ✅ Les événements de mort et de véhicule.
+- ✅ Une ressource d'exemple commentée.
+- 🔧 Suggestions de commandes dans le chat.
+- ⏳ Le chat en page web, avec les accents.
 - ⏳ Les noms au-dessus des joueurs en ressource.
+- ⏳ Météo et heure synchronisées par une ressource.
+- ⏳ Liste des joueurs.
 
-## 8. Le joueur (10 %)
-`██░░░░░░░░░░░░░░░░░░`
-- ✅ Le RP a ses propres données, le Solo n'est jamais touché.
-- ⏳ Un personnage simple au départ, puis un créateur de personnage homme/femme.
+## 15. Le monde (14 %)
+<!-- poids 4 -->
+- ✅ Toute la carte inventoriée (1,67 million d'objets placés).
+- ⏳ La carte sans les icônes de l'histoire.
+- ⏳ Intérieurs ouverts.
+- ⏳ Véhicules libres, sans clé de l'histoire.
+- ⏳ Vrais noms des lieux.
+- ⏳ Braquages et « Fouiller » du jeu coupés à la source.
+- ⏳ Portes verrouillables par script.
 
-## 9. Le monde (55 %)
-`███████████░░░░░░░░░`
-- ✅ Toute la carte inventoriée : 1,67 million d'objets placés, avec leur nom, leur position et leur catégorie (distributeurs de billets, pompes à essence, cabines, caisses, intérieurs…).
-- ✅ Un monde vide comme sur FiveM : ni passants, ni circulation, ni voitures garées, ni trains, ni bateaux. Les ressources ajoutent ce qu'elles veulent (`setr rrp_population` pour remettre du monde).
-- ✅ Plus de Jason ni de Lucia dans le monde : le mod les retire depuis les scripts du jeu.
-- ✅ Plus rien du jeu de base : ni gardes dans les bâtiments, ni armes ou objets à ramasser, ni caméra cinématique quand on ne bouge plus.
-- ⏳ PNJ pas agressifs, police réglable, carte dévoilée, intérieurs ouverts.
-- ⏳ Véhicules libres, les vrais noms des lieux.
+## 16. L'inventaire et les interactions (13 %)
+<!-- poids 5 -->
+- ✅ Inventaire côté serveur (poids, donner, utiliser).
+- ⏳ L'inventaire en page web.
+- ⏳ Infos sur chaque objet (numéro de série, usure…).
+- ⏳ Coffres, coffre de voiture, objets au sol.
+- ⏳ Magasins.
+- ⏳ Armes comme objets.
+- ⏳ Le ciblage avec Alt, comme ox_target.
+- ⏳ Menu radial.
 
-## 10. Le multijoueur, notre OneSync (40 %)
-`████████░░░░░░░░░░░░`
-- ✅ Joueurs, véhicules et PNJ synchronisés entre les joueurs.
-- 🔧 Chacun reçoit moins souvent ce qui est loin ; valeurs partagées (state bags) ; mondes séparés (instances).
-- ⏳ Le serveur connaît toutes les entités et leur propriétaire ; tests à plusieurs.
+## 17. L'interface (29 %)
+<!-- poids 4 -->
+- ✅ Launcher Reverse Roleplay.
+- ✅ Le HUD de l'histoire caché (argent, minicarte).
+- ⏳ Le HUD Reverse (santé, faim, soif, voix).
+- ⏳ HUD du véhicule.
+- ⏳ Notre menu Échap.
+- ⏳ Notre carte.
+- ⏳ Réglages du joueur enregistrés.
 
-## 11. Sécurité et identité (70 %)
-`██████████████░░░░░░`
-- ✅ La licence : une identité par PC, impossible à voler, pour les bans et la liste blanche.
-- ✅ Rôles, permissions et limite de requêtes par joueur.
-- ✅ Les accès comme sur FiveM : `add_principal` et `add_ace` dans server.cfg.
-- 🔧 Le serveur vérifie ce que les joueurs envoient (positions impossibles déjà refusées).
-- ⏳ Le compte Discord comme identifiant.
+## 18. La voix (0 %)
+<!-- poids 5 -->
+- ⏳ Serveur de voix.
+- ⏳ Micro et son compressé.
+- ⏳ Voix de proximité en 3D, trois portées.
+- ⏳ Radio.
+- ⏳ Appels téléphoniques.
+- ⏳ Qui parle à l'écran, appuyer pour parler, réduction du bruit.
 
-## 12. Notre framework RP (35 %)
-`███████░░░░░░░░░░░░░`
-- ✅ La sauvegarde pour les scripts (KVP), gardée par licence.
-- ✅ L'argent (liquide, banque) et les métiers.
-- ✅ L'inventaire avec poids, donner, utiliser.
-- ⏳ Les personnages, une vraie base de données si besoin.
+## 19. L'économie et les services (0 %)
+<!-- poids 7 -->
+- ⏳ Comptes en banque perso et société.
+- ⏳ Distributeurs de billets (289 repérés sur la carte).
+- ⏳ Factures.
+- ⏳ Garages et fourrière.
+- ⏳ Concession.
+- ⏳ Clés de véhicule.
+- ⏳ Essence (386 pompes repérées).
+- ⏳ Logements.
+- ⏳ Mairie, carte d'identité, permis.
+- ⏳ Menu patron.
+- ⏳ EMS : prise de service, alertes, soins, hôpital.
+- ⏳ Métiers de départ (taxi, dépanneuse, livreur).
 
-## 13. Le panneau admin, comme txAdmin (30 %)
-`██████░░░░░░░░░░░░░░`
-- ✅ Dossiers des joueurs dans la console : avertissements, notes, pseudos, temps de jeu.
-- ✅ Relance après un plantage, redémarrages programmés.
-- ⏳ Panneau web, bot Discord, menu F4 relié au panneau.
+## 20. Le téléphone (0 %)
+<!-- poids 4 -->
+- ⏳ Le téléphone en page web.
+- ⏳ Contacts et SMS.
+- ⏳ Appels.
+- ⏳ Banque.
+- ⏳ Annonces et réseau social.
+- ⏳ Photos.
 
-## 14. L'interface (35 %)
-`███████░░░░░░░░░░░░░`
-- ✅ Launcher Reverse Roleplay, avec une fenêtre claire quand le jeu plante.
-- 🔧 Coupés, à tester : la roue de personnages, le téléphone du jeu, et le menu pause de GTA sur Échap (collections, progression ; F10 pour quitter), à tester. Restent du HUD de GTA : le souffle sous l'eau, les aides et le nom du quartier.
-- ⏳ Notre menu Échap, notre carte, notre téléphone et notre HUD.
+## 21. Le panneau admin, comme txAdmin (30 %)
+<!-- poids 4 -->
+- ✅ Superviseur du serveur.
+- ✅ Redémarrages programmés, avec avertissements.
+- ✅ Dossier de chaque joueur (avertissements, notes, temps de jeu).
+- ⏳ Notre nouveau menu admin en jeu.
+- ⏳ Panneau web local.
+- ⏳ Comptes admin.
+- ⏳ Processeur et mémoire du serveur.
+- ⏳ Bans temporaires, liste blanche.
+- ⏳ Bot Discord.
+- ⏳ Journal des actions des admins.
 
-## 15. La documentation (35 %)
-`███████░░░░░░░░░░░░░`
+## 22. Ajouter du contenu (recherche) (0 %)
+<!-- poids 3 -->
+- ⏳ Comprendre les archives du jeu.
+- ⏳ Remplacer des textures.
+- ⏳ Ajouter des véhicules et des vêtements.
+- ⏳ Ajouter des cartes et des intérieurs.
+- ⏳ Les envoyer aux joueurs, avec un cache.
+
+## 23. La documentation (33 %)
+<!-- poids 2 -->
 - ✅ Cette feuille de route publique et les annonces Discord.
-- ✅ Le manuel des scripts (ressources, événements, state bags, argent, inventaire).
-- ⏳ Manuels du joueur et du serveur, une page par fonction de GTA VI, des exemples.
+- ✅ Le manuel des scripts.
+- ⏳ Le manuel du joueur.
+- ⏳ Le manuel du serveur.
+- ⏳ Les fonctions de GTA VI, les événements et les réglages, une page chacun.
+- ⏳ Des recettes pas à pas.
 
-## 16. Les optimisations (tout du long) (55 %)
-`███████████░░░░░░░░░`
-- ✅ Réglages graphiques mesurés et mis par défaut dans le launcher.
-- ✅ Préréglages « SHADDER » dans le launcher (Fluide, FPS max, Élevé, Ultra) : génération d'images 2x et réglages allégés en un clic.
-- ✅ Chargement du monde plus rapide ; les joueurs lointains envoyés moins souvent.
-- ✅ Plus de flash blanc pendant les freezes : notre Vodka répartit autrement les réserves de dessin (testé en jeu).
-- ⏳ Moins de travail par image, mesures avant/après.
+## 24. Les optimisations (tout du long) (50 %)
+<!-- poids 3 -->
+- ✅ Réglages graphiques mesurés et mis par défaut.
+- ✅ Préréglages dans le launcher.
+- ✅ Chargement du monde plus rapide.
+- ✅ Plus de flash blanc pendant les freezes.
+- ⏳ Retirer les anciens bricolages.
+- ⏳ Moins de travail à chaque image, mesures avant/après.
+- ⏳ Plus de gel pendant le chargement des textures.
+- ⏳ Tests automatiques en jeu.
 
 ---
 

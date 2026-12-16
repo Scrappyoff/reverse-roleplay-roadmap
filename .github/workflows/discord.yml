@@ -51,7 +51,7 @@ jobs:
           PLEIN=$(( PCT / 5 ))
           BARRE=$(printf '█%.0s' $(seq 1 $PLEIN 2>/dev/null))$(printf '░%.0s' $(seq 1 $(( 20 - PLEIN )) 2>/dev/null))
           # Avancement de chaque étape (lignes « ## N. Nom (X %) »).
-          ETAPES=$(grep -oP '^## \K[0-9]+\. .*\([0-9]+ %\)' README.md | sed -E 's/^([0-9]+)\. (.*) \(([0-9]+) %\)$/`\3 %` \1. \2/' | head -n 20)
+          ETAPES=$(grep -oP '^## \K[0-9]+\. .*\([0-9]+ %\)' README.md | sed -E 's/^([0-9]+)\. (.*) \(([0-9]+) %\)$/`\3 %` \1. \2/' | head -n 30)
           jq -n \
             --arg titre "$TITRE" --arg texte "$TEXTE" --arg url "$COMMIT_URL" --arg repo "$REPO_URL" --arg site "$SITE_URL" \
             --arg barre "$BARRE" --arg pct "$PCT" --arg etapes "$ETAPES" \
