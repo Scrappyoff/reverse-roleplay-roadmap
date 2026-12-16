@@ -101,16 +101,18 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Le joueur figé et caché jusqu'à ce que le sol soit chargé, puis un fondu.
 - ⏳ Une barre de progression qui suit vraiment le chargement.
 
-## 7. La console F8 et les outils de dev (38 %)
+## 7. La console F8 et les outils de dev (53 %)
 <!-- poids 3 -->
 - ✅ Console F8 comme FiveM (ImGui, couleurs, historique, Tab).
 - ✅ `connect`, `quit`, `disconnect`, `bind`, `cl_drawfps`, `set`.
 - ✅ Resource Monitor, fenêtre Réseau.
 - ✅ Noclip (N).
 - ✅ `entites` : tout ce qui est autour avec son vrai nom.
-- ⏳ `/tpm` : aller au point posé sur la carte.
-- ⏳ `/tp x y z`, `/tp ID`, `/bring`, `/back`.
-- ⏳ `/coords` à l'écran et `/copycoords` dans le presse-papiers.
+- 🔧 `tpm` : aller au point posé sur la carte (même fonction que le menu F4, reste à tester en commande).
+- ✅ `tp x y [z]` (au sol si pas de z) et `back`, dans F8 ou le chat, avec les droits du serveur.
+- ⏳ `/tp ID`, `/bring ID`.
+- ✅ `coords` : la position et le cap affichés en continu.
+- ✅ `copycoords [v4|v3|json|lua|cfg]` : la position copiée, prête à coller dans un script ou dans server.cfg.
 - ⏳ `/car`, `/dv`, `/fix`, `/heal`, `/god`.
 - ⏳ Infos du véhicule à l'écran (vitesse, rapport, régime, état).
 - ⏳ L'inspecteur : tout sur ce qu'on vise (modèle, état, propriétaire).

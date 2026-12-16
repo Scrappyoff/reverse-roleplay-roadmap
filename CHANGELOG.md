@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 16/12/2026 (nuit)
+- **Outils de dev comme FiveM** : `coords` affiche ta position et ton cap en continu, `copycoords` la copie (formats `vector4`, `vector3`, json, lua, ou une ligne prête pour server.cfg), `tp x y z` te téléporte (au sol si tu ne donnes pas la hauteur) et `back` te ramène. Dans la console F8 ou le chat, avec les droits du serveur. Testé en jeu.
 - **Les scripts FiveM se chargent sur notre serveur** : on a pris qb-core et ox_lib de notre ancienne base FiveM pour un essai, et ils démarrent maintenant sans erreur côté serveur. Pour ça, notre moteur Lua comprend désormais les ajouts de FiveM : `json`, `promise`/`Citizen.Await`, `vector4`, la syntaxe `a?.b` et `x += 1`, les hash `` `nom` ``, les fichiers d'une autre ressource (`@ox_lib/init.lua`), `LoadResourceFile`, `GetResourceState`, `ExecuteCommand`… Reste : la base de données, le côté jeu, puis les menus en page web.
 - **Sécurité** : un script ne peut pas se donner de droits (`add_ace` refusé hors de server.cfg), ne peut pas charger de code compilé, et ne peut pas appeler Internet (ça donnerait l'adresse du serveur au site appelé).
 - Vérifié en jeu avec le nouveau moteur : les ressources tournent sans erreur, la mort façon FiveM et le chat marchent toujours.
