@@ -13,6 +13,8 @@
 
   var SOURCES = { roadmap: "../README.md", nouveautes: "../CHANGELOG.md" };
   var JOURS_VISIBLES = 3;
+  // Lien d'invitation Discord affiché en haut à droite (vide = bouton caché). Jamais le webhook !
+  var DISCORD_INVITE = "https://discord.gg/reversevi";
   // Animations seulement si le visiteur ne demande pas de les réduire (classe posée dans index.html).
   var ANIM = document.documentElement.classList.contains("anim");
 
@@ -156,7 +158,7 @@
     return point;
   }
 
-  /* ---------- Affichage ---------- */
+  /* ---------- Outils d'affichage ---------- */
 
   function el(tag, classe, html) {
     var n = document.createElement(tag);
@@ -165,41 +167,109 @@
     return n;
   }
 
-  function afficherAccueil(rm, jours) {
-    if (rm.intro) document.getElementById("intro").innerHTML = enLigne(nettoyer(rm.intro));
-    var pct = rm.global !== null ? rm.global : moyenne(rm.etapes);
-    var jauge = document.getElementById("jauge");
-    jauge.setAttribute("aria-label", "Avancement global : " + pct + " %");
-    // La jauge se remplit et le nombre compte en même temps (même durée, même courbe).
-    setTimeout(function () {
-      jauge.style.setProperty("--p", pct);
-      compter(document.getElementById("global"), pct, " %", 1600);
-    }, ANIM ? 450 : 0);
+  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  var MOIS_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 
-    if (jours.length) {
-      var maj = document.getElementById("maj");
-      maj.innerHTML = '<i class="point-vivant"></i>Dernière nouveauté : <b>' + echapper(jours[0].titre) + "</b>";
-      maj.hidden = false;
+  function court(md) {
+    var t = texteBrut(md).trim();
+    var a = t.match(/^([^:]{1,20})\s:\s(.+)$/);
+    if (a) t = a[2];
+    t = t.split(/[.;](?:\s|$)|\s\(/)[0].trim();
+    if (t.length > 82) t = t.slice(0, t.lastIndexOf(" ", 78)) + "…";
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+
+  function pluriel(n, un, plusieurs) { return n + " " + (n > 1 ? plusieurs : un); }
+
+  /* ---------- Images d'ambiance ----------
+   * Par défaut : des morceaux variés de la bannière du launcher.
+   * Si tu mets tes propres captures du jeu dans site/images/ambiance/ (1.jpg, 2.jpg … 8.jpg),
+   * elles sont utilisées à la place, partout : mosaïque, nouveautés sans capture, galerie.
+   */
+  var DECOUPES = [
+    { taille: "420% auto", pos: "76% 18%" },   // la fille en costume
+    { taille: "260% auto", pos: "2% 100%" },   // les voitures
+    { taille: "500% auto", pos: "14% 0%" },    // le perso de gauche
+    { taille: "240% auto", pos: "100% 100%" }, // la rue, la nuit
+    { taille: "400% auto", pos: "0% 72%" },    // les immeubles
+    { taille: "620% auto", pos: "31% 22%" },   // les tours de la ville
+    { taille: "420% auto", pos: "100% 88%" },  // la montre et le gobelet
+    { taille: "380% auto", pos: "60% 100%" }   // le carrefour
+  ];
+  var photos = [];
+  var rangImage = 3; // les 3 premières images sont déjà dans la mosaïque
+
+  // On cherche 1.jpg, puis 2.jpg… et on s'arrête à la première qui manque.
+  function chercherAmbiances() {
+    return new Promise(function (fini) {
+      (function essai(i) {
+        if (i > 8) return fini();
+        var src = "images/ambiance/" + i + ".jpg";
+        var img = new Image();
+        img.onload = function () { photos.push(src); essai(i + 1); };
+        img.onerror = function () { fini(); };
+        img.src = src;
+      })(1);
+    });
+  }
+
+  // Habille un élément avec l'image suivante : une capture à toi si tu en as mis, sinon un morceau de bannière.
+  function habiller(n, rang) {
+    var i = rang === undefined ? rangImage++ : rang;
+    if (photos.length) {
+      n.classList.add("photo");
+      n.style.backgroundImage = 'url("' + photos[i % photos.length] + '")';
+    } else {
+      var d = DECOUPES[i % DECOUPES.length];
+      n.style.backgroundSize = d.taille;
+      n.style.backgroundPosition = d.pos;
     }
+  }
 
-    var compte = { fait: 0, encours: 0, afaire: 0 };
-    rm.etapes.forEach(function (e) {
-      e.points.forEach(function (p) { if (compte[p.statut.cle] !== undefined) compte[p.statut.cle]++; });
+  function habillerMosaique() {
+    if (!photos.length) return; // les découpes de la mosaïque sont déjà dans le CSS
+    document.querySelectorAll("[data-ambiance]").forEach(function (c) {
+      c.removeAttribute("style");
+      c.classList.add("photo");
+      c.style.backgroundImage = 'url("' + photos[(+c.dataset.ambiance - 1) % photos.length] + '")';
     });
-    var nb = jours.reduce(function (s, j) { return s + j.points.length; }, 0);
-    var chiffres = [
-      [rm.etapes.length, "étapes"],
-      [compte.fait, "points faits et testés"],
-      [compte.encours, "en cours"],
-      [nb, "nouveautés publiées"]
-    ];
-    var ul = document.getElementById("chiffres");
-    chiffres.forEach(function (c) {
-      var li = el("li", "", "<strong>" + c[0] + "</strong><span>" + c[1] + "</span>");
-      li.dataset.revele = "";
-      li.dataset.compte = c[0];
-      ul.appendChild(li);
-    });
+  }
+
+  /* ---------- La une ---------- */
+
+  function afficherUne(rm, jours) {
+    var pct = rm.global !== null ? rm.global : moyenne(rm.etapes);
+    var phrase = pct >= 100 ? "Le serveur est <em>prêt</em>." :
+      pct >= 75 ? "Le serveur est <em>presque</em> prêt." :
+      pct >= 45 && pct <= 55 ? "Le serveur est prêt à <em>moitié</em>." :
+      pct > 55 ? "Plus de la <em>moitié</em> est faite." : "Le serveur <em>prend forme</em>.";
+    document.getElementById("phrase").innerHTML = phrase;
+    var barre = document.getElementById("barre-globale");
+    barre.dataset.cible = pct;
+    barre.setAttribute("role", "progressbar");
+    barre.setAttribute("aria-label", "Avancement global");
+    barre.setAttribute("aria-valuenow", pct);
+    if (!ANIM) barre.style.setProperty("--p", pct);
+    document.getElementById("global").dataset.cible = pct;
+
+    var maj = rm.etapes.length + " étapes jusqu'à l'ouverture, dans l'esprit de FiveM.";
+    if (jours.length) maj += " Mis à jour le " + dateLongue(jours[0].titre) + ".";
+    document.getElementById("maj").textContent = maj;
+
+    if (DISCORD_INVITE) {
+      var d = document.getElementById("discord");
+      d.href = DISCORD_INVITE;
+      d.hidden = false;
+      var h = document.getElementById("discord-hero");
+      h.href = DISCORD_INVITE;
+      h.hidden = false;
+    }
+  }
+
+  function dateLongue(titre) {
+    var d = titre.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(?:\((.*)\))?/);
+    if (!d) return titre;
+    return (+d[1]) + " " + MOIS[+d[2] - 1] + (d[4] ? ", " + d[4] : "");
   }
 
   function moyenne(etapes) {
@@ -207,150 +277,205 @@
     return Math.round(etapes.reduce(function (s, e) { return s + e.pct; }, 0) / etapes.length);
   }
 
-  function afficherRoute(rm) {
-    var ol = document.getElementById("route");
+  function afficherColonnes(rm) {
+    var tous = [];
+    rm.etapes.forEach(function (e) { e.points.forEach(function (p) { tous.push({ etape: e, p: p }); }); });
+    var parStatut = function (cle) { return tous.filter(function (x) { return x.p.statut.cle === cle; }); };
+
+    var meilleures = rm.etapes.slice().sort(function (a, b) { return b.pct - a.pct || a.num - b.num; }).slice(0, 3);
+    remplir("l-fait", meilleures.map(function (e) { return enLigne(e.nom) + "<small>Étape " + e.num + " · " + e.pct + " %</small>"; }));
+    document.getElementById("n-fait").textContent = pluriel(parStatut("fait").length, "point testé en jeu", "points testés en jeu");
+
+    var encours = parStatut("encours");
+    remplir("l-encours", encours.slice(0, 3).map(function (x) { return echapper(court(x.p.texte)) + "<small>Étape " + x.etape.num + "</small>"; }));
+    document.getElementById("n-encours").textContent = pluriel(encours.length, "chantier ouvert", "chantiers ouverts");
+
+    var afaire = parStatut("afaire");
+    remplir("l-afaire", afaire.slice(0, 3).map(function (x) { return echapper(court(x.p.texte)) + "<small>Étape " + x.etape.num + "</small>"; }));
+    document.getElementById("n-afaire").textContent = pluriel(afaire.length, "point à venir", "points à venir");
+  }
+
+  function remplir(id, lignes) {
+    var ol = document.getElementById(id);
+    lignes.forEach(function (h) { ol.appendChild(el("li", "", "<span>" + h + "</span>")); });
+  }
+
+  /* ---------- Les étapes ---------- */
+
+  function afficherEtapes(rm) {
+    var ol = document.getElementById("etapes");
     ol.innerHTML = "";
-    if (!rm.etapes.length) { ol.appendChild(el("li", "chargement", "La feuille de route est vide pour l'instant.")); return; }
+    if (!rm.etapes.length) { ol.appendChild(el("li", "attente", "La feuille de route est vide pour l'instant.")); return; }
     rm.etapes.forEach(function (e) {
       var li = el("li", "etape" + (e.pct >= 100 ? " finie" : ""));
-      // --p part de 0 et monte jusqu'au vrai pourcentage quand l'étape apparaît à l'écran.
       li.dataset.revele = "";
       li.dataset.pct = e.pct;
       li.style.setProperty("--p", ANIM ? 0 : e.pct);
-      var palier = e.pct >= 100 ? "Terminé" : e.pct >= 70 ? "Presque" : e.pct >= 30 ? "En route" : "Au départ";
+      var n = { fait: 0, encours: 0, afaire: 0 };
+      e.points.forEach(function (p) { if (n[p.statut.cle] !== undefined) n[p.statut.cle]++; });
+      var resume = [n.fait && n.fait + " fait", n.encours && n.encours + " en cours", n.afaire && n.afaire + " à faire"].filter(Boolean).join(" · ");
       li.innerHTML =
-        '<div class="noeud" aria-hidden="true">' + e.num + "</div>" +
-        '<article class="carte">' +
-          '<header><h3><span class="num">Étape ' + e.num + "</span>" + enLigne(e.nom) + "</h3>" +
-          '<p class="pct"><strong>' + e.pct + ' %</strong><span>' + palier + "</span></p></header>" +
-          '<div class="barre-pct" role="progressbar" aria-label="' + echapper(texteBrut(e.nom)) +
-            '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + e.pct + '"><i></i></div>' +
-        "</article>";
-      var ul = el("ul", "points");
+        "<details><summary>" +
+          '<span class="num">' + String(e.num).padStart(2, "0") + "</span>" +
+          '<span class="nom">' + enLigne(e.nom) + "<small>" + resume + "</small></span>" +
+          '<span class="barre" role="progressbar" aria-label="Avancement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + e.pct + '"><i></i></span>' +
+          '<span class="val">' + e.pct + " %</span>" +
+        "</summary><ul></ul></details>";
+      var ul = li.querySelector("ul");
       e.points.forEach(function (p) {
         var item = el("li", "point " + p.statut.cle);
         item.dataset.statut = p.statut.cle;
-        item.innerHTML = '<i class="pastille ' + p.statut.cle + '" title="' + p.statut.texte + '"></i>' +
-          '<span class="visuel-cache">' + p.statut.texte + " : </span><span>" + enLigne(p.texte) + "</span>";
+        item.innerHTML = '<span class="statut ' + p.statut.cle + '">' + p.statut.texte.replace(" et testé", "") + "</span><span>" + enLigne(p.texte) + "</span>";
         ul.appendChild(item);
       });
-      li.querySelector(".carte").appendChild(ul);
       ol.appendChild(li);
     });
   }
 
-  function brancherFiltres() {
-    var boutons = document.querySelectorAll(".filtre");
-    boutons.forEach(function (b) {
-      b.addEventListener("click", function () {
-        boutons.forEach(function (x) { x.classList.toggle("actif", x === b); x.setAttribute("aria-pressed", x === b); });
-        var f = b.dataset.filtre;
-        document.querySelectorAll(".etape").forEach(function (etape) {
-          var visibles = 0;
-          etape.querySelectorAll(".point").forEach(function (p) {
-            var montre = f === "tout" || p.dataset.statut === f;
-            if (montre && p.hidden) { p.classList.remove("apparait"); void p.offsetWidth; p.classList.add("apparait"); }
-            p.hidden = !montre;
-            if (montre) visibles++;
-          });
-          etape.classList.toggle("vide", visibles === 0);
-        });
+  function filtrer(f) {
+    document.querySelectorAll(".filtre").forEach(function (x) {
+      var actif = x.dataset.filtre === f;
+      x.classList.toggle("actif", actif);
+      x.setAttribute("aria-pressed", actif);
+    });
+    document.querySelectorAll(".etape").forEach(function (etape) {
+      var visibles = 0;
+      etape.querySelectorAll(".point").forEach(function (p) {
+        var montre = f === "tout" || p.dataset.statut === f;
+        if (montre && p.hidden) { p.classList.remove("apparait"); void p.offsetWidth; p.classList.add("apparait"); }
+        p.hidden = !montre;
+        if (montre) visibles++;
       });
+      etape.classList.toggle("vide", visibles === 0);
+      etape.querySelector("details").open = f !== "tout" && visibles > 0;
     });
   }
+
+  function brancherFiltres() {
+    document.querySelectorAll("[data-filtre]").forEach(function (b) {
+      b.addEventListener("click", function () { filtrer(b.dataset.filtre); });
+    });
+  }
+
+  /* ---------- Nouveautés ---------- */
 
   function afficherJournal(jours) {
     var box = document.getElementById("journal");
     box.innerHTML = "";
-    if (!jours.length) { box.appendChild(el("p", "chargement", "Pas encore de nouveautés.")); return; }
+    if (!jours.length) { box.appendChild(el("p", "attente", "Pas encore de nouveautés.")); return; }
+    var d0 = jours[0].titre.match(/^(\d{1,2})\/(\d{1,2})/);
+    if (d0) document.getElementById("t-date").textContent = "/ " + (+d0[1]) + " " + MOIS_COURT[+d0[2] - 1];
+
     jours.forEach(function (j, i) {
       var jour = el("section", "jour");
       jour.dataset.revele = "";
       if (i >= JOURS_VISIBLES) jour.hidden = true;
-      var date = j.titre.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(?:\((.*)\))?/);
-      var tete = date
-        ? '<span class="jj">' + date[1] + '</span><span class="mm">' + MOIS[+date[2] - 1] + " " + date[3] + "</span>" +
-          (date[4] ? '<span class="moment">' + echapper(date[4]) + "</span>" : "")
-        : '<span class="mm">' + echapper(j.titre) + "</span>";
-      jour.appendChild(el("h3", "date", tete));
-      var liste = el("div", "cartes");
-      j.points.forEach(function (p) { liste.appendChild(carteNouveaute(p)); });
-      jour.appendChild(liste);
+      var d = j.titre.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(?:\((.*)\))?/);
+      jour.appendChild(el("h3", "titre", d
+        ? (+d[1]) + " " + MOIS[+d[2] - 1] + (d[4] ? " <small>" + echapper(d[4]) + "</small>" : "")
+        : echapper(j.titre)));
+
+      var phares = j.points.filter(function (p) { return p.titre || p.images.length; });
+      var breves = j.points.filter(function (p) { return !p.titre && !p.images.length; });
+      if (phares.length) {
+        var grille = el("div", "grille" + (phares.length === 1 ? " n1" : phares.length === 2 ? " n2" : ""));
+        phares.forEach(function (p) { grille.appendChild(article(p, j)); });
+        jour.appendChild(grille);
+      }
+      if (breves.length) {
+        var ul = el("ul", "breves");
+        breves.forEach(function (p) {
+          ul.appendChild(el("li", "", "<span>" + (p.etiquette ? "<b>" + echapper(p.etiquette) + " :</b> " : "") +
+            enLigne(p.texte) + (p.teste ? ' <span class="tampon">Testé en jeu</span>' : "") + "</span>"));
+        });
+        jour.appendChild(ul);
+      }
       box.appendChild(jour);
     });
+
     var plus = document.getElementById("voir-plus");
     if (jours.length > JOURS_VISIBLES) {
       plus.hidden = false;
-      plus.textContent = "Voir les " + (jours.length - JOURS_VISIBLES) + " jours précédents";
+      plus.textContent = "Voir les " + (jours.length - JOURS_VISIBLES) + " jours d'avant";
       plus.addEventListener("click", function () {
-        box.querySelectorAll(".jour[hidden]").forEach(function (j) { j.hidden = false; });
+        box.querySelectorAll(".jour[hidden]").forEach(function (x) { x.hidden = false; });
         plus.hidden = true;
       });
     }
   }
 
-  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-
-  function carteNouveaute(p) {
-    var phare = !!p.titre;
-    var c = el("article", "nouveaute" + (phare ? " phare" : ""));
-    var corps = el("div", "corps");
-    var badges = "";
-    if (p.etiquette) badges += '<span class="etiquette">' + echapper(p.etiquette) + "</span>";
-    if (p.teste) badges += '<span class="teste">Testé en jeu</span>';
-    if (badges) corps.appendChild(el("p", "badges", badges));
-    if (phare) corps.appendChild(el("h4", "", enLigne(p.titre)));
-    if (p.texte) corps.appendChild(el("p", "texte", enLigne(p.texte)));
-    c.appendChild(corps);
-
+  function article(p, jour) {
+    var a = el("article", "article");
+    var vue = el("div", "vue");
+    var titre = p.titre || court(p.texte);
     if (p.images.length) {
-      var fig = el("div", "vignettes");
-      p.images.forEach(function (img) { fig.appendChild(vignette(img, p.titre || texteBrut(p.texte))); });
-      c.appendChild(fig);
-      c.classList.add("avec-image");
-    } else if (phare) {
-      c.appendChild(el("div", "emplacement", '<span aria-hidden="true">◫</span><small>Capture à venir</small>'));
+      vue.classList.add("photo");
+      vue.style.backgroundImage = 'url("' + p.images[0].src + '")';
+      var z = el("button", "zoom");
+      z.type = "button";
+      z.setAttribute("aria-label", "Voir la capture en grand : " + titre);
+      z.addEventListener("click", function () { ouvrir(p.images[0].src, p.images[0].alt || titre); });
+      a.appendChild(z);
+    } else {
+      habiller(vue);
+      a.appendChild(el("span", "capture-tag", "Capture à venir"));
     }
-    return c;
+    a.appendChild(vue);
+
+    var d = jour.titre.match(/\((.*)\)/);
+    var t = el("div", "t");
+    var meta = [d ? d[1] : "", p.teste ? "testé en jeu" : ""].filter(Boolean).join(" · ");
+    if (meta) t.appendChild(el("small", "", echapper(meta)));
+    t.appendChild(el("h4", "", enLigne(titre)));
+    if (p.titre && p.texte) {
+      t.appendChild(el("p", "lire", enLigne(p.texte)));
+      if (texteBrut(p.texte).length > 180) {
+        var b = el("button", "suite-lecture", "Lire la suite");
+        b.type = "button";
+        b.addEventListener("click", function () {
+          b.textContent = a.classList.toggle("ouvert") ? "Réduire" : "Lire la suite";
+        });
+        t.appendChild(b);
+      }
+    }
+    a.appendChild(t);
+    return a;
   }
 
-  function vignette(img, legende) {
-    var b = el("button", "vignette");
-    b.type = "button";
-    var i = new Image();
-    i.loading = "lazy";
-    i.src = img.src;
-    i.alt = img.alt || legende;
-    i.onerror = function () { b.replaceWith(el("div", "emplacement", '<span aria-hidden="true">◫</span><small>Capture à venir</small>')); };
-    b.appendChild(i);
-    b.addEventListener("click", function () { ouvrir(img.src, img.alt || legende); });
-    return b;
-  }
+  /* ---------- Galerie ---------- */
 
   function afficherGalerie(jours) {
     var box = document.getElementById("galerie");
     var images = [];
     jours.forEach(function (j) {
       j.points.forEach(function (p) {
-        p.images.forEach(function (img) { images.push({ img: img, legende: p.titre || texteBrut(p.texte), jour: j.titre }); });
+        p.images.forEach(function (img) { images.push({ src: img.src, titre: img.alt || p.titre || court(p.texte), jour: dateLongue(j.titre) }); });
       });
     });
     if (!images.length) {
-      ["La console F8", "Le monde vide", "Le launcher"].forEach(function (nom) {
-        var attente = el("div", "cadre attente",
-          '<div class="cadre-image"><span aria-hidden="true">◫</span></div><p><b>' + nom + "</b><small>Capture bientôt</small></p>");
-        attente.dataset.revele = "";
-        box.appendChild(attente);
+      ["La console F8", "Le monde vide", "Le launcher"].forEach(function (nom, i) {
+        var f = el("figure", "cadre-img");
+        f.dataset.revele = "";
+        var v = el("div", "vue");
+        habiller(v, i + 3);
+        f.appendChild(v);
+        f.appendChild(el("figcaption", "", "<small>Capture à venir</small><b>" + nom + "</b>"));
+        box.appendChild(f);
       });
       return;
     }
     images.forEach(function (x) {
-      var f = el("figure", "cadre");
+      var f = el("figure", "cadre-img");
       f.dataset.revele = "";
-      var v = vignette(x.img, x.legende);
-      v.classList.add("cadre-image");
+      var v = el("div", "vue photo");
+      v.style.backgroundImage = 'url("' + x.src + '")';
+      var z = el("button", "zoom");
+      z.type = "button";
+      z.setAttribute("aria-label", "Voir en grand : " + x.titre);
+      z.addEventListener("click", function () { ouvrir(x.src, x.titre); });
       f.appendChild(v);
-      f.appendChild(el("figcaption", "", "<b>" + enLigne(x.img.alt || x.legende) + "</b><small>" + echapper(x.jour) + "</small>"));
+      f.appendChild(z);
+      f.appendChild(el("figcaption", "", "<small>" + echapper(x.jour) + "</small><b>" + enLigne(x.titre) + "</b>"));
       box.appendChild(f);
     });
   }
@@ -369,85 +494,62 @@
 
   /* ---------- Mouvement ---------- */
 
-  // Même courbe que le CSS (--ease-out-expo) : départ vif, arrivée douce.
   function easeOutExpo(t) { return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); }
 
-  // Fait défiler un nombre de 0 jusqu'à sa valeur.
-  function compter(noeud, cible, suffixe, duree) {
-    suffixe = suffixe || "";
-    if (!ANIM) { noeud.textContent = cible + suffixe; return; }
+  function compter(noeud, cible, duree) {
+    if (!ANIM) { noeud.textContent = cible; return; }
     var debut = null;
     function pas(t) {
       if (debut === null) debut = t;
       var x = Math.min(1, (t - debut) / duree);
-      noeud.textContent = Math.round(cible * easeOutExpo(x)) + suffixe;
+      noeud.textContent = Math.round(cible * easeOutExpo(x));
       if (x < 1) requestAnimationFrame(pas);
     }
     requestAnimationFrame(pas);
-    // Onglet en arrière-plan : le navigateur peut mettre les images en pause, on pose la vraie valeur quand même.
-    setTimeout(function () { noeud.textContent = cible + suffixe; }, duree + 150);
-  }
-
-  // Ce qui arrive à l'écran apparaît en douceur, en léger décalé quand plusieurs arrivent ensemble.
-  function reveler(noeud, rang) {
-    noeud.style.setProperty("--i", Math.min(rang, 6));
-    noeud.classList.add("vu");
-    if (noeud.dataset.pct) noeud.style.setProperty("--p", noeud.dataset.pct);
-    if (noeud.dataset.compte) compter(noeud.querySelector("strong"), +noeud.dataset.compte, "", 1400);
+    setTimeout(function () { noeud.textContent = cible; }, duree + 150);
   }
 
   function animer() {
+    var montrer = function (n, rang) {
+      n.style.setProperty("--i", Math.min(rang, 6));
+      n.classList.add("vu");
+      if (n.dataset.pct) n.style.setProperty("--p", n.dataset.pct);
+      // La une : le grand chiffre compte et la barre se remplit ensemble.
+      if (n.classList.contains("une")) {
+        var b = document.getElementById("barre-globale");
+        b.style.setProperty("--p", b.dataset.cible || 0);
+        var g = document.getElementById("global");
+        compter(g, +(g.dataset.cible || 0), 1400);
+      }
+    };
     var cibles = document.querySelectorAll("[data-revele]");
     if (!ANIM || !("IntersectionObserver" in window)) {
-      cibles.forEach(function (n) { n.classList.add("vu"); if (n.dataset.pct) n.style.setProperty("--p", n.dataset.pct); });
+      cibles.forEach(function (n) { montrer(n, 0); });
     } else {
       var obs = new IntersectionObserver(function (entrees) {
         var rang = 0;
         entrees.forEach(function (e) {
           if (!e.isIntersecting) return;
-          reveler(e.target, rang++);
+          montrer(e.target, rang++);
           obs.unobserve(e.target);
         });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.1 });
       cibles.forEach(function (n) { obs.observe(n); });
     }
     suivreSections();
-    if (ANIM) parallaxe();
   }
 
-  // Le menu du haut montre la section où l'on se trouve, et la barre se fonce en défilant.
   function suivreSections() {
-    var barre = document.querySelector(".barre");
+    if (!("IntersectionObserver" in window)) return;
     var liens = {};
-    document.querySelectorAll(".barre nav a").forEach(function (a) { liens[a.getAttribute("href").slice(1)] = a; });
-    if ("IntersectionObserver" in window) {
-      var obs = new IntersectionObserver(function (entrees) {
-        entrees.forEach(function (e) {
-          if (!e.isIntersecting || !liens[e.target.id]) return;
-          Object.keys(liens).forEach(function (id) { liens[id].classList.toggle("actif", id === e.target.id); });
-        });
-      }, { rootMargin: "-45% 0px -50% 0px" });
-      document.querySelectorAll("main > section[id]").forEach(function (s) { obs.observe(s); });
-    }
-    var ombre = function () { barre.classList.toggle("defile", window.scrollY > 12); };
-    window.addEventListener("scroll", ombre, { passive: true });
-    ombre();
-  }
-
-  // Le décor de l'accueil glisse un peu moins vite que la page : effet de profondeur.
-  function parallaxe() {
-    var fond = document.querySelector(".accueil-fond");
-    var hauteur = fond.parentElement.offsetHeight;
-    var prevu = false;
-    window.addEventListener("scroll", function () {
-      if (prevu) return;
-      prevu = true;
-      requestAnimationFrame(function () {
-        prevu = false;
-        var y = window.scrollY;
-        if (y < hauteur) fond.style.transform = "translate3d(0," + (y * 0.3).toFixed(1) + "px,0)";
+    document.querySelectorAll(".liens a[href^='#']").forEach(function (a) { liens[a.getAttribute("href").slice(1)] = a; });
+    var obs = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Object.keys(liens).forEach(function (id) { liens[id].classList.toggle("actif", id === e.target.id); });
       });
-    }, { passive: true });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main > [id]").forEach(function (s) { obs.observe(s); });
   }
 
   /* ---------- Démarrage ---------- */
@@ -459,20 +561,23 @@
     });
   }
 
-  Promise.all([lire(SOURCES.roadmap), lire(SOURCES.nouveautes).catch(function () { return ""; })])
-    .then(function (md) {
-      var rm = lireRoadmap(md[0]);
-      var jours = lireNouveautes(md[1]);
-      afficherAccueil(rm, jours);
-      afficherRoute(rm);
+  Promise.all([lire(SOURCES.roadmap), lire(SOURCES.nouveautes).catch(function () { return ""; }), chercherAmbiances()])
+    .then(function (r) {
+      var rm = lireRoadmap(r[0]);
+      var jours = lireNouveautes(r[1]);
+      habillerMosaique();
+      afficherUne(rm, jours);
+      afficherColonnes(rm);
+      afficherEtapes(rm);
       brancherFiltres();
       afficherJournal(jours);
       afficherGalerie(jours);
       animer();
     })
     .catch(function () {
-      document.getElementById("route").innerHTML =
-        '<li class="chargement">Impossible de lire la feuille de route. Ouvre le site depuis GitHub Pages ou avec <code>site/apercu.ps1</code>.</li>';
+      document.getElementById("etapes").innerHTML =
+        '<li class="attente">Impossible de lire la feuille de route. Ouvre le site depuis GitHub Pages ou avec <code>site/apercu.ps1</code>.</li>';
       document.getElementById("journal").innerHTML = "";
+      animer();
     });
 })();
