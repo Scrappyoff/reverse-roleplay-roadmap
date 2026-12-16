@@ -1,6 +1,8 @@
 # Nouveautés
 
 ## 17/12/2026 (nuit)
+- **Touches des scripts** : `RegisterKeyMapping` marche comme sur FiveM. Premier exemple : **F7** affiche ta position. Les touches `bind` marchent aussi avec la nouvelle console.
+- **Départ d'un joueur corrigé** : qb-core plantait quand un joueur partait (son nom n'était déjà plus connu). Maintenant le joueur qui part garde son nom et sa licence pendant `playerDropped`, et son personnage est bien sauvé.
 - Les scripts savent quelle arme le joueur a en main (`GetCurrentPedWeapon`), avec la vraie fonction de GTA VI. Ils peuvent aussi surveiller un réglage du serveur (`AddConvarChangeListener`, utilisé par ox_lib).
 - **La base de données démarre toute seule** avec le serveur : plus besoin de lancer XAMPP à la main. Les requêtes trop lentes (plus de 150 ms) sont signalées dans la console, avec la ressource qui les a faites.
 - **Notre ancienne base FiveM tourne en jeu** : qb-core et ox_lib démarrent sur le serveur et dans le jeu, sans erreur. En arrivant, le joueur est connecté à qb-core, et son personnage est créé puis sauvé dans la base de données (en attendant le créateur de personnage).

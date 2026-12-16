@@ -6,9 +6,9 @@ Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : 
 
 On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 28 %**
+**Avancement global : 29 %**
 
-`█████░░░░░░░░░░░░░░░` 28 %
+`█████░░░░░░░░░░░░░░░` 29 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
@@ -31,7 +31,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Plus d'écrans multijoueur ni de confidentialité au lancement.
 - ⏳ Les PNJ qui restent (« gros bug PNJ ») trouvés et retirés proprement.
 
-## 2. La base Lua, comme FiveM (68 %)
+## 2. La base Lua, comme FiveM (74 %)
 <!-- poids 6 -->
 - ✅ `fxmanifest.lua`, `ensure`, `restart`, `refresh`, dépendances.
 - ✅ Scripts serveur, client et partagés ; les fichiers client sont envoyés avec un cache.
@@ -48,7 +48,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Gros événements réseau (plus de 800 octets) envoyés en morceaux et recollés : jusqu'à 1 Mo vers le joueur, 64 Ko vers le serveur.
 - 🔧 `LoadResourceFile`, `GetResourceState`, `GetInvokingResource`, `GetResourceMetadata`, `ExecuteCommand`.
 - 🔧 La syntaxe Lua propre à FiveM acceptée (`a?.b`, `x += 1`, `` `hash` ``, `!=`), sans changer les numéros de ligne des erreurs.
-- 🔧 `RegisterKeyMapping` (touches réglables) : gardé, reste à relier aux touches.
+- ✅ `RegisterKeyMapping` : une touche lance la commande d'un script (`+commande` à l'appui, `-commande` au relâchement), avec les noms de touches de FiveM (`F7`, `LMENU`, `TAB`…).
 - 🔧 KVP côté client (gardé pendant la partie, reste à l'écrire sur le disque).
 - ⏳ Rechargement à chaud d'une ressource côté jeu, sans relancer.
 - ⏳ Les clés `ui_page`, `files`, `loadscreen` du manifeste.
