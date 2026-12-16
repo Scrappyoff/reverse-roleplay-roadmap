@@ -1,5 +1,9 @@
 # Nouveautés
 
+## 16/12/2026 (après-midi)
+- **Jason et Lucia ne traînent plus dans le monde** : à la fin du chargement, le jeu remettait les deux héros de l'histoire comme personnages. Le mod sait maintenant agir depuis l'intérieur des scripts du jeu (comme le font les outils de la communauté, par exemple ViceHook) : il prend la main sur ces deux personnages puis les retire, sans toucher aux joueurs. Testé en jeu, sans plantage.
+- Ça ouvre la porte au reste : retirer proprement ce que les scripts du jeu gardent, et utiliser des fonctions du jeu qui ne marchaient pas avant.
+
 ## 16/12/2026 (midi)
 - **`entites` donne le vrai nom de chaque chose** : les modèles du jeu sont repérés par un code sur 64 bits ; on a refait la même formule que le jeu et un dictionnaire d'un million de noms. Autour du joueur, 1 348 modèles sur 1 351 sont nommés, avec leur position, rangés par catégorie (personnages, véhicules, objets, et les objets comptés par modèle). Testé en jeu.
 - **Toute la carte inventoriée** : 1,67 million d'objets placés sur la carte, lus dans les fichiers du jeu et rangés par catégorie avec leur position : 289 distributeurs de billets, 386 pompes à essence, 382 cabines téléphoniques, 112 caisses, 961 distributeurs de boissons, 18 000 portes et portails, 2 700 intérieurs. De quoi placer les banques, stations et magasins du RP aux bons endroits.
