@@ -1,5 +1,10 @@
 # Nouveautés
 
+## 16/12/2026 (midi)
+- **`entites` donne le vrai nom de chaque chose** : les modèles du jeu sont repérés par un code sur 64 bits ; on a refait la même formule que le jeu et un dictionnaire d'un million de noms. Autour du joueur, 1 348 modèles sur 1 351 sont nommés, avec leur position, rangés par catégorie (personnages, véhicules, objets, et les objets comptés par modèle). Testé en jeu.
+- **Toute la carte inventoriée** : 1,67 million d'objets placés sur la carte, lus dans les fichiers du jeu et rangés par catégorie avec leur position : 289 distributeurs de billets, 386 pompes à essence, 382 cabines téléphoniques, 112 caisses, 961 distributeurs de boissons, 18 000 portes et portails, 2 700 intérieurs. De quoi placer les banques, stations et magasins du RP aux bons endroits.
+- **Les événements et scripts du jeu identifiés** : 279 événements nommés (mort, dégâts, tir, porte ouverte, vitre cassée, klaxon…) et 250 scripts du jeu qui n'avaient pas de nom. Le mod les reconnaît maintenant, pour pouvoir les bloquer comme les autres.
+
 ## 16/12/2026 (fin de matinée)
 - **F8 comme sur FiveM, dès le lancement** : tout ce que le moteur charge défile dans la console (fichiers du jeu, shaders avec leur hash, mémoire vidéo, réglages), avec les étapes de l'écran de chargement et chaque script du jeu qui démarre. Testé en jeu.
 - **Commande F8 `entites`** : la liste de tout ce qui est autour de toi à 200 m (personnages, véhicules, objets), avec le modèle, la distance et si un script du jeu le tient. Les plus proches dans F8, tout dans un fichier. Testé en jeu.

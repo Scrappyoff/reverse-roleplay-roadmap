@@ -6,9 +6,9 @@ Refaite le 15/12/2026 après une étude complète de FiveM (idées seulement, co
 
 Mis à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 47 %**
+**Avancement global : 48 %**
 
-`█████████░░░░░░░░░░░` 47 %
+`██████████░░░░░░░░░░` 48 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, ne marche pas
 
@@ -70,8 +70,9 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 - ✅ Le RP a ses propres données, le Solo n'est jamais touché.
 - ⏳ Un personnage simple au départ, puis un créateur de personnage homme/femme.
 
-## 9. Le monde (45 %)
-`█████████░░░░░░░░░░░`
+## 9. Le monde (50 %)
+`██████████░░░░░░░░░░`
+- ✅ Toute la carte inventoriée : 1,67 million d'objets placés, avec leur nom, leur position et leur catégorie (distributeurs de billets, pompes à essence, cabines, caisses, intérieurs…).
 - ✅ Un monde vide comme sur FiveM : ni passants, ni circulation, ni voitures garées, ni trains, ni bateaux. Les ressources ajoutent ce qu'elles veulent (`setr rrp_population` pour remettre du monde).
 - ✅ Plus rien du jeu de base : ni gardes dans les bâtiments, ni armes ou objets à ramasser, ni caméra cinématique quand on ne bouge plus.
 - ⏳ PNJ pas agressifs, police réglable, carte dévoilée, intérieurs ouverts.
