@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 17/12/2026 (nuit)
+- **La base de données démarre toute seule** avec le serveur : plus besoin de lancer XAMPP à la main. Les requêtes trop lentes (plus de 150 ms) sont signalées dans la console, avec la ressource qui les a faites.
 - **Notre ancienne base FiveM tourne en jeu** : qb-core et ox_lib démarrent sur le serveur et dans le jeu, sans erreur. En arrivant, le joueur est connecté à qb-core, et son personnage est créé puis sauvé dans la base de données (en attendant le créateur de personnage).
 - **Gros envois** : les événements de plus de 800 octets (données du personnage, listes) partent en morceaux et sont recollés à l'arrivée, jusqu'à 1 Mo.
 - **Exports complets** : on peut maintenant se passer des fonctions et des objets entre ressources, comme sur FiveM (`exports['qb-core']:GetCoreObject()`).

@@ -6,9 +6,9 @@ Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : 
 
 On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 27 %**
+**Avancement global : 28 %**
 
-`█████░░░░░░░░░░░░░░░` 27 %
+`█████░░░░░░░░░░░░░░░` 28 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
@@ -152,15 +152,16 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Tests avec plusieurs vrais joueurs, puis des bots à 32 et 64.
 - ⏳ 128 joueurs et plus, avec la bande passante mesurée.
 
-## 10. La base de données (57 %)
+## 10. La base de données (75 %)
 <!-- poids 4 -->
 - ✅ Stockage simple (KVP) en attendant.
 - ✅ MariaDB en local (XAMPP), fermée au réseau : seul ce PC peut s'y connecter.
+- ✅ La base démarre toute seule avec le serveur (et s'arrête avec lui).
 - ✅ Requêtes depuis Lua, comme oxmysql (`query`, `single`, `scalar`, `insert`, `update`, anciens noms `MySQL.Async` / `Sync`), avec un connecteur intégré au serveur.
 - ✅ Paramètres échappés (`?`, `@nom`, `:nom`) et transactions (une erreur annule tout).
 - 🔧 Rappels passés par `exports.oxmysql:…` depuis une autre ressource (marchent sur la vraie base, reste le test en jeu).
 - ⏳ Tables créées par chaque ressource.
-- ⏳ Journal des requêtes lentes.
+- ✅ Journal des requêtes lentes (plus de 150 ms, réglable).
 
 ## 11. La bibliothèque des scripts, comme ox_lib (0 %)
 <!-- poids 6 -->
