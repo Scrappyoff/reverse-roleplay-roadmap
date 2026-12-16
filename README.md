@@ -6,9 +6,9 @@ Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : 
 
 On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 23 %**
+**Avancement global : 25 %**
 
-`████░░░░░░░░░░░░░░░░` 23 %
+`█████░░░░░░░░░░░░░░░` 25 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
@@ -149,12 +149,13 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Tests avec plusieurs vrais joueurs, puis des bots à 32 et 64.
 - ⏳ 128 joueurs et plus, avec la bande passante mesurée.
 
-## 10. La base de données (17 %)
+## 10. La base de données (57 %)
 <!-- poids 4 -->
 - ✅ Stockage simple (KVP) en attendant.
-- ⏳ MariaDB en local.
-- ⏳ Requêtes depuis Lua, comme oxmysql (`query`, `single`, `insert`, `update`).
-- ⏳ Requêtes préparées et transactions.
+- ✅ MariaDB en local (XAMPP), fermée au réseau : seul ce PC peut s'y connecter.
+- ✅ Requêtes depuis Lua, comme oxmysql (`query`, `single`, `scalar`, `insert`, `update`, anciens noms `MySQL.Async` / `Sync`), avec un connecteur intégré au serveur.
+- ✅ Paramètres échappés (`?`, `@nom`, `:nom`) et transactions (une erreur annule tout).
+- ⏳ Rappels passés par `exports.oxmysql:…` depuis une autre ressource.
 - ⏳ Tables créées par chaque ressource.
 - ⏳ Journal des requêtes lentes.
 
@@ -178,7 +179,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 <!-- poids 8 -->
 - ✅ Argent liquide et banque par joueur.
 - ✅ Un métier simple.
-- 🔧 qb-core et ox_lib de notre ancienne base FiveM démarrent sur notre serveur (côté serveur, sans base de données pour l'instant).
+- 🔧 qb-core et ox_lib de notre ancienne base FiveM démarrent sur notre serveur (côté serveur, branchés à la vraie base de données).
 - ⏳ Plusieurs personnages par joueur.
 - ⏳ L'objet joueur avec ses fonctions.
 - ⏳ Grades et prise de service.
