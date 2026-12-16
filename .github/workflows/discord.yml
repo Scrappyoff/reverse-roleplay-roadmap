@@ -5,6 +5,13 @@ name: Annonce Discord
 on:
   push:
     branches: [main]
+    # Le site seul (ou ce workflow) ne fait pas d'annonce : seuls README.md, CHANGELOG.md
+    # et les autres fichiers de la feuille de route en font une.
+    paths-ignore:
+      - "site/**"
+      - "index.html"
+      - ".nojekyll"
+      - ".github/**"
   workflow_dispatch:
 
 jobs:
@@ -27,6 +34,7 @@ jobs:
           MESSAGE: ${{ github.event.head_commit.message || 'Mise à jour de la feuille de route' }}
           COMMIT_URL: ${{ github.event.head_commit.url || format('{0}/{1}', github.server_url, github.repository) }}
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          SITE_URL: https://scrappyoff.github.io/reverse-roleplay-roadmap/
         run: |
           if [ -z "$WEBHOOK" ]; then
             echo "Pas de secret DISCORD_WEBHOOK : rien n'est envoyé."
@@ -44,7 +52,7 @@ jobs:
           # Avancement de chaque étape (lignes « ## N. Nom (X %) »).
           ETAPES=$(grep -oP '^## \K[0-9]+\. .*\([0-9]+ %\)' README.md | sed -E 's/^([0-9]+)\. (.*) \(([0-9]+) %\)$/`\3 %` \1. \2/' | head -n 20)
           jq -n \
-            --arg titre "$TITRE" --arg texte "$TEXTE" --arg url "$COMMIT_URL" --arg repo "$REPO_URL" \
+            --arg titre "$TITRE" --arg texte "$TEXTE" --arg url "$COMMIT_URL" --arg repo "$REPO_URL" --arg site "$SITE_URL" \
             --arg barre "$BARRE" --arg pct "$PCT" --arg etapes "$ETAPES" \
             '{
               content: "",
@@ -59,7 +67,7 @@ jobs:
                 fields: [
                   { name: "Avancement global", value: ("`" + $barre + "` **" + $pct + " %**"), inline: false },
                   { name: "Les étapes", value: $etapes, inline: false },
-                  { name: "Suivre le projet", value: ("[Feuille de route](" + $repo + ") · [Nouveautés](" + $repo + "/blob/main/CHANGELOG.md)"), inline: false }
+                  { name: "Suivre le projet", value: ("[Site](" + $site + ") · [Feuille de route](" + $repo + ") · [Nouveautés](" + $repo + "/blob/main/CHANGELOG.md)"), inline: false }
                 ],
                 footer: { text: "by Scrappy" },
                 timestamp: (now | todate)

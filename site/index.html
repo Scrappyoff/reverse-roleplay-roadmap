@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reverse Roleplay · Feuille de route</title>
+  <meta name="description" content="La feuille de route de Reverse Roleplay : un serveur RP sur GTA VI, dans l'esprit de FiveM. L'avancement, étape par étape, et les nouveautés au jour le jour.">
+  <meta name="theme-color" content="#0b0a0f">
+  <meta property="og:title" content="Reverse Roleplay · Feuille de route">
+  <meta property="og:description" content="Un serveur RP sur GTA VI, dans l'esprit de FiveM. Suis l'avancement en direct.">
+  <meta property="og:image" content="images/bandeau.png">
+  <link rel="icon" type="image/png" href="images/logo-rv.png">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Les animations seulement si le visiteur ne demande pas de les réduire.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
+  </script>
+</head>
+<body>
+  <a class="passer" href="#etapes">Aller à la feuille de route</a>
+
+  <header class="barre">
+    <a class="marque" href="#haut" aria-label="Reverse Roleplay, haut de page">
+      <img src="images/logo-rv.png" alt="" width="36" height="36">
+      <span>Reverse <b>Roleplay</b></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#etapes">Feuille de route</a>
+      <a href="#nouveautes">Nouveautés</a>
+      <a href="#captures">Captures</a>
+    </nav>
+  </header>
+
+  <main id="haut">
+    <!-- Accueil -->
+    <section class="accueil">
+      <div class="accueil-fond" aria-hidden="true"></div>
+      <div class="accueil-contenu">
+        <div class="accueil-texte">
+          <p class="surtitre">Serveur RP privé · GTA VI</p>
+          <h1>
+            <span class="ligne">Reverse</span>
+            <span class="ligne neon">Roleplay</span>
+          </h1>
+          <p class="intro" id="intro">Une plateforme RP sur GTA VI, dans l'esprit de FiveM.</p>
+          <p class="maj" id="maj" hidden></p>
+          <div class="actions">
+            <a class="bouton plein" href="#etapes">Voir l'avancement</a>
+            <a class="bouton" href="#nouveautes">Les nouveautés</a>
+          </div>
+        </div>
+
+        <div class="jauge" id="jauge" style="--p: 0" role="img" aria-label="Avancement global">
+          <div class="jauge-anneau"></div>
+          <img class="jauge-logo" src="images/logo-rv.png" alt="" width="120" height="120">
+          <div class="jauge-texte">
+            <strong id="global">–</strong>
+            <span>avancement global</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="chiffres" id="chiffres" aria-label="En chiffres"></ul>
+    </section>
+
+    <!-- Feuille de route -->
+    <section class="section" id="etapes" aria-labelledby="titre-etapes">
+      <div class="section-tete" data-revele>
+        <p class="numero">01</p>
+        <div>
+          <h2 id="titre-etapes">La feuille de route</h2>
+          <p class="sous-titre" id="principe">On avance dans l'ordre : chaque étape s'appuie sur la précédente.</p>
+        </div>
+      </div>
+
+      <div class="filtres" data-revele role="group" aria-label="Filtrer les points">
+        <button type="button" class="filtre actif" data-filtre="tout">Tout</button>
+        <button type="button" class="filtre" data-filtre="fait"><i class="pastille fait"></i>Fait et testé</button>
+        <button type="button" class="filtre" data-filtre="encours"><i class="pastille encours"></i>En cours</button>
+        <button type="button" class="filtre" data-filtre="afaire"><i class="pastille afaire"></i>À faire</button>
+      </div>
+
+      <ol class="route" id="route">
+        <li class="chargement">Chargement de la feuille de route…</li>
+      </ol>
+    </section>
+
+    <!-- Nouveautés -->
+    <section class="section" id="nouveautes" aria-labelledby="titre-nouveautes">
+      <div class="section-tete" data-revele>
+        <p class="numero">02</p>
+        <div>
+          <h2 id="titre-nouveautes">Les nouveautés</h2>
+          <p class="sous-titre">Au jour le jour, ce qui a changé. Le badge « Testé en jeu » veut dire que c’est vérifié en vrai, dans le jeu.</p>
+        </div>
+      </div>
+      <div class="journal" id="journal">
+        <p class="chargement">Chargement des nouveautés…</p>
+      </div>
+      <div class="plus">
+        <button type="button" class="bouton" id="voir-plus" hidden>Voir les jours précédents</button>
+      </div>
+    </section>
+
+    <!-- Captures -->
+    <section class="section" id="captures" aria-labelledby="titre-captures">
+      <div class="section-tete" data-revele>
+        <p class="numero">03</p>
+        <div>
+          <h2 id="titre-captures">En images</h2>
+          <p class="sous-titre">Les captures des fonctionnalités, au fil des nouveautés.</p>
+        </div>
+      </div>
+      <div class="galerie" id="galerie"></div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <img src="images/logo-rv.png" alt="" width="28" height="28">
+    <p>Reverse Roleplay · projet de fans, sans lien avec Rockstar Games.<br>
+      Cette page se met à jour toute seule à partir de la feuille de route. <span class="signature">by Scrappy</span></p>
+  </footer>
+
+  <dialog class="visionneuse" id="visionneuse" aria-label="Capture en grand">
+    <button type="button" class="fermer" id="fermer" aria-label="Fermer">×</button>
+    <img id="visionneuse-img" alt="">
+    <p id="visionneuse-texte"></p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
