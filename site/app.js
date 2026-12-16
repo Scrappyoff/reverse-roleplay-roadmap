@@ -181,58 +181,31 @@
 
   function pluriel(n, un, plusieurs) { return n + " " + (n > 1 ? plusieurs : un); }
 
-  /* ---------- Images d'ambiance ----------
-   * Par défaut : des morceaux variés de la bannière du launcher.
-   * Si tu mets tes propres captures du jeu dans site/images/ambiance/ (1.jpg, 2.jpg … 8.jpg),
-   * elles sont utilisées à la place, partout : mosaïque, nouveautés sans capture, galerie.
+  /* ---------- Cartes sans image ----------
+   * Tant qu'une nouveauté n'a pas de vraie capture, sa carte est en couleur unie,
+   * avec en grand le mot-clé du sujet (F8, Joueurs, Réseau…), comme une affiche.
+   * Dès qu'une capture est ajoutée dans le CHANGELOG, elle prend la place.
    */
-  var DECOUPES = [
-    { taille: "420% auto", pos: "76% 18%" },   // la fille en costume
-    { taille: "260% auto", pos: "2% 100%" },   // les voitures
-    { taille: "500% auto", pos: "14% 0%" },    // le perso de gauche
-    { taille: "240% auto", pos: "100% 100%" }, // la rue, la nuit
-    { taille: "400% auto", pos: "0% 72%" },    // les immeubles
-    { taille: "620% auto", pos: "31% 22%" },   // les tours de la ville
-    { taille: "420% auto", pos: "100% 88%" },  // la montre et le gobelet
-    { taille: "380% auto", pos: "60% 100%" }   // le carrefour
+  var MOTS = [
+    [/entites/i, "Entités"], [/\bF8\b/, "F8"], [/\bF4\b/, "F4"], [/\bF10\b/, "F10"], [/noclip/i, "Noclip"],
+    [/resource monitor|resmon/i, "Resmon"], [/state bags?/i, "State bags"], [/\bkvp\b/i, "KVP"],
+    [/shaders?|shadder/i, "Shaders"], [/launcher/i, "Launcher"], [/\blua\b/i, "Lua"], [/\bchat\b/i, "Chat"],
+    [/jason|lucia|personnage/i, "Persos"], [/licence|dossiers? des joueurs|joueur/i, "Joueurs"],
+    [/carte|lieux|intérieur/i, "Carte"], [/argent|métier/i, "Argent"], [/inventaire/i, "Inventaire"],
+    [/réseau|connexion/i, "Réseau"], [/sauvegarde/i, "Sauvegarde"], [/serveur/i, "Serveur"],
+    [/événements|scripts/i, "Scripts"], [/admin/i, "Admin"], [/échap|menu pause/i, "Échap"],
+    [/chargement/i, "Chargement"], [/image|graphi/i, "Image"], [/monde|véhicule/i, "Monde"],
+    [/réglages/i, "Réglages"], [/manuel/i, "Manuel"], [/aides? d.interaction/i, "Aides"]
   ];
-  var photos = [];
-  var rangImage = 3; // les 3 premières images sont déjà dans la mosaïque
+  var TEINTES = ["t-violet", "t-rose", "t-orange", "t-encre", "t-papier"];
+  var rangTeinte = 0;
 
-  // On cherche 1.jpg, puis 2.jpg… et on s'arrête à la première qui manque.
-  function chercherAmbiances() {
-    return new Promise(function (fini) {
-      (function essai(i) {
-        if (i > 8) return fini();
-        var src = "images/ambiance/" + i + ".jpg";
-        var img = new Image();
-        img.onload = function () { photos.push(src); essai(i + 1); };
-        img.onerror = function () { fini(); };
-        img.src = src;
-      })(1);
+  function motCle(titre, texte) {
+    var mot = "";
+    [titre, texte].some(function (t) {
+      return t && MOTS.some(function (m) { if (m[0].test(t)) { mot = m[1]; return true; } return false; });
     });
-  }
-
-  // Habille un élément avec l'image suivante : une capture à toi si tu en as mis, sinon un morceau de bannière.
-  function habiller(n, rang) {
-    var i = rang === undefined ? rangImage++ : rang;
-    if (photos.length) {
-      n.classList.add("photo");
-      n.style.backgroundImage = 'url("' + photos[i % photos.length] + '")';
-    } else {
-      var d = DECOUPES[i % DECOUPES.length];
-      n.style.backgroundSize = d.taille;
-      n.style.backgroundPosition = d.pos;
-    }
-  }
-
-  function habillerMosaique() {
-    if (!photos.length) return; // les découpes de la mosaïque sont déjà dans le CSS
-    document.querySelectorAll("[data-ambiance]").forEach(function (c) {
-      c.removeAttribute("style");
-      c.classList.add("photo");
-      c.style.backgroundImage = 'url("' + photos[(+c.dataset.ambiance - 1) % photos.length] + '")';
-    });
+    return mot;
   }
 
   /* ---------- La une ---------- */
@@ -416,11 +389,12 @@
       z.setAttribute("aria-label", "Voir la capture en grand : " + titre);
       z.addEventListener("click", function () { ouvrir(p.images[0].src, p.images[0].alt || titre); });
       a.appendChild(z);
+      a.appendChild(vue);
     } else {
-      habiller(vue);
-      a.appendChild(el("span", "capture-tag", "Capture à venir"));
+      a.classList.add("sans-image", TEINTES[rangTeinte++ % TEINTES.length]);
+      var mot = motCle(p.titre, p.texte);
+      if (mot) a.appendChild(el("span", "mot titre", echapper(mot)));
     }
-    a.appendChild(vue);
 
     var d = jour.titre.match(/\((.*)\)/);
     var t = el("div", "t");
@@ -453,15 +427,10 @@
       });
     });
     if (!images.length) {
-      ["La console F8", "Le monde vide", "Le launcher"].forEach(function (nom, i) {
-        var f = el("figure", "cadre-img");
-        f.dataset.revele = "";
-        var v = el("div", "vue");
-        habiller(v, i + 3);
-        f.appendChild(v);
-        f.appendChild(el("figcaption", "", "<small>Capture à venir</small><b>" + nom + "</b>"));
-        box.appendChild(f);
-      });
+      // Pas encore de vraies captures : on cache la section et son lien dans le menu.
+      document.getElementById("captures").hidden = true;
+      var lien = document.querySelector('.liens a[href="#captures"]');
+      if (lien) lien.hidden = true;
       return;
     }
     images.forEach(function (x) {
@@ -561,11 +530,10 @@
     });
   }
 
-  Promise.all([lire(SOURCES.roadmap), lire(SOURCES.nouveautes).catch(function () { return ""; }), chercherAmbiances()])
+  Promise.all([lire(SOURCES.roadmap), lire(SOURCES.nouveautes).catch(function () { return ""; })])
     .then(function (r) {
       var rm = lireRoadmap(r[0]);
       var jours = lireNouveautes(r[1]);
-      habillerMosaique();
       afficherUne(rm, jours);
       afficherColonnes(rm);
       afficherEtapes(rm);
