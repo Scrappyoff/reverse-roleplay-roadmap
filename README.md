@@ -6,19 +6,21 @@ Refaite le 15/12/2026 après une étude complète de FiveM (idées seulement, co
 
 Mis à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 44 %**
+**Avancement global : 46 %**
 
-`█████████░░░░░░░░░░░` 44 %
+`█████████░░░░░░░░░░░` 46 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, ne marche pas
 
 ---
 
-## 1. Un lancement propre (60 %)
-`████████████░░░░░░░░`
+## 1. Un lancement propre (70 %)
+`██████████████░░░░░░`
 - ✅ Le launcher règle le jeu tout seul : image nette, chargement rapide, plus de réglages qui reviennent.
 - ✅ JOUER prépare les shaders puis lance le jeu, à chaque fois.
-- 🔧 Rien de l'histoire au départ : intro, missions, contacts refusés au lancement ; reste le téléphone et les objectifs.
+- ✅ Rien de l'histoire au départ : intro, missions, contacts, mais aussi boutiques, garages, activités et événements de rue refusés au lancement.
+- ✅ L'argent de l'histoire retiré : 0 $ au départ, l'argent du RP est celui des ressources.
+- 🔧 Reste : le téléphone, les objectifs et le menu pause du jeu.
 - ✅ Plus de popup « Sauvegarde automatique impossible », plus aucune sauvegarde automatique en RP.
 - ⏳ Plus d'écran multijoueur, de confidentialité ni de choix de profil.
 
@@ -64,9 +66,9 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 - ✅ Le RP a ses propres données, le Solo n'est jamais touché.
 - ⏳ Un personnage simple au départ, puis un créateur de personnage homme/femme.
 
-## 9. Le monde (15 %)
-`███░░░░░░░░░░░░░░░░░`
-- ✅ Moins de PNJ et de voitures (réglable).
+## 9. Le monde (35 %)
+`███████░░░░░░░░░░░░░`
+- ✅ Un monde vide comme sur FiveM : ni passants, ni circulation, ni voitures garées, ni trains, ni bateaux. Les ressources ajoutent ce qu'elles veulent (`setr rrp_population` pour remettre du monde).
 - ⏳ PNJ pas agressifs, police réglable, carte dévoilée, intérieurs ouverts.
 - ⏳ Véhicules libres, les vrais noms des lieux.
 
@@ -76,10 +78,11 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 - 🔧 Chacun reçoit moins souvent ce qui est loin ; valeurs partagées (state bags) ; mondes séparés (instances).
 - ⏳ Le serveur connaît toutes les entités et leur propriétaire ; tests à plusieurs.
 
-## 11. Sécurité et identité (65 %)
-`█████████████░░░░░░░`
+## 11. Sécurité et identité (70 %)
+`██████████████░░░░░░`
 - ✅ La licence : une identité par PC, impossible à voler, pour les bans et la liste blanche.
 - ✅ Rôles, permissions et limite de requêtes par joueur.
+- ✅ Les accès comme sur FiveM : `add_principal` et `add_ace` dans server.cfg.
 - 🔧 Le serveur vérifie ce que les joueurs envoient (positions impossibles déjà refusées).
 - ⏳ Le compte Discord comme identifiant.
 

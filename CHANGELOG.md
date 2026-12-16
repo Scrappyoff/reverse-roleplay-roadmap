@@ -1,6 +1,10 @@
 # Nouveautés
 
 ## 16/12/2026
+- **Un monde vide, comme sur FiveM** : plus de passants, plus de circulation, plus de voitures garées, plus de trains ni de bateaux. Le jeu ne les crée presque plus, et ce qui apparaît quand même est retiré tout de suite. Tes voitures, celles des autres joueurs, celles du menu F4 et tout ce que créent les ressources restent. Pour remettre du monde : `setr rrp_population 0.5` dans server.cfg. Testé en jeu.
+- **Plus rien du mode histoire** : en plus des missions, les boutiques, garages, immobilier, activités (salle de sport, golf, billard…) et les événements de la rue ne démarrent plus.
+- **L'argent de l'histoire retiré** : tu arrives avec 0 $ (la carte affichait 412 $). L'argent du RP est celui des ressources (`/argent`). Testé en jeu, sans plantage.
+- **Les accès admin comme sur FiveM** : dans server.cfg, `add_principal identifier.license:… group.admin` donne le menu F4 à quelqu'un, et `add_ace group.moderator trainer.teleport.* allow` (ou `deny`) règle ses droits. Testé en jeu.
 - **Nouvelle console F8, comme celle de FiveM** : elle est faite avec Dear ImGui, la même bibliothèque que les outils de développeur de FiveM. Elle a une barre de menus en haut (Overlays, Outils, Jeu, Quitter) qu'on ouvre à la souris, avec un curseur. Le journal est transparent et garde les couleurs `^1`, `^2`… La ligne de commande a l'historique (Haut/Bas) et Tab pour compléter. Le bouton « Ouvrir le journal » ouvre le fichier du journal. Testé en jeu.
 - **Resource Monitor comme sur FiveM** : un tableau triable avec, pour chaque ressource, le temps CPU, le % de l'image, la mémoire, et la ligne [Total CPU] en rouge. Il se met à jour en direct.
 - **Fenêtre Réseau** (Outils › Réseau) : le ping, ce que tu reçois et envoies (Ko/s et paquets/s) et trois courbes en direct.
