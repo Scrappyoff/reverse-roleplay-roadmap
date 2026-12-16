@@ -1,5 +1,10 @@
 # Nouveautés
 
+## 16/12/2026 (matin)
+- **Le jeu ne reste plus bloqué au chargement** : il restait sur les images de Jason et Lucia, parce que le serveur bloquait deux scripts dont le jeu a besoin pour finir de charger (la maison de départ et le script qui ferme l'écran de chargement). Le second tourne maintenant une seule fois, juste pour finir le chargement, puis il est refusé : plus d'écran noir de l'intro, et les touches marchent dès l'arrivée. Testé en jeu. Il reste le titre « Vice City » pendant 3 s, qui sera caché par notre écran de chargement.
+- **Plus de plantage dans le monde vide** : le mod ne force plus la reprise des voitures et passants du jeu (ça faisait planter). Testé en jeu.
+- **Shaders bien plus rapides** au lancement avec notre version de Vodka : environ 1 min au lieu de 30 la première fois.
+
 ## 16/12/2026 (soir)
 - **Noclip comme dans notre base FiveM** : N pour l'activer (réservé à l'équipe), la souris donne la direction, W/A/S/D pour avancer et aller de côté, E ou Espace pour monter, Q ou Ctrl pour descendre, Maj pour aller vite. Le personnage devient transparent et ne prend pas de dégâts ; en coupant, il est reposé au sol. Testé en jeu.
 - **Encore moins du jeu de base** : plus de gardes ni de personnages dans les bâtiments (banques…), plus d'armes ni d'objets à ramasser, plus de caméra cinématique quand on ne bouge plus. Testé en jeu. La roue de personnages et le téléphone du jeu sont aussi coupés (à vérifier en jeu).

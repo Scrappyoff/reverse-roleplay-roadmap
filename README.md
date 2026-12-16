@@ -14,14 +14,15 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 
 ---
 
-## 1. Un lancement propre (70 %)
-`██████████████░░░░░░`
+## 1. Un lancement propre (75 %)
+`███████████████░░░░░`
 - ✅ Le launcher règle le jeu tout seul : image nette, chargement rapide, plus de réglages qui reviennent.
 - ✅ JOUER prépare les shaders puis lance le jeu, à chaque fois.
 - ✅ Rien de l'histoire au départ : intro, missions, contacts, mais aussi boutiques, garages, activités et événements de rue refusés au lancement.
 - ✅ L'argent de l'histoire retiré : 0 $ au départ, l'argent du RP est celui des ressources.
 - 🔧 Reste : le téléphone, les objectifs et le menu pause du jeu.
 - ✅ Plus de popup « Sauvegarde automatique impossible », plus aucune sauvegarde automatique en RP.
+- ✅ Le chargement va jusqu'au monde sans rester bloqué, et les commandes marchent dès l'arrivée.
 - ⏳ Plus d'écran multijoueur, de confidentialité ni de choix de profil.
 
 ## 2. La base Lua (85 %)
