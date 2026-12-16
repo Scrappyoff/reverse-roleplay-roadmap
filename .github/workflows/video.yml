@@ -1,0 +1,36 @@
+# Poste sur Discord chaque nouvelle vidéo ajoutée dans videos/ (fichier joint, sans mention).
+# Même webhook que l'annonce : le secret DISCORD_WEBHOOK (jamais écrit dans un fichier).
+# Le texte du message vient du fichier videos/<nom>.txt s'il existe.
+name: Vidéo Discord
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "videos/*.mp4"
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Envoyer les nouvelles vidéos
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then
+            echo "Pas de secret DISCORD_WEBHOOK : rien n'est envoyé."
+            exit 0
+          fi
+          git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'videos/*.mp4' | while read -r f; do
+            txt="${f%.mp4}.txt"
+            TEXTE="Nouvelle vidéo de Reverse Roleplay"
+            [ -f "$txt" ] && TEXTE=$(cat "$txt")
+            jq -n --arg texte "$TEXTE" \
+              '{ content: $texte, username: "Reverse Roleplay", allowed_mentions: { parse: [] } }' > payload.json
+            curl -sS --fail-with-body -F "payload_json=<payload.json" -F "files[0]=@$f" "$WEBHOOK" > /dev/null
+            echo "envoyée : $f"
+          done

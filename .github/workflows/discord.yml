@@ -12,6 +12,7 @@ on:
       - "index.html"
       - ".nojekyll"
       - ".github/**"
+      - "videos/**"
   workflow_dispatch:
 
 jobs:
