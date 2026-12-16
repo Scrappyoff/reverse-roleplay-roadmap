@@ -53,13 +53,14 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Rechargement à chaud d'une ressource côté jeu, sans relancer.
 - ⏳ Les clés `ui_page`, `files`, `loadscreen` du manifeste.
 
-## 3. Les fonctions de GTA VI pour les scripts (36 %)
+## 3. Les fonctions de GTA VI pour les scripts (42 %)
 <!-- poids 5 -->
 - ✅ Les fonctions du jeu appelées depuis l'intérieur de ses scripts (comme ViceHook).
 - ✅ Nos fonctions maison : `RevivePlayer`, `IsPlayerDowned`.
 - 🔧 Une centaine de fonctions typées et testées (joueur, véhicule, heure, météo, contrôles).
 - ✅ Filet de sécurité : une fonction de GTA V absente est ignorée et notée une fois, au lieu de faire tomber tout le script.
 - ✅ Fonctions FiveM du joueur : `PlayerId`, `GetPlayerServerId`, `GetPlayerPed` (aussi sur le serveur, avec sa position et son cap).- ⏳ Les familles de base complètes : entités, personnages, véhicules, caméra, chargement des modèles.
+- ✅ `GetCurrentPedWeapon` / `GetSelectedPedWeapon` : l'arme en main, avec la vraie fonction de GTA VI.
 - ⏳ Créer et supprimer des personnages, véhicules et objets depuis Lua.
 - ⏳ Animations et tâches (`TaskPlayAnim`, entrer dans un véhicule…).
 - ⏳ Blips sur la carte, marqueurs et texte à l'écran.
