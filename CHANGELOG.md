@@ -1,5 +1,10 @@
 # Nouveautés
 
+## 16/12/2026 (début de soirée)
+- **La mort comme sur FiveM** : quand tu prends trop de dégâts, tu tombes à terre au lieu de mourir. Plus d'écran rouge, plus d'écran noir, et plus de réveil ailleurs avec la caméra bloquée (la mort du jeu n'allait jamais au bout sur notre serveur). Un message montre le temps qui reste ; après 20 s, **E** te relève là où tu es tombé. Testé en jeu : à terre, E, debout au même endroit, le personnage bouge normalement.
+- **`/revive [ID]`** pour l'équipe : relève un joueur à terre (toi-même sans ID). Testé en jeu.
+- Pour les serveurs : `set rrp_respawn_points 1` dans server.cfg fait réapparaître sur les points `rrp_spawns` au lieu de sur place. Les scripts Lua ont `RevivePlayer()` et `IsPlayerDowned()`, et l'événement `rrp:playerDied` part dès que le joueur est à terre.
+
 ## 16/12/2026 (fin d'après-midi)
 - **Fini les gros flashs blancs** : l'écran devenait tout blanc pendant les freezes, de jour comme de nuit. La cause était dans le moteur Vodka : une réserve qui sert à dessiner l'image se remplissait à 100 % pendant les ralentissements, et le moteur sautait alors des étapes du dessin, dont celle qui règle la luminosité. Notre version de Vodka répartit autrement ses réserves (même total, donc rien de plus lourd pour la carte graphique). Testé en jeu : plus de 4 min à traverser toute la carte en noclip, sans flash, et la réserve ne dépasse plus la moitié.
 

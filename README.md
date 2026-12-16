@@ -6,9 +6,9 @@ Refaite le 15/12/2026 après une étude complète de FiveM (idées seulement, co
 
 Mis à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 49 %**
+**Avancement global : 50 %**
 
-`██████████░░░░░░░░░░` 49 %
+`██████████░░░░░░░░░░` 50 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, ne marche pas
 
@@ -59,9 +59,10 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire · ❌ essayé, n
 - 🔧 Bug des interactions qui s'annulent (il faut appuyer plusieurs fois) : à tester ensemble.
 - ⏳ Retirer les anciens bricolages, le moins de travail possible à chaque image.
 
-## 7. Les ressources de base, en Lua (55 %)
-`███████████░░░░░░░░░`
+## 7. Les ressources de base, en Lua (60 %)
+`████████████░░░░░░░░`
 - 🔧 Apparition et réapparition, événements de mort et de véhicule, chat (`/me`, `/annonce`, mots interdits).
+- ✅ La mort comme sur FiveM : à terre au lieu de la mort du jeu (plus d'écran rouge ni noir), E après 20 s pour se relever sur place, `/revive [ID]` pour l'équipe.
 - ✅ Une ressource d'exemple commentée pour apprendre.
 - ⏳ Les noms au-dessus des joueurs en ressource.
 
