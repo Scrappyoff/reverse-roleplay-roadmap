@@ -25,7 +25,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Jason et Lucia ne traînent plus dans le monde.
 - ✅ Plus d'intro « Vice City » à l'arrivée : on passe directement du chargement au monde.
 - ✅ La fenêtre du jeu à notre nom : « Reverse GTA VI » et notre logo (barre des tâches, Alt-Tab).
-- ✅ L'activité Discord « Joue à Reverse GTA VI » (logo, temps de jeu, bouton « Voir la progression »).
+- ✅ L'activité Discord « Joue à Reverse GTA VI » (logo, temps de jeu, nombre de joueurs, bouton « Voir la progression »).
 - ✅ Plus de ralenti quand on ouvre la roue des armes ou de la radio.
 - 🔧 Les aides du jeu (« F » pour ouvrir, entrer…) et les roues sont de nouveau affichées, sans la minicarte ni l'argent de l'histoire.
 - 🔧 Le téléphone, les rappels et les objectifs de l'histoire coupés.
