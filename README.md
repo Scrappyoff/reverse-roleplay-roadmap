@@ -14,7 +14,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
 ---
 
-## 1. Un lancement propre, un monde vierge (58 %)
+## 1. Un lancement propre, un monde vierge (62 %)
 <!-- poids 4 -->
 - ✅ Le launcher règle le jeu tout seul (image nette, chargement rapide).
 - ✅ JOUER prépare les shaders puis lance le jeu.
@@ -24,6 +24,8 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Un monde vide : plus de passants, de circulation ni de voitures garées.
 - ✅ Jason et Lucia ne traînent plus dans le monde.
 - ✅ Plus d'intro « Vice City » à l'arrivée : on passe directement du chargement au monde.
+- ✅ La fenêtre du jeu à notre nom : « Reverse GTA VI » et notre logo (barre des tâches, Alt-Tab).
+- ⏳ L'activité Discord « Joue à Reverse GTA VI ».
 - ✅ Plus de ralenti quand on ouvre la roue des armes ou de la radio.
 - 🔧 Les aides du jeu (« F » pour ouvrir, entrer…) et les roues sont de nouveau affichées, sans la minicarte ni l'argent de l'histoire.
 - 🔧 Le téléphone, les rappels et les objectifs de l'histoire coupés.
@@ -32,7 +34,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - 🔧 Le nom du lieu en bas à gauche (« Maison de Jason ») coupé ; à confirmer en jouant.
 - 🔧 Les messages de restrictions des planques de l'histoire (maison de Jason, motel…) coupés avec le panneau d'aide ; à confirmer en jouant.
 - ✅ Les outils d'essai retirés : plus de panneau de test, de touche de test ni de réglages d'essai dans le mod et le serveur. Ce qui tourne chez les joueurs, c'est seulement le vrai jeu.
-- ⏳ Le profil choisi tout seul (plus besoin d'appuyer sur Maj).
+- ✅ Le profil choisi tout seul (plus besoin d'appuyer sur Maj).
 - ⏳ Plus d'écrans multijoueur ni de confidentialité au lancement.
 - ⏳ Les PNJ qui restent (« gros bug PNJ ») trouvés et retirés proprement.
 
@@ -103,7 +105,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Les touches de l'émulateur coupées en ligne (seuls le serveur et ses ressources décident des touches).
 - 🔧 Les réglages de développement du mod ignorés en ligne : seul le launcher peut en poser, sauf si le serveur autorise les tests (`setr rrp_tests true`). Fait ; reste à essayer un faux réglage pour le prouver.
 
-## 6. La connexion et le chargement, comme FiveM (67 %)
+## 6. La connexion et le chargement, comme FiveM (73 %)
 <!-- poids 4 -->
 - ✅ Chaque étape du chargement affichée dans F8.
 - ✅ Les messages du serveur pendant la connexion (attente, refus).
@@ -113,7 +115,9 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Le loading screen de la base Reverse (bLoadingScreen) repris dans cette ressource.
 - ⏳ L'écran fermé par la ressource quand le joueur est prêt.
 - ✅ Le joueur caché par l'écran jusqu'à son point d'apparition, puis un fondu.
-- 🔧 Une barre de progression qui suit les étapes du jeu, avec les mêmes messages que FiveM (`loadProgress`, `startInitFunctionOrder`) ; à affiner pour suivre chaque fichier.
+- ✅ Une barre de progression qui suit les vraies étapes du lancement (démarrage, connexion, ville, personnage, arrivée), avec les mêmes messages que FiveM et des durées apprises d'un lancement à l'autre.
+- ✅ On peut cliquer sur l'écran de chargement (touches, musique), et le jeu derrière ne reçoit rien pendant ce temps.
+- ⏳ Suivre chaque fichier chargé par le jeu (le « Loading game xx % » de FiveM).
 
 ## 7. La console F8 et les outils de dev (53 %)
 <!-- poids 3 -->

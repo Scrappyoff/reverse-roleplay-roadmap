@@ -1,6 +1,13 @@
 # Nouveautés
 
 ## 17/12/2026 (après-midi)
+- ✅ **Un vrai chargement, sans rien appuyer.** L'écran « choisis ton profil, maintiens Maj » passe tout seul : le mod repère quand le jeu l'affiche et appuie sur A d'une manette virtuelle pendant 2 s (aucune touche du clavier simulée). La barre suit maintenant les vraies étapes, dès le lancement : démarrage du jeu, connexion au serveur, chargement de la ville, préparation de ton personnage, arrivée. Le mod mesure la durée de chaque étape et s'en sert au lancement suivant : la barre avance régulièrement au lieu de rester à 0 % puis de filer d'un coup. Les images de fond sont des plans du jeu, pris par sa caméra cinématique, et l'écran se recompile maintenant depuis ses sources React. Vérifié en jeu deux fois : profil passé sans Maj, barre 14 → 27 → 41 → 59 → 72 → 84 → 92 %, puis le monde.
+  ![Barre de chargement qui suit les vraies étapes](site/captures/chargement-progression.jpg)
+  *La ville se charge : 50 %, avec une image du jeu en fond.*
+- ✅ **On peut cliquer sur l'écran de chargement**, comme sur FiveM : le bouton « Touches » ouvre la liste des commandes du serveur, et le jeu derrière ne reçoit ni la souris ni les commandes pendant le chargement. Vérifié en jeu.
+  ![Liste des touches ouverte pendant le chargement](site/captures/chargement-touches.jpg)
+  *Un clic sur « Touches » pendant le chargement.*
+- ✅ **La fenêtre du jeu à notre nom** : « Reverse GTA VI » au lieu de « Americas \| larp 38 fps… », avec notre logo, dans la barre des tâches et Alt-Tab. Vérifié en jeu.
 - ✅ **L'écran de chargement de la base Reverse, en jeu.** On reprend bLoadingScreen, l'écran React de la base Reverse sur FiveM, aux couleurs de Reverse Roleplay : logo et nom en haut, diaporama d'images en fond, la carte « Chargement de Reverse Roleplay » avec l'étape et le pourcentage, les astuces à droite et la liste des touches (F1). Le jeu lui envoie les mêmes messages que FiveM. Tout se règle dans `html/config.json` (nom, couleur, images, touches, astuces, musiques), sans site extérieur. Vérifié en jeu : diaporama, barre de 0 % à 94 %, puis fondu à l'arrivée.
   ![Écran de chargement de la base Reverse](site/captures/ecran-chargement.jpg)
   *L'écran de la base Reverse pendant le chargement de la ville.*
