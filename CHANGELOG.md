@@ -1,6 +1,9 @@
 # Nouveautés
 
 ## 18/12/2026 (soir, suite)
+- ✅ **Chaque personnage repart là où il s'était arrêté.** Avant, tout le monde réapparaissait au même porche : la position gardée était écrasée à la connexion. Un personnage neuf commence toujours à l'arrivée.
+  ![Jade retrouvée sur la plage où elle s'était déconnectée](site/captures/retour-position.jpg)
+  *Jade, déconnectée sur la plage, y revient après avoir relancé le jeu et le serveur.*
 - ✅ **Les vêtements pièce par pièce.** Dans l'étape « Tenue » du créateur, après la tenue complète, une liste « Pièce par pièce » : chapeau, haut, débardeur, chemise, hoodie, pantalon, short, jupe, robe, chaussures, collier, montre, bracelet… On change un vêtement sans toucher au reste, et tout est gardé avec le personnage (choix du personnage, arrivée en ville).
   ![Vêtements pièce par pièce dans le créateur](site/captures/createur-vetements.jpg)
   *Une casquette, un débardeur camouflage, une jupe rayée et un collier, choisis un par un.*

@@ -224,7 +224,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ La mort comme sur FiveM : à terre, E pour se relever, `/revive`.
 - ✅ Plus de sang ni de blessures sur le corps quand on se relève.
 - ✅ Des corps de base, femme et homme (jeune, jeune 2, âgé), sans personnage de l'histoire.
-- ✅ Choix du personnage, à part des autres joueurs : jusqu'à 4 personnages par joueur, aperçu en direct, jouer, créer, supprimer (avec confirmation).
+- ✅ Choix du personnage, à part des autres joueurs : jusqu'à 4 personnages par joueur, aperçu en direct, jouer, créer, supprimer (avec confirmation). Chaque personnage repart là où il s'était arrêté.
 - ✅ Création de l'identité (prénom, nom, nationalité, date de naissance tapée au clavier, sexe).
 - ✅ Créateur de personnage en 5 étapes : corps, parents (mère, père, peau, yeux), détails du visage, cheveux et barbe, tenue complète puis vêtements pièce par pièce, plus « Tout au hasard ».
 - 🔧 Changer un seul vêtement (juste le t-shirt) : le jeu efface le corps, on cherche comment faire. En attendant, des tenues complètes.
