@@ -1,6 +1,8 @@
 # Nouveautés
 
 ## 17/12/2026 (après-midi)
+- **Plus d'astuces du jeu en RP.** Le panneau d'astuces à gauche (« Appuyez sur Ctrl pour nager plus vite… ») est coupé : le mod éteint les réglages « aide » et « astuces » du jeu, trouvés dans sa table de réglages d'affichage. Le Solo n'est pas touché. Vérifié dans le journal du jeu (les deux réglages passent de 1 à 0), arrivée en jeu normale.
+- **Nos propres notifications (rrp-notify)**, en page web comme sur FiveM : titre, texte, 4 types (info, succès, erreur, attention), une vingtaine d'icônes dessinées pour Reverse Roleplay (argent, banque, voiture, clé, téléphone, police, médecin…) ou une image au choix, durée avec barre de temps, et un compteur « x2 » au lieu de doubler une notification. qb-core et ox_lib passent maintenant par elles. La ressource se charge en jeu ; l'affichage reste à vérifier.
 - **Plus de notifications de progression de l'histoire en RP.** Le jeu n'affiche plus « compétence en hausse », « objet ramassé », les objectifs de mission ni les activités. Le mod coupe l'interrupteur général que le jeu lit pour ces messages, comme si on décochait l'option dans les paramètres. Cela touche seulement les réglages du RP : le Solo n'est pas touché. Vérifié dans le journal du jeu (option active avant, coupée ensuite) ; arrivée en jeu normale, aucun plantage.
 
 ## 17/12/2026 (matin)
