@@ -504,9 +504,7 @@ h1 code, h2 code, h3 code, h4 code { font: inherit; background: none; padding: 0
 .galerie .cadre-img:first-child figcaption b { font-size: clamp(1.8rem, 3vw, 2.6rem); }
 @media (max-width: 560px) { .galerie .cadre-img:first-child { grid-column: auto; grid-row: auto; aspect-ratio: 16 / 9; } .cadre-img { aspect-ratio: 16 / 9; } }
 
-/* Accueil : une vraie capture du jeu derrière le coucher de soleil. */
-.bloc { background: var(--encre) url("images/fond-accueil.jpg") 60% 40% / cover no-repeat; }
-.bloc::before { opacity: .72; }
+
 
 /* Téléphone : rien ne doit dépasser sur les côtés. */
 html, body { overflow-x: clip; }
