@@ -6,9 +6,9 @@ Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : 
 
 On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 36 %**
+**Avancement global : 37 %**
 
-`███████░░░░░░░░░░░░░` 36 %
+`███████░░░░░░░░░░░░░` 37 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
@@ -203,13 +203,13 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Rayon depuis la caméra.
 - ⏳ Propriétés des véhicules (lire et appliquer).
 
-## 12. Le cœur du framework RP (36 %)
+## 12. Le cœur du framework RP (43 %)
 <!-- poids 8 -->
 - ✅ Argent liquide et banque par joueur.
 - ✅ Un métier simple.
 - ✅ qb-core et ox_lib de notre ancienne base FiveM tournent sur notre serveur **et en jeu**, sans erreur.
 - ✅ Un joueur est connecté à qb-core en arrivant : son personnage est créé, puis retrouvé, dans la base (connexion automatique en attendant le créateur de personnage).
-- ⏳ Plusieurs personnages par joueur.
+- ✅ Plusieurs personnages par joueur (jusqu'à 4, réglable dans server.cfg).
 - ✅ L'objet joueur avec ses fonctions (sauvegarde testée).
 - ⏳ Grades et prise de service.
 - ⏳ Gangs.
@@ -220,7 +220,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Événements « joueur chargé » et « joueur parti ».
 - ⏳ Droits selon le métier et le gang.
 
-## 13. Le personnage et l'apparition (80 %)
+## 13. Le personnage et l'apparition (90 %)
 <!-- poids 6 -->
 - ✅ Points de réapparition choisis par le serveur.
 - ✅ La mort comme sur FiveM : à terre, E pour se relever, `/revive`.
@@ -229,7 +229,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Choix du personnage, à part des autres joueurs : jusqu'à 4 personnages par joueur, aperçu en direct, jouer, créer, supprimer (avec confirmation). Chaque personnage repart là où il s'était arrêté.
 - ✅ Création de l'identité (prénom, nom, nationalité, date de naissance tapée au clavier, sexe).
 - ✅ Créateur de personnage en 5 étapes : corps, parents (mère, père, peau, yeux), détails du visage, cheveux et barbe avec leurs couleurs, tenue complète puis vêtements pièce par pièce, plus « Tout au hasard ».
-- 🔧 Changer un seul vêtement (juste le t-shirt) : le jeu efface le corps, on cherche comment faire. En attendant, des tenues complètes.
+- ✅ Changer un seul vêtement (juste le t-shirt, le pantalon, les chaussures…) sans perdre le corps : la tenue est refaite en entier à chaque choix.
 - ✅ Tenues enregistrées et remises à la connexion.
 - ⏳ Choix du lieu d'apparition.
 
