@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 17/12/2026 (matin)
+- **Panneau NUI parfois invisible : corrigé.** Après certaines manipulations (Alt-Tab, outil de capture, console), Chromium croyait la page cachée et ne la dessinait plus : F3 prenait la souris mais rien ne s'affichait. Le mod remet maintenant la page visible dès qu'elle reçoit le focus et quand le jeu revient au premier plan. Testé en filmant l'écran : F3, console F8 puis F3, retour depuis le launcher, le panneau s'affiche à chaque fois.
 - **Codes de triche du jeu coupés** pour tous les joueurs, décidé par le serveur : `set rrp_cheats false` dans server.cfg (c'est le réglage par défaut ; `true` les rend). Le mod empêche le jeu d'enregistrer les combinaisons de touches, sans toucher au reste. Vérifié dans le journal du jeu ; un vrai code reste à essayer.
 - **Caméra bloquée après plusieurs ouvertures de page NUI : corrigé.** Le panneau d'essai s'ouvrait avec F6, qui est aussi la touche de l'émulateur pour verrouiller ou libérer la souris. Chaque ouverture basculait donc la souris. Le panneau s'ouvre maintenant avec **F3**, et « ma position » passe de F7 à **F2** (F7 = vue à la première personne de l'émulateur). Testé : 5 ouvertures/fermetures rapides, la caméra tourne toujours.
 - **F5 et F6 n'arrivent plus à l'émulateur** (marche forcée, verrou de la souris) : un script peut s'en servir sans rien casser. Testé : F6 trois fois de suite, la souris reste au jeu.
