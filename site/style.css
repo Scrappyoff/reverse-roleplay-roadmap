@@ -373,6 +373,7 @@ h1 code, h2 code, h3 code, h4 code { font: inherit; background: none; padding: 0
 .anim .cta { animation: monte 700ms var(--ease-out-expo) 900ms both; }
 .anim .pitch { animation: monte 700ms var(--ease-out-expo) 750ms both; }
 .cta .rejoindre { animation: none; }
+@media (max-width: 560px) { .cta .rejoindre b { display: none; } }
 
 .chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; }
 .chiffres > div { background: var(--encre-2); padding: 1rem 1.2rem; }
@@ -491,10 +492,10 @@ h1 code, h2 code, h3 code, h4 code { font: inherit; background: none; padding: 0
   .tiktok-une .videos { justify-content: center; }
   .tiktok-une .video:nth-child(2) { margin-top: 0; }
 }
-.tiktok-grille { grid-template-columns: minmax(240px, .75fr) 1.7fr; }
+@media (min-width: 901px) { .tiktok-grille { grid-template-columns: minmax(240px, .75fr) 1.7fr; } }
 .tiktok-une .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
 .tiktok-une .video { width: auto; }
-@media (max-width: 560px) { .tiktok-une .videos { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .tiktok-une .videos { grid-template-columns: 1fr; justify-items: center; } .tiktok-une .video { width: min(320px, 100%); } }
 
 /* Captures en jeu : la première en grand, les autres autour. */
 #captures { padding-bottom: clamp(3rem, 6vw, 4.2rem); }
@@ -504,5 +505,15 @@ h1 code, h2 code, h3 code, h4 code { font: inherit; background: none; padding: 0
 @media (max-width: 560px) { .galerie .cadre-img:first-child { grid-column: auto; grid-row: auto; aspect-ratio: 16 / 9; } .cadre-img { aspect-ratio: 16 / 9; } }
 
 /* Accueil : une vraie capture du jeu derrière le coucher de soleil. */
-.bloc { background: var(--encre) url("captures/station-service.jpg") 60% 55% / cover no-repeat; }
+.bloc { background: var(--encre) url("images/fond-accueil.jpg") 60% 40% / cover no-repeat; }
 .bloc::before { opacity: .72; }
+
+/* Téléphone : rien ne doit dépasser sur les côtés. */
+html, body { overflow-x: clip; }
+.tiktok-grille > *, .galerie > *, .colonnes > * { min-width: 0; }
+/* Téléphone : les vidéos TikTok côte à côte, on fait glisser du doigt. */
+@media (max-width: 560px) {
+  .tiktok-une .videos { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem; padding: 0 14px 14px 0; scrollbar-width: none; }
+  .tiktok-une .videos::-webkit-scrollbar { display: none; }
+  .tiktok-une .video { flex: 0 0 76%; width: auto; scroll-snap-align: start; }
+}
