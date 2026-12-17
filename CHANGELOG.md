@@ -1,6 +1,9 @@
 # Nouveautés
 
 ## 18/12/2026 (soir, suite)
+- 🔧 **Fini la minicarte et les barres de GTA.** La flèche Bas ne fait plus revenir l'interface de GTA (minicarte, heure, barres de vie en haut à gauche) : il ne reste que le HUD Reverse. Le mod lit la liste des écrans que le jeu dessine et retire ceux nommés « hud » et « minimap » dès que le jeu les remet. La carte de pause marche toujours. Testé à pied ; reste la voiture et les aides « F » du jeu. F8 `rrp_hud_jeu` les remet pour comparer.
+  ![Flèche Bas pressée : plus rien de GTA à l'écran](site/captures/sans-hud-gta.jpg)
+  *Flèche Bas pressée : seul le HUD Reverse reste (en haut à droite).*
 - ✅ **La couleur des cheveux.** Une nouvelle ligne « Couleur des cheveux » dans l'étape Cheveux : châtain, roux, blond… Les couleurs viennent des passants (le jeu range chaque couleur à part, retrouvée par son nom). Gardée avec le personnage.
   ![Couleur des cheveux dans le créateur](site/captures/couleur-cheveux.jpg)
   *Les tresses de Jade passées en blond, la casquette et la tenue gardées.*

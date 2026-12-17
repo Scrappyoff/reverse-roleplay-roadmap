@@ -267,7 +267,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 ## 17. L'interface (43 %)
 <!-- poids 4 -->
 - ✅ Launcher Reverse Roleplay.
-- 🔧 Le HUD de l'histoire caché (argent, minicarte) : la minicarte et les barres reviennent encore en voiture ou avec la flèche Bas.
+- 🔧 Le HUD de GTA caché (minicarte, heure, barres de vie) : il ne revient plus avec la flèche Bas (testé à pied). Reste à voir en voiture et pour les aides « F » du jeu.
 - ✅ Le HUD Reverse : vie, armure, faim, soif, argent liquide et banque, métier (la voix s'y ajoutera avec la voix).
 - ✅ HUD du véhicule : vitesse en km/h et moteur.
 - ⏳ Notre menu Échap.
