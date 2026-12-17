@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="images/logo-rv.png">
   <!-- Changer le numéro après ?v= à chaque modification du style ou du code : les navigateurs rechargent alors les fichiers. -->
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script>
     // Les animations seulement si le visiteur ne demande pas de les réduire.
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
@@ -28,6 +28,12 @@
 </head>
 <body>
   <a class="passer" href="#avancement">Aller à l'avancement</a>
+
+  <div class="chrono" role="timer" aria-live="off" hidden>
+    <span class="chrono-point" aria-hidden="true"></span>
+    <span class="chrono-texte"><span class="long">En développement depuis</span><span class="court">En dev depuis</span></span>
+    <span class="chrono-temps" id="chrono"></span>
+  </div>
 
   <nav class="nav" aria-label="Menu">
     <a class="marque" href="#haut"><img src="images/logo-rv.png" alt="" width="34" height="34"><span>Reverse Roleplay</span></a>
@@ -285,6 +291,6 @@
     <p id="visionneuse-texte"></p>
   </dialog>
 
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

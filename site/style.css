@@ -516,3 +516,23 @@ html, body { overflow-x: clip; }
   .tiktok-une .video-cadre { box-shadow: 6px 6px 0 var(--violet); }
   .tiktok-une .video:nth-child(2) .video-cadre { box-shadow: 6px 6px 0 var(--rose); }
 }
+
+/* Chrono tout en haut : depuis combien de temps on développe. */
+.chrono { display: flex; align-items: center; justify-content: center; gap: .9rem; flex-wrap: wrap; padding: .55rem 1rem; background: linear-gradient(90deg, var(--violet), var(--rose) 55%, var(--orange)); color: #fff; }
+.chrono[hidden] { display: none; }
+.chrono-texte { font-weight: 800; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+.chrono-texte .court { display: none; }
+.chrono-temps { display: flex; align-items: baseline; gap: .55rem; font-family: var(--titre); font-stretch: condensed; font-weight: 700; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.chrono-temps b { font-size: 1.35rem; line-height: 1; background: var(--encre); padding: .12rem .4rem; }
+.chrono-temps small { font-size: .78rem; margin-left: .2rem; letter-spacing: .06em; }
+.chrono-point { width: .55rem; height: .55rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgba(255,255,255,.7); }
+.anim .chrono-point { animation: pouls 1.6s var(--ease-out-quart) infinite; }
+@keyframes pouls { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); } 100% { box-shadow: 0 0 0 .55rem rgba(255,255,255,0); } }
+@media (max-width: 560px) {
+  .chrono { gap: .6rem; padding: .5rem .6rem; }
+  .chrono-texte .long { display: none; }
+  .chrono-texte .court { display: inline; }
+  .chrono-temps { gap: .35rem; }
+  .chrono-temps b { font-size: 1.1rem; padding: .1rem .3rem; }
+  .chrono-temps small { font-size: .68rem; }
+}

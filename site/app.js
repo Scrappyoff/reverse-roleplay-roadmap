@@ -15,6 +15,24 @@
   var JOURS_VISIBLES = 3;
   // Lien d'invitation Discord affiché en haut à droite (vide = bouton caché). Jamais le webhook !
   var DISCORD_INVITE = "https://discord.gg/reversevi";
+
+  /* ---------- Chrono depuis le début du développement ---------- */
+  // Premier prototype : le 14 décembre 2026 vers midi (heure de Paris).
+  var DEBUT_PROJET = new Date("2026-12-14T12:00:00+01:00");
+  (function () {
+    var box = document.getElementById("chrono");
+    if (!box) return;
+    function deux(n) { return (n < 10 ? "0" : "") + n; }
+    function bloc(n, unite) { return "<b>" + n + "</b><small>" + unite + "</small>"; }
+    function tic() {
+      var s = Math.max(0, Math.floor((Date.now() - DEBUT_PROJET.getTime()) / 1000));
+      var j = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+      box.innerHTML = bloc(j, j > 1 ? "jours" : "jour") + bloc(deux(h), "h") + bloc(deux(m), "min") + bloc(deux(s % 60), "s");
+    }
+    tic();
+    box.parentNode.hidden = false;
+    setInterval(tic, 1000);
+  })();
   // Liens de don, section « Soutenir ». Colle ton lien entre les guillemets : le bouton apparaît tout seul.
   // Laisse vide ce que tu n'utilises pas. (Jamais de numéro de compte ni d'IBAN ici : le site est public.)
   var DONS = [
