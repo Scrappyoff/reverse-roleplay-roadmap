@@ -1,5 +1,15 @@
 # Nouveautés
 
+## 18/12/2026 (nuit)
+- ✅ **Métiers, service et paie.** Un admin donne un métier et un grade (`/setjob 1 pizzeria 2`) : le HUD affiche aussitôt « Pizzeria · Pizzaiolo ». Le joueur prend ou quitte son service avec `/service`. La paie tombe à la banque toutes les 10 minutes, selon le grade (70 $ pour un pizzaiolo), et seulement en service pour les métiers qui le demandent : elle ne partait jamais avant. Testé avec Jade : 25 000 $, puis 25 070 $ dix minutes après.
+  ![Pizzaiolo en service : 25 070 $ à la banque](site/captures/paie-pizzeria.jpg)
+  *Dix minutes de service : la paie de pizzaiolo arrive à la banque.*
+- ✅ **Les messages du serveur en français**, et sous la boîte d'argent du HUD (avant, ils arrivaient en anglais et en partie cachés derrière).
+  ![« Vous êtes désormais en service ! » sous le HUD](site/captures/notif-sous-hud.jpg)
+  *`/service` : la réponse en français, bien visible sous l'argent et le métier.*
+- ✅ **Les commandes des scripts marchent dans le chat.** Une commande faite par un script côté joueur (`/service`, `/hud`…) répondait « Commande inconnue » dans le chat T : elle se lance maintenant, comme sur FiveM.
+- ✅ **Habillé même après un grand trajet.** En arrivant au centre-ville, Jade apparaissait parfois en tenue de base (le quartier se charge pendant la remise de l'apparence) : sa tenue est remise une fois arrivée.
+
 ## 18/12/2026 (soir, suite)
 - ✅ **Sauvegarde au départ vérifiée.** Jade téléportée au centre-ville, quelques pas, on quitte : la base de données garde bien le centre-ville, et « Dernière position » l'y ramène. Le personnage est aussi sauvé toutes les 5 minutes.
 - ✅ **Choisir où apparaître.** Dans le choix du personnage, JOUER demande maintenant « Où apparaître ? » : là où on s'était arrêté, ou un lieu du serveur (le porche, la plage, le centre-ville). Le serveur choisit ses lieux dans server.cfg (`rrp_lieux`, ou `off` pour ne pas proposer de choix). Testé avec Jade : « La plage », elle arrive sur le sable face aux tours, avec sa tenue.

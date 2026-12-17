@@ -6,9 +6,9 @@ Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : 
 
 On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 38 %**
+**Avancement global : 39 %**
 
-`███████░░░░░░░░░░░░░` 38 %
+`███████░░░░░░░░░░░░░` 39 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
@@ -203,7 +203,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Rayon depuis la caméra.
 - ⏳ Propriétés des véhicules (lire et appliquer).
 
-## 12. Le cœur du framework RP (57 %)
+## 12. Le cœur du framework RP (71 %)
 <!-- poids 8 -->
 - ✅ Argent liquide et banque par joueur.
 - ✅ Un métier simple.
@@ -211,11 +211,11 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Un joueur est connecté à qb-core en arrivant : son personnage est créé, puis retrouvé, dans la base (connexion automatique en attendant le créateur de personnage).
 - ✅ Plusieurs personnages par joueur (jusqu'à 4, réglable dans server.cfg).
 - ✅ L'objet joueur avec ses fonctions (sauvegarde testée).
-- ⏳ Grades et prise de service.
+- ✅ Grades et prise de service.
 - ⏳ Gangs.
 - ⏳ Faim, soif, stress.
 - ⏳ Listes partagées : objets, métiers, véhicules.
-- ⏳ Paie.
+- ✅ Paie.
 - ✅ Sauvegarde régulière (toutes les 5 minutes) et au départ du joueur : il revient là où il était.
 - ✅ Événements « joueur chargé » et « joueur parti ».
 - ⏳ Droits selon le métier et le gang.
