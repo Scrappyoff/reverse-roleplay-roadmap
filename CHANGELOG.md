@@ -1,6 +1,9 @@
 # Nouveautés
 
 ## 18/12/2026 (soir, suite)
+- ✅ **Annuler dans `/apparence`.** Un bouton « Annuler » à côté de « Terminer » : on peut tout essayer (même « Tout au hasard » ou changer de corps), puis revenir exactement à l'apparence d'avant, sans rien enregistrer. Testé sur Jade : tenue au hasard, Annuler, elle revient avec sa casquette, ses tresses et sa jupe.
+  ![Le créateur ouvert par /apparence, avec Annuler et Terminer](site/captures/apparence-annuler.jpg)
+  *`/apparence` : « Annuler » (en bas à droite) remet l'apparence d'avant.*
 - ✅ **F8 enfin lisible.** Les statistiques du moteur (images par seconde, envoi au GPU, mémoire des cartes), répétées toutes les 5 secondes, ne défilent plus dans F8 : on y voit les messages des scripts (connexion, apparence, HUD…). Elles restent dans le journal complet (« Ouvrir le journal »). Page précédente / Page suivante et la molette font remonter l'historique (avant, la console redescendait toute seule à chaque image).
   ![F8 en jeu : seulement les messages des scripts](site/captures/f8-lisible.jpg)
   *F8 en jeu : connexion, retour à la dernière position, apparence remise.*

@@ -220,7 +220,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Événements « joueur chargé » et « joueur parti ».
 - ⏳ Droits selon le métier et le gang.
 
-## 13. Le personnage et l'apparition (90 %)
+## 13. Le personnage et l'apparition (91 %)
 <!-- poids 6 -->
 - ✅ Points de réapparition choisis par le serveur.
 - ✅ La mort comme sur FiveM : à terre, E pour se relever, `/revive`.
@@ -231,6 +231,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Créateur de personnage en 5 étapes : corps, parents (mère, père, peau, yeux), détails du visage, cheveux et barbe avec leurs couleurs, tenue complète puis vêtements pièce par pièce, plus « Tout au hasard ».
 - ✅ Changer un seul vêtement (juste le t-shirt, le pantalon, les chaussures…) sans perdre le corps : la tenue est refaite en entier à chaque choix.
 - ✅ Tenues enregistrées et remises à la connexion.
+- ✅ `/apparence` : « Annuler » ferme sans rien garder et remet l'apparence d'avant.
 - ⏳ Choix du lieu d'apparition.
 
 ## 14. Les ressources de base (38 %)
