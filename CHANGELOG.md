@@ -1,6 +1,13 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **ox_lib marche en jeu.** Les outils les plus utilisés par les scripts FiveM tournent maintenant pour de vrai : questions au serveur (`lib.callback`), notifications, barre de progression, menu contextuel, fenêtre de saisie, fenêtre d'alerte, texte d'aide à l'écran, et la recherche du personnage le plus proche. Le tout en français (« Appuie sur X pour annuler », boutons Annuler / Confirmer). Pour y arriver, le moteur fait maintenant comme FiveM sur quatre points : les commandes et les fonctions partagées entre ressources (`exports`) peuvent attendre (`Wait`), `Citizen.CreateThreadNow` et `msgpack` existent, et la liste des personnages et véhicules autour (`GetGamePool`) est disponible. Une ressource d'exemple, `rrp-exemple-oxlib`, montre chaque outil avec une commande (`/ox_menu`, `/ox_barre`, `/ox_saisie`…). Testé avec Jade : le serveur répond « Tu es Scrappy, 1 joueur(s) en ville », la barre va au bout puis « Pizza prête ! », la saisie renvoie « Noah veut 1 pizza(s) ».
+  ![Le menu contextuel ox_lib : Pizzeria](site/captures/oxlib-menu.jpg)
+  *`/ox_menu` : un menu ox_lib, cliquer « Prendre son service » lance l'action.*
+  ![La fenêtre de saisie ox_lib : Commande](site/captures/oxlib-saisie.jpg)
+  *`/ox_saisie` : une fenêtre avec un nom et un nombre, la réponse revient au script.*
+  ![Le texte d'aide : [E] Ouvrir la pizzeria](site/captures/oxlib-aide.jpg)
+  *`/ox_aide` : le petit texte d'aide à droite de l'écran.*
 - ✅ **Le stress.** Un 4e anneau dans le HUD, qui n'apparaît que si on est stressé et passe au rouge à partir de 80. Le stress redescend tout seul (1 point toutes les 2 minutes) ; une barre de chocolat ou un thé le calment. Les scripts QBCore qui donnent du stress marchent tels quels (mêmes événements que leur HUD). Rouler à plus de 160 km/h en fait monter, pas encore essayé en jeu. Testé avec Jade : stress 85 (rouge), un chocolat, 77 (orange), puis 75 quatre minutes plus tard.
   ![L'anneau du stress, avant et après le chocolat](site/captures/stress-avant-apres.jpg)
   *À droite des anneaux : le stress à 85 (rouge), puis 77 après une barre de chocolat.*
