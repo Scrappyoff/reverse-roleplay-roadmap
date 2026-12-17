@@ -14,7 +14,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
 ---
 
-## 1. Un lancement propre, un monde vierge (64 %)
+## 1. Un lancement propre, un monde vierge (67 %)
 <!-- poids 4 -->
 - ✅ Le launcher règle le jeu tout seul (image nette, chargement rapide).
 - ✅ JOUER prépare les shaders puis lance le jeu.
@@ -27,6 +27,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Plus de ralenti quand on ouvre la roue des armes ou de la radio.
 - 🔧 Les aides du jeu (« F » pour ouvrir, entrer…) et les roues sont de nouveau affichées, sans la minicarte ni l'argent de l'histoire.
 - 🔧 Le téléphone, les rappels et les objectifs de l'histoire coupés.
+- ✅ Les outils d'essai retirés : plus de panneau de test, de touche de test ni de réglages d'essai dans le mod et le serveur. Ce qui tourne chez les joueurs, c'est seulement le vrai jeu.
 - ⏳ Le profil choisi tout seul (plus besoin d'appuyer sur Maj).
 - ⏳ Plus d'écrans multijoueur ni de confidentialité au lancement.
 - ⏳ Les PNJ qui restent (« gros bug PNJ ») trouvés et retirés proprement.
@@ -81,7 +82,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ File d'attente avec priorités.
 - ⏳ Journal des connexions (adresse masquée).
 
-## 5. Sécurité et identité (23 %)
+## 5. Sécurité et identité (21 %)
 <!-- poids 5 -->
 - ✅ Une licence par PC.
 - ✅ Les droits comme FiveM (`add_ace`, `add_principal`, `command.<nom>`).
@@ -96,6 +97,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Le serveur décide de tout ce qui touche le jeu des autres (densité de la foule et du trafic…) : le launcher ou le PC du joueur ne peut pas le changer.
 - 🔧 Les codes de triche du jeu coupés en ligne (`set rrp_cheats false`, par défaut). Fait et chargé en jeu ; reste à essayer un vrai code pour le prouver.
 - ⏳ Les touches de l'émulateur coupées en ligne (seuls le serveur et ses ressources décident des touches).
+- 🔧 Les réglages de développement du mod ignorés en ligne : seul le launcher peut en poser, sauf si le serveur autorise les tests (`setr rrp_tests true`). Fait ; reste à essayer un faux réglage pour le prouver.
 
 ## 6. La connexion et le chargement, comme FiveM (25 %)
 <!-- poids 4 -->
