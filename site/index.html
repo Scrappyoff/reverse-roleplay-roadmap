@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="images/logo-rv.png">
   <!-- Changer le numéro après ?v= à chaque modification du style ou du code : les navigateurs rechargent alors les fichiers. -->
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script>
     // Les animations seulement si le visiteur ne demande pas de les réduire.
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
@@ -32,10 +32,10 @@
   <nav class="nav" aria-label="Menu">
     <a class="marque" href="#haut"><img src="images/logo-rv.png" alt="" width="34" height="34"><span>Reverse Roleplay</span></a>
     <div class="liens">
+      <a href="#tiktok" hidden>TikTok</a>
       <a href="#projet">Le projet</a>
       <a href="#avancement">Avancement</a>
       <a href="#nouveautes">Nouveautés</a>
-      <a href="#tiktok" hidden>TikTok</a>
       <a href="#captures">Captures</a>
       <a href="#faq">FAQ</a>
     </div>
@@ -68,6 +68,20 @@
         <div><dt>Mis à jour</dt><dd id="c-maj">–</dd></div>
       </dl>
     </header>
+
+    <!-- Les dernières vidéos TikTok, mises à jour toutes seules (voir .github/workflows/tiktok.yml). -->
+    <section class="tiktok-une grain" id="tiktok" aria-labelledby="t-tiktok" hidden>
+      <div class="cadre">
+        <div class="tiktok-grille">
+          <header class="tete" data-revele>
+            <h2 class="titre" id="t-tiktok">Sur <span>TikTok</span></h2>
+            <p>Les dernières vidéos de <b>@scrappy_dev</b>, ajoutées ici dès qu'elles sortent.</p>
+            <a class="suivre-tiktok" href="https://www.tiktok.com/@scrappy_dev" target="_blank" rel="noopener">Suivre @scrappy_dev</a>
+          </header>
+          <div class="videos" id="videos"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- L'état du serveur, comme la une d'un journal. -->
     <section class="papier grain" id="etat" aria-label="Où on en est">
@@ -157,20 +171,6 @@
         </header>
         <div id="journal"><p class="attente">Chargement…</p></div>
         <div class="plus"><button type="button" class="bouton" id="voir-plus" hidden></button></div>
-      </div>
-    </section>
-
-    <!-- Les dernières vidéos TikTok, mises à jour toutes seules (voir .github/workflows/tiktok.yml). -->
-    <section class="sombre" id="tiktok" aria-labelledby="t-tiktok" hidden>
-      <div class="cadre">
-        <header class="tete tete-ligne" data-revele>
-          <div>
-            <h2 class="titre" id="t-tiktok">Sur <span>TikTok</span></h2>
-            <p>Les dernières vidéos de <b>@scrappy_dev</b>, ajoutées ici dès qu'elles sortent.</p>
-          </div>
-          <a class="suivre-tiktok" href="https://www.tiktok.com/@scrappy_dev" target="_blank" rel="noopener">Suivre @scrappy_dev</a>
-        </header>
-        <div class="videos" id="videos"></div>
       </div>
     </section>
 
@@ -285,6 +285,6 @@
     <p id="visionneuse-texte"></p>
   </dialog>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

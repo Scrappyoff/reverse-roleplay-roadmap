@@ -471,3 +471,27 @@ h1 code, h2 code, h3 code, h4 code { font: inherit; background: none; padding: 0
 .video small { color: var(--orange); font-weight: 800; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
 .video figcaption a { color: #fff; font-weight: 800; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; border-bottom: 2px solid var(--rose); }
 #tiktok { padding-bottom: clamp(3rem, 6vw, 4.2rem); }
+
+/* TikTok mis en avant juste sous l'accueil : grand titre à gauche, les deux vidéos en grand à droite. */
+.tiktok-une {
+  padding: clamp(3rem, 6vw, 4.6rem) clamp(1rem, 3vw, 2rem);
+  background: radial-gradient(120% 90% at 85% 0%, #3a1470 0%, var(--encre) 60%); color: #fff;
+}
+.tiktok-grille { display: grid; grid-template-columns: minmax(260px, .8fr) 1.6fr; gap: 2rem 3rem; align-items: center; }
+.tiktok-une .tete { margin: 0; }
+.tiktok-une .tete h2 { font-size: clamp(3.4rem, 8vw, 6.6rem); }
+.tiktok-une .tete h2 span { display: block; color: var(--rose); }
+.tiktok-une .tete p { color: #d3ccdb; font-size: 1.08rem; }
+.tiktok-une .suivre-tiktok { display: inline-block; margin-top: 1.4rem; }
+.tiktok-une .videos { justify-content: flex-end; gap: 1.8rem; }
+.tiktok-une .video { width: min(370px, 100%); }
+.tiktok-une .video:nth-child(2) { margin-top: 3rem; }
+@media (max-width: 900px) {
+  .tiktok-grille { grid-template-columns: 1fr; }
+  .tiktok-une .videos { justify-content: center; }
+  .tiktok-une .video:nth-child(2) { margin-top: 0; }
+}
+.tiktok-grille { grid-template-columns: minmax(240px, .75fr) 1.7fr; }
+.tiktok-une .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+.tiktok-une .video { width: auto; }
+@media (max-width: 560px) { .tiktok-une .videos { grid-template-columns: 1fr; } }
