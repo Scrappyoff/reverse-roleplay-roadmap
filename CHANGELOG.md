@@ -1,6 +1,11 @@
 # Nouveautés
 
 ## 18/12/2026 (soir, suite)
+- ✅ **La couleur des cheveux.** Une nouvelle ligne « Couleur des cheveux » dans l'étape Cheveux : châtain, roux, blond… Les couleurs viennent des passants (le jeu range chaque couleur à part, retrouvée par son nom). Gardée avec le personnage.
+  ![Couleur des cheveux dans le créateur](site/captures/couleur-cheveux.jpg)
+  *Les tresses de Jade passées en blond, la casquette et la tenue gardées.*
+- 🔧 **Et le reste de la pilosité.** Couleur de la barbe, des sourcils, des cils, des poils ; moustache, poils des jambes et des aisselles, ongles des pieds. Le jeu les accepte, mais les couleurs apprises pour l'instant sont surtout foncées : à revoir quand le mod en aura vu plus.
+- ✅ **« /apparence » repart de ton personnage.** Le créateur rouvert garde ta tenue et tes vêtements ; avant, changer une couleur remettait la tenue de base.
 - ✅ **Chaque personnage repart là où il s'était arrêté.** Avant, tout le monde réapparaissait au même porche : la position gardée était écrasée à la connexion. Un personnage neuf commence toujours à l'arrivée.
   ![Jade retrouvée sur la plage où elle s'était déconnectée](site/captures/retour-position.jpg)
   *Jade, déconnectée sur la plage, y revient après avoir relancé le jeu et le serveur.*
