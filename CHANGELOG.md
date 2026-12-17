@@ -1,5 +1,13 @@
 # Nouveautés
 
+## 18/12/2026 (soir)
+- ✅ **Le choix du personnage.** En arrivant, on voit ses personnages (jusqu'à 4) : un clic montre le personnage en vrai devant la caméra, avec son métier, sa banque et son argent liquide. « Jouer » entre en ville avec lui, « Nouveau » ouvre la création, et la poubelle supprime (deuxième clic sur la coche pour confirmer : c'est définitif). Le premier personnage d'un joueur ouvre directement la création.
+  ![Choix du personnage](site/captures/choix-personnage.jpg)
+  *Deux personnages sur le compte : un clic sur le 2 et il apparaît.*
+- ✅ **La date de naissance se tape au clavier** : trois cases jour / mois / année qui passent toutes seules à la suivante, avec l'âge affiché (16 à 80 ans). L'ancien calendrier ne prenait pas les chiffres en jeu et décalait d'un jour.
+- ✅ **Le personnage garde son visage après « Terminer ».** Le corps disparaissait en remettant l'apparence : elle est maintenant remise pièce par pièce, comme dans le créateur. Testé : un nouveau personnage créé, quitté, retrouvé intact dans la liste.
+- ✅ Le logo RV s'affiche dans le créateur, et l'accueil dit « Bienvenue » avec ton pseudo.
+
 ## 18/12/2026 (nuit, suite)
 - ✅ **Le HUD de Reverse Roleplay.** Repris du HUD de la base Reverse, aux couleurs violettes du serveur, en ressource `rrp-hud` :
   - en bas à droite, une capsule avec la **vie**, l'**armure** (quand on en a), la **soif** et la **faim** (celles du framework), qui clignotent quand elles sont basses ; le **micro** s'y ajoutera avec la voix ;

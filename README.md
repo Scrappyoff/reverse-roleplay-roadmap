@@ -6,9 +6,9 @@ Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : 
 
 On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 35 %**
+**Avancement global : 36 %**
 
-`███████░░░░░░░░░░░░░` 35 %
+`███████░░░░░░░░░░░░░` 36 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
@@ -218,14 +218,14 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Événements « joueur chargé » et « joueur parti ».
 - ⏳ Droits selon le métier et le gang.
 
-## 13. Le personnage et l'apparition (60 %)
+## 13. Le personnage et l'apparition (80 %)
 <!-- poids 6 -->
 - ✅ Points de réapparition choisis par le serveur.
 - ✅ La mort comme sur FiveM : à terre, E pour se relever, `/revive`.
 - ✅ Plus de sang ni de blessures sur le corps quand on se relève.
 - ✅ Des corps de base, femme et homme (jeune, jeune 2, âgé), sans personnage de l'histoire.
-- ⏳ Choix du personnage, à part des autres joueurs.
-- ⏳ Création de l'identité (nom, date de naissance).
+- ✅ Choix du personnage, à part des autres joueurs : jusqu'à 4 personnages par joueur, aperçu en direct, jouer, créer, supprimer (avec confirmation).
+- ✅ Création de l'identité (prénom, nom, nationalité, date de naissance tapée au clavier, sexe).
 - ✅ Créateur de personnage en 5 étapes : corps, parents (mère, père, peau, yeux), détails du visage, cheveux et barbe, tenue, plus « Tout au hasard ».
 - 🔧 Changer un seul vêtement (juste le t-shirt) : le jeu efface le corps, on cherche comment faire. En attendant, des tenues complètes.
 - ✅ Tenues enregistrées et remises à la connexion.
