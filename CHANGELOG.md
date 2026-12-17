@@ -1,7 +1,10 @@
 # Nouveautés
 
 ## 17/12/2026 (après-midi)
-- **Plus d'astuces du jeu en RP.** Le panneau d'astuces à gauche (« Appuyez sur Ctrl pour nager plus vite… ») est coupé : le mod éteint les réglages « aide » et « astuces » du jeu, trouvés dans sa table de réglages d'affichage. Le Solo n'est pas touché. Vérifié dans le journal du jeu (les deux réglages passent de 1 à 0), arrivée en jeu normale.
+- ✅ **Plus d'astuces du jeu en RP.** Le panneau d'astuces à gauche (« Appuyez sur Ctrl pour nager plus vite… ») est coupé : le mod éteint les réglages « aide » et « astuces » du jeu, trouvés dans sa table de réglages d'affichage. Le Solo n'est pas touché. Vérifié en jeu : 30 s de nage devant la maison de Jason, sous l'eau et en surface, sans l'astuce à gauche (seule la touche « Plonger » reste).
+  ![Nage sans astuce](site/captures/nage-sans-astuce.jpg)
+  *Plus de panneau « Appuyez sur Ctrl pour nager plus vite » à gauche.*
+- 🔧 **Les restrictions de la maison de Jason** : l'histoire fait de la maison la première « planque » de Jason (puis le motel, etc.), et chaque planque a son message de restrictions. Ces messages passent par le même panneau d'aide que les astuces, coupé en RP. À confirmer en jouant (le monde RP est vidé de ses voitures, le vol n'a pas pu être testé).
 - ✅ **Nos propres notifications (rrp-notify)**, en page web comme sur FiveM : titre, texte, 4 types (info, succès, erreur, attention), une vingtaine d'icônes dessinées pour Reverse Roleplay (argent, banque, voiture, clé, téléphone, police, médecin…) ou une image au choix, durée avec barre de temps, et un compteur « x2 » au lieu de doubler une notification. qb-core et ox_lib passent maintenant par elles. Elles s'affichent en jeu (bienvenue à l'arrivée, /job…). Le bug venait des pages web du jeu : une page qui ne prend pas toute la largeur de l'écran montrait le mauvais morceau d'elle-même, donc rien. Corrigé pour toutes les pages NUI.
   ![Notification Reverse Roleplay en jeu](site/captures/notifications-rrp.jpg)
   *Notre notification de bienvenue en haut à droite, avec l'icône Reverse Roleplay et la barre de temps.*
