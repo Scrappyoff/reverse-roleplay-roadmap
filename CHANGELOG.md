@@ -1,6 +1,9 @@
 # Nouveautés
 
 ## 17/12/2026 (après-midi)
+- ✅ **Notre écran de chargement, comme FiveM.** Plus d'écran de chargement de GTA : dès le démarrage du jeu, la ressource `rrp-loadscreen` (une page web) le recouvre, avec le logo Reverse Roleplay, des astuces qui défilent, l'étape en cours (« Chargement de la ville… », « Préparation de ton personnage… », « Arrivée au point d'apparition… ») et une barre de progression avec le pourcentage. Il reste affiché jusqu'à ce que le joueur soit à son point d'apparition, puis disparaît en fondu. La page reçoit les mêmes messages que sur FiveM (`loadProgress`), l'admin peut changer l'image et le logo. Vérifié en jeu de bout en bout : 9 % au démarrage, 100 % puis fondu à l'arrivée sur la terrasse.
+  ![Écran de chargement Reverse Roleplay](site/captures/ecran-chargement.jpg)
+  *Notre écran pendant le chargement de la ville, à la place de celui de GTA.*
 - ✅ **Plus d'astuces du jeu en RP.** Le panneau d'astuces à gauche (« Appuyez sur Ctrl pour nager plus vite… ») est coupé : le mod éteint les réglages « aide » et « astuces » du jeu, trouvés dans sa table de réglages d'affichage. Le Solo n'est pas touché. Vérifié en jeu : 30 s de nage devant la maison de Jason, sous l'eau et en surface, sans l'astuce à gauche (seule la touche « Plonger » reste).
   ![Nage sans astuce](site/captures/nage-sans-astuce.jpg)
   *Plus de panneau « Appuyez sur Ctrl pour nager plus vite » à gauche.*
