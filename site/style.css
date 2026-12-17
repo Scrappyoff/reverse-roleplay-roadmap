@@ -509,9 +509,10 @@ h1 code, h2 code, h3 code, h4 code { font: inherit; background: none; padding: 0
 /* Téléphone : rien ne doit dépasser sur les côtés. */
 html, body { overflow-x: clip; }
 .tiktok-grille > *, .galerie > *, .colonnes > * { min-width: 0; }
-/* Téléphone : les vidéos TikTok côte à côte, on fait glisser du doigt. */
+/* Téléphone : une vidéo TikTok par ligne, en entier, sans rien de coupé. */
 @media (max-width: 560px) {
-  .tiktok-une .videos { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem; padding: 0 14px 14px 0; scrollbar-width: none; }
-  .tiktok-une .videos::-webkit-scrollbar { display: none; }
-  .tiktok-une .video { flex: 0 0 76%; width: auto; scroll-snap-align: start; }
+  .tiktok-une .videos { display: flex; flex-direction: column; align-items: center; gap: 2rem; padding-right: 10px; }
+  .tiktok-une .video { width: min(360px, 100%); margin: 0 !important; }
+  .tiktok-une .video-cadre { box-shadow: 6px 6px 0 var(--violet); }
+  .tiktok-une .video:nth-child(2) .video-cadre { box-shadow: 6px 6px 0 var(--rose); }
 }
