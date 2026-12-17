@@ -6,9 +6,9 @@ Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : 
 
 On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 33 %**
+**Avancement global : 32 %**
 
-`██████░░░░░░░░░░░░░░` 33 %
+`██████░░░░░░░░░░░░░░` 32 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
@@ -81,7 +81,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ File d'attente avec priorités.
 - ⏳ Journal des connexions (adresse masquée).
 
-## 5. Sécurité et identité (30 %)
+## 5. Sécurité et identité (23 %)
 <!-- poids 5 -->
 - ✅ Une licence par PC.
 - ✅ Les droits comme FiveM (`add_ace`, `add_principal`, `command.<nom>`).
@@ -93,6 +93,9 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Liste blanche des événements qu'un joueur peut envoyer.
 - ⏳ Vérifications côté serveur (distances, montants).
 - ⏳ Vérification que le jeu du joueur n'est pas modifié.
+- ⏳ Le serveur décide de tout ce qui touche le jeu des autres (densité de la foule et du trafic…) : le launcher ou le PC du joueur ne peut pas le changer.
+- ⏳ Les codes de triche du jeu coupés en ligne.
+- ⏳ Les touches de l'émulateur coupées en ligne (seuls le serveur et ses ressources décident des touches).
 
 ## 6. La connexion et le chargement, comme FiveM (25 %)
 <!-- poids 4 -->

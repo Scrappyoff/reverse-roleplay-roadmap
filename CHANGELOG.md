@@ -1,7 +1,13 @@
 # Nouveautés
 
+## 17/12/2026 (matin)
+- **Caméra bloquée après plusieurs ouvertures de page NUI : corrigé.** Le panneau d'essai s'ouvrait avec F6, qui est aussi la touche de l'émulateur pour verrouiller ou libérer la souris. Chaque ouverture basculait donc la souris. Le panneau s'ouvre maintenant avec **F3**, et « ma position » passe de F7 à **F2** (F7 = vue à la première personne de l'émulateur). Testé : 5 ouvertures/fermetures rapides, la caméra tourne toujours.
+- Le journal prévient quand un script choisit une touche déjà prise par l'émulateur (F5, F6, F7, F9, F10).
+- **Les pages NUI ne volent plus le premier plan** : cliquer dans une page ne fait plus sortir le jeu de l'avant-plan, et le clavier va à la page pendant qu'elle a le focus (Échap la ferme). Les touches relâchées reviennent toujours au jeu, pour qu'aucune ne reste « enfoncée ».
+- Le launcher remet tout seul un fichier du mod qui manquait (la NUI ne se lançait plus après un nettoyage).
+
 ## 17/12/2026 (nuit, suite)
-- **Les pages web en jeu (NUI) marchent**, comme sur FiveM : une ressource donne sa page avec `ui_page`, le Lua lui parle avec `SendNUIMessage`, la page répond avec `fetch('https://ressource/nom')` vers `RegisterNUICallback`, et `SetNuiFocus` lui donne la souris et le clavier. Le moteur est WebView2 (le Chromium déjà dans Windows : rien à installer). Testé en jeu avec un panneau d'essai (F6) : ouverture, bouton « Ma position » qui interroge le jeu, fermeture.
+- **Les pages web en jeu (NUI) marchent**, comme sur FiveM : une ressource donne sa page avec `ui_page`, le Lua lui parle avec `SendNUIMessage`, la page répond avec `fetch('https://ressource/nom')` vers `RegisterNUICallback`, et `SetNuiFocus` lui donne la souris et le clavier. Le moteur est WebView2 (le Chromium déjà dans Windows : rien à installer). Testé en jeu avec un panneau d'essai (F3 aujourd'hui) : ouverture, bouton « Ma position » qui interroge le jeu, fermeture.
 - **Pas de ralentissement** : chaque page ne couvre que ce qu'elle affiche vraiment (une page vide ne coûte rien). Pendant qu'une page a le focus, la caméra ne bouge plus ; à la fermeture, la souris revient au jeu et le curseur disparaît.
 - `coords` s'affiche maintenant dans une petite barre propre en bas de l'écran.
 
