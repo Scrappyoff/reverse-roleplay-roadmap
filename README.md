@@ -203,7 +203,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Rayon depuis la caméra.
 - ⏳ Propriétés des véhicules (lire et appliquer).
 
-## 12. Le cœur du framework RP (79 %)
+## 12. Le cœur du framework RP (80 %)
 <!-- poids 8 -->
 - ✅ Argent liquide et banque par joueur.
 - ✅ Un métier simple.
@@ -213,7 +213,8 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ L'objet joueur avec ses fonctions (sauvegarde testée).
 - ✅ Grades et prise de service.
 - ✅ Gangs.
-- ⏳ Faim, soif, stress.
+- ✅ Faim et soif : elles baissent avec le temps, on mange et on boit avec les objets de l'inventaire.
+- ⏳ Stress.
 - ⏳ Listes partagées : objets, métiers, véhicules.
 - ✅ Paie.
 - ✅ Sauvegarde régulière (toutes les 5 minutes) et au départ du joueur : il revient là où il était.

@@ -1,6 +1,11 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Manger et boire.** La faim et la soif baissent doucement (toutes les 5 minutes, environ 6 heures pour avoir faim) et se voient dans les anneaux du HUD, qui passent en rouge quand c'est bas. On mange et on boit avec `/utiliser burger`, `/utiliser eau`… : pain, sandwich, burger, part de pizza, eau, soda, café. Chaque objet dit ce qu'il redonne, dans une liste facile à compléter. L'inventaire est maintenant **à chaque personnage** (Jade et Noah n'ont pas les mêmes poches). L'équipe a `/besoins ID faim soif` pour remettre quelqu'un d'aplomb. Testé avec Jade : faim 15 et soif 30, un burger et une bouteille d'eau, elle remonte à 65 et 70.
+  ![Les anneaux du HUD avant et après le repas](site/captures/faim-avant-apres.jpg)
+  *Avant (soif 30, faim 15 en rouge) et après un burger et une bouteille d'eau.*
+  ![« Tu as bu : Bouteille d'eau »](site/captures/manger-boire.jpg)
+  *`/utiliser eau` : la bouteille est bue et retirée de l'inventaire.*
 - ✅ **Les gangs.** Un admin place un joueur dans un gang avec son rang (`/setgang 1 vagos 2`) ; le joueur voit le sien avec `/gang`, et le HUD l'affiche sous le métier (rien pour qui n'en a pas). Les gangs et leurs rangs viennent de notre ancienne base (`qb-core/shared/gangs.lua`).
   ![Le HUD : métier et gang, sous l'argent](site/captures/gang-hud.jpg)
   *Jade, pizzaiolo le jour et membre d'un gang : les deux s'affichent dans le HUD.*
