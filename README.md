@@ -6,9 +6,9 @@ Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : 
 
 On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 29 %**
+**Avancement global : 33 %**
 
-`█████░░░░░░░░░░░░░░░` 29 %
+`██████░░░░░░░░░░░░░░` 33 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
@@ -123,13 +123,13 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Créateur de zones et outil pour placer des objets.
 - ⏳ Navigateurs de personnages, véhicules et objets.
 
-## 8. Les pages web en jeu (NUI) (0 %)
+## 8. Les pages web en jeu (NUI) (63 %)
 <!-- poids 8 -->
-- ⏳ Le moteur web, au-dessus de l'image du jeu.
-- ⏳ `ui_page` d'une ressource.
-- ⏳ `SendNUIMessage`, du Lua vers la page.
-- ⏳ `RegisterNUICallback`, de la page vers le Lua.
-- ⏳ `SetNuiFocus` : clavier et souris pour la page.
+- ✅ Le moteur web, au-dessus de l'image du jeu (WebView2, le Chromium de Windows).
+- ✅ `ui_page` d'une ressource.
+- ✅ `SendNUIMessage`, du Lua vers la page.
+- ✅ `RegisterNUICallback`, de la page vers le Lua.
+- ✅ `SetNuiFocus` : clavier et souris pour la page.
 - ⏳ Plusieurs pages affichées en même temps.
 - ⏳ Une page affichée sur un écran dans le monde.
 - ⏳ Outils de développeur pour les pages.

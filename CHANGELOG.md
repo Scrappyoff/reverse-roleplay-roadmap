@@ -1,5 +1,10 @@
 # Nouveautés
 
+## 17/12/2026 (nuit, suite)
+- **Les pages web en jeu (NUI) marchent**, comme sur FiveM : une ressource donne sa page avec `ui_page`, le Lua lui parle avec `SendNUIMessage`, la page répond avec `fetch('https://ressource/nom')` vers `RegisterNUICallback`, et `SetNuiFocus` lui donne la souris et le clavier. Le moteur est WebView2 (le Chromium déjà dans Windows : rien à installer). Testé en jeu avec un panneau d'essai (F6) : ouverture, bouton « Ma position » qui interroge le jeu, fermeture.
+- **Pas de ralentissement** : chaque page ne couvre que ce qu'elle affiche vraiment (une page vide ne coûte rien). Pendant qu'une page a le focus, la caméra ne bouge plus ; à la fermeture, la souris revient au jeu et le curseur disparaît.
+- `coords` s'affiche maintenant dans une petite barre propre en bas de l'écran.
+
 ## 17/12/2026 (nuit)
 - **Touches des scripts** : `RegisterKeyMapping` marche comme sur FiveM. Premier exemple : **F7** affiche ta position. Les touches `bind` marchent aussi avec la nouvelle console.
 - **Départ d'un joueur corrigé** : qb-core plantait quand un joueur partait (son nom n'était déjà plus connu). Maintenant le joueur qui part garde son nom et sa licence pendant `playerDropped`, et son personnage est bien sauvé.
