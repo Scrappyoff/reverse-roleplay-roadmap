@@ -1,6 +1,11 @@
 # Nouveautés
 
 ## 18/12/2026 (soir, suite)
+- ✅ **Choisir où apparaître.** Dans le choix du personnage, JOUER demande maintenant « Où apparaître ? » : là où on s'était arrêté, ou un lieu du serveur (le porche, la plage, le centre-ville). Le serveur choisit ses lieux dans server.cfg (`rrp_lieux`, ou `off` pour ne pas proposer de choix). Testé avec Jade : « La plage », elle arrive sur le sable face aux tours, avec sa tenue.
+  ![Où apparaître ? Dernière position, le porche, la plage, le centre-ville](site/captures/choix-lieu.jpg)
+  *Après JOUER : choisir son lieu d'arrivée.*
+  ![Jade arrivée à la plage](site/captures/apparition-plage.jpg)
+  *« La plage » choisie : arrivée sur le sable, la ville derrière.*
 - ✅ **Annuler dans `/apparence`.** Un bouton « Annuler » à côté de « Terminer » : on peut tout essayer (même « Tout au hasard » ou changer de corps), puis revenir exactement à l'apparence d'avant, sans rien enregistrer. Testé sur Jade : tenue au hasard, Annuler, elle revient avec sa casquette, ses tresses et sa jupe.
   ![Le créateur ouvert par /apparence, avec Annuler et Terminer](site/captures/apparence-annuler.jpg)
   *`/apparence` : « Annuler » (en bas à droite) remet l'apparence d'avant.*

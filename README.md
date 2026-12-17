@@ -220,7 +220,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Événements « joueur chargé » et « joueur parti ».
 - ⏳ Droits selon le métier et le gang.
 
-## 13. Le personnage et l'apparition (91 %)
+## 13. Le personnage et l'apparition (100 %)
 <!-- poids 6 -->
 - ✅ Points de réapparition choisis par le serveur.
 - ✅ La mort comme sur FiveM : à terre, E pour se relever, `/revive`.
@@ -232,7 +232,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Changer un seul vêtement (juste le t-shirt, le pantalon, les chaussures…) sans perdre le corps : la tenue est refaite en entier à chaque choix.
 - ✅ Tenues enregistrées et remises à la connexion.
 - ✅ `/apparence` : « Annuler » ferme sans rien garder et remet l'apparence d'avant.
-- ⏳ Choix du lieu d'apparition.
+- ✅ Choix du lieu d'apparition après JOUER : dernière position ou un lieu du serveur (le porche, la plage, le centre-ville ; liste réglable dans server.cfg).
 
 ## 14. Les ressources de base (38 %)
 <!-- poids 4 -->
