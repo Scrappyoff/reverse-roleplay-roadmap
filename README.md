@@ -6,9 +6,9 @@ Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : 
 
 On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 33 %**
+**Avancement global : 34 %**
 
-`██████░░░░░░░░░░░░░░` 33 %
+`██████░░░░░░░░░░░░░░` 34 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
@@ -103,17 +103,17 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Les touches de l'émulateur coupées en ligne (seuls le serveur et ses ressources décident des touches).
 - 🔧 Les réglages de développement du mod ignorés en ligne : seul le launcher peut en poser, sauf si le serveur autorise les tests (`setr rrp_tests true`). Fait ; reste à essayer un faux réglage pour le prouver.
 
-## 6. La connexion et le chargement, comme FiveM (56 %)
+## 6. La connexion et le chargement, comme FiveM (67 %)
 <!-- poids 4 -->
 - ✅ Chaque étape du chargement affichée dans F8.
 - ✅ Les messages du serveur pendant la connexion (attente, refus).
 - ⏳ Ces messages affichés à l'écran.
 - ✅ Notre écran de chargement couvre celui de GTA, du démarrage du jeu jusqu'au monde.
 - ✅ L'écran de chargement en ressource (`rrp-loadscreen`, une page web comme sur FiveM, modifiable par l'admin).
-- ⏳ Reprendre le loading screen de la base Reverse (FiveM) dans cette ressource.
+- ✅ Le loading screen de la base Reverse (bLoadingScreen) repris dans cette ressource.
 - ⏳ L'écran fermé par la ressource quand le joueur est prêt.
 - ✅ Le joueur caché par l'écran jusqu'à son point d'apparition, puis un fondu.
-- 🔧 Une barre de progression qui suit les étapes du jeu (chargement de la ville, personnage, arrivée) ; à affiner pour suivre chaque fichier.
+- 🔧 Une barre de progression qui suit les étapes du jeu, avec les mêmes messages que FiveM (`loadProgress`, `startInitFunctionOrder`) ; à affiner pour suivre chaque fichier.
 
 ## 7. La console F8 et les outils de dev (53 %)
 <!-- poids 3 -->

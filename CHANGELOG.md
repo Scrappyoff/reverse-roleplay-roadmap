@@ -1,6 +1,12 @@
 # Nouveautés
 
 ## 17/12/2026 (après-midi)
+- ✅ **L'écran de chargement de la base Reverse, en jeu.** On reprend bLoadingScreen, l'écran React de la base Reverse sur FiveM, aux couleurs de Reverse Roleplay : logo et nom en haut, diaporama d'images en fond, la carte « Chargement de Reverse Roleplay » avec l'étape et le pourcentage, les astuces à droite et la liste des touches (F1). Le jeu lui envoie les mêmes messages que FiveM. Tout se règle dans `html/config.json` (nom, couleur, images, touches, astuces, musiques), sans site extérieur. Vérifié en jeu : diaporama, barre de 0 % à 94 %, puis fondu à l'arrivée.
+  ![Écran de chargement de la base Reverse](site/captures/ecran-chargement.jpg)
+  *L'écran de la base Reverse pendant le chargement de la ville.*
+- ✅ **Les pages NUI ne disparaissent plus quand on appuie sur la touche Windows.** Le mod cachait les pages (notifications, chat, console F8) dès que le jeu n'était plus la fenêtre active. Elles restent maintenant collées au jeu : visibles avec le menu Démarrer ouvert, rangées derrière une autre application avec lui, cachées seulement si le jeu est réduit. Vérifié en jeu avec une notification /job et la console F8.
+  ![Notification restée affichée avec le menu Démarrer](site/captures/nui-touche-windows.jpg)
+  *Le menu Démarrer est ouvert (flouté) : la notification reste en haut à droite.*
 - ✅ **Notre écran de chargement, comme FiveM.** Plus d'écran de chargement de GTA : dès le démarrage du jeu, la ressource `rrp-loadscreen` (une page web) le recouvre, avec le logo Reverse Roleplay, des astuces qui défilent, l'étape en cours (« Chargement de la ville… », « Préparation de ton personnage… », « Arrivée au point d'apparition… ») et une barre de progression avec le pourcentage. Il reste affiché jusqu'à ce que le joueur soit à son point d'apparition, puis disparaît en fondu. La page reçoit les mêmes messages que sur FiveM (`loadProgress`), l'admin peut changer l'image et le logo. Vérifié en jeu de bout en bout : 9 % au démarrage, 100 % puis fondu à l'arrivée sur la terrasse.
   ![Écran de chargement Reverse Roleplay](site/captures/ecran-chargement.jpg)
   *Notre écran pendant le chargement de la ville, à la place de celui de GTA.*
