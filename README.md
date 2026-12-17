@@ -6,9 +6,9 @@ Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : 
 
 On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 39 %**
+**Avancement global : 40 %**
 
-`███████░░░░░░░░░░░░░` 39 %
+`████████░░░░░░░░░░░░` 40 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
@@ -203,7 +203,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Rayon depuis la caméra.
 - ⏳ Propriétés des véhicules (lire et appliquer).
 
-## 12. Le cœur du framework RP (71 %)
+## 12. Le cœur du framework RP (79 %)
 <!-- poids 8 -->
 - ✅ Argent liquide et banque par joueur.
 - ✅ Un métier simple.
@@ -212,7 +212,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Plusieurs personnages par joueur (jusqu'à 4, réglable dans server.cfg).
 - ✅ L'objet joueur avec ses fonctions (sauvegarde testée).
 - ✅ Grades et prise de service.
-- ⏳ Gangs.
+- ✅ Gangs.
 - ⏳ Faim, soif, stress.
 - ⏳ Listes partagées : objets, métiers, véhicules.
 - ✅ Paie.

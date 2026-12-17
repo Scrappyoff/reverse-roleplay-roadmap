@@ -1,6 +1,9 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Les gangs.** Un admin place un joueur dans un gang avec son rang (`/setgang 1 vagos 2`) ; le joueur voit le sien avec `/gang`, et le HUD l'affiche sous le métier (rien pour qui n'en a pas). Les gangs et leurs rangs viennent de notre ancienne base (`qb-core/shared/gangs.lua`).
+  ![Le HUD : métier et gang, sous l'argent](site/captures/gang-hud.jpg)
+  *Jade, pizzaiolo le jour et membre d'un gang : les deux s'affichent dans le HUD.*
 - ✅ **Métiers, service et paie.** Un admin donne un métier et un grade (`/setjob 1 pizzeria 2`) : le HUD affiche aussitôt « Pizzeria · Pizzaiolo ». Le joueur prend ou quitte son service avec `/service`. La paie tombe à la banque toutes les 10 minutes, selon le grade (70 $ pour un pizzaiolo), et seulement en service pour les métiers qui le demandent : elle ne partait jamais avant. Testé avec Jade : 25 000 $, puis 25 070 $ dix minutes après.
   ![Pizzaiolo en service : 25 070 $ à la banque](site/captures/paie-pizzeria.jpg)
   *Dix minutes de service : la paie de pizzaiolo arrive à la banque.*
