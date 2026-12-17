@@ -2,7 +2,8 @@
 
 ## 17/12/2026 (matin)
 - **Caméra bloquée après plusieurs ouvertures de page NUI : corrigé.** Le panneau d'essai s'ouvrait avec F6, qui est aussi la touche de l'émulateur pour verrouiller ou libérer la souris. Chaque ouverture basculait donc la souris. Le panneau s'ouvre maintenant avec **F3**, et « ma position » passe de F7 à **F2** (F7 = vue à la première personne de l'émulateur). Testé : 5 ouvertures/fermetures rapides, la caméra tourne toujours.
-- Le journal prévient quand un script choisit une touche déjà prise par l'émulateur (F5, F6, F7, F9, F10).
+- **F5 et F6 n'arrivent plus à l'émulateur** (marche forcée, verrou de la souris) : un script peut s'en servir sans rien casser. Testé : F6 trois fois de suite, la souris reste au jeu.
+- Le journal prévient quand un script choisit une autre touche de l'émulateur (F7, F9, F10).
 - **Les pages NUI ne volent plus le premier plan** : cliquer dans une page ne fait plus sortir le jeu de l'avant-plan, et le clavier va à la page pendant qu'elle a le focus (Échap la ferme). Les touches relâchées reviennent toujours au jeu, pour qu'aucune ne reste « enfoncée ».
 - Le launcher remet tout seul un fichier du mod qui manquait (la NUI ne se lançait plus après un nettoyage).
 
