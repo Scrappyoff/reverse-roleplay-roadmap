@@ -148,7 +148,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Une page affichée sur un écran dans le monde.
 - ⏳ Outils de développeur pour les pages.
 
-## 9. Notre OneSync (31 %)
+## 9. Notre OneSync (22 %)
 <!-- poids 12 -->
 - ✅ Les joueurs synchronisés (position, animations, véhicules).
 - ✅ Véhicules et PNJ relayés d'un joueur à l'autre.
@@ -156,15 +156,22 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ State bags (`GlobalState`, `Player(id).state`).
 - ✅ Routing buckets pour les joueurs (instances).
 - ⏳ `Entity(netId).state`.
+- ⏳ Une horloge commune : chaque position porte son heure d'envoi.
+- ⏳ Un petit retard d'affichage qui s'adapte à la connexion de chacun (moins de saccades).
+- ⏳ Des courbes fluides entre deux positions, et les téléportations reconnues.
+- ⏳ Le serveur relaie toutes les positions reçues, pas seulement la dernière.
+- ⏳ Le dernier état de chaque joueur (apparence, arme, véhicule) donné tout de suite à celui qui arrive.
+- ⏳ Messages importants regroupés, et renvoyés selon le ping.
+- ⏳ Fréquence d'envoi par paliers de distance, avec une zone d'entrée et de sortie.
 - ⏳ Le serveur connaît chaque entité (numéro réseau, modèle, position, instance).
-- ⏳ Un seul propriétaire par entité, qui passe au joueur le plus proche.
+- ⏳ Un seul propriétaire par entité, qui passe au joueur le plus proche (un ancien conducteur ne peut plus la bouger).
 - ⏳ Ce qui arrive à une entité quand son propriétaire part.
 - ⏳ Véhicules créés par le serveur, qui restent.
 - ⏳ Fonctions serveur qui lisent l'état des entités.
 - ⏳ Contrôle de qui peut créer des entités.
 - ⏳ Instances complètes, avec leurs entités.
 - ⏳ Événements de création et de suppression d'entités, dégâts annulables.
-- ⏳ Tests avec plusieurs vrais joueurs, puis des bots à 32 et 64.
+- ⏳ Tests avec plusieurs vrais joueurs, puis des bots à 32 et 64, et un faux mauvais réseau pour mesurer la synchro.
 - ⏳ 128 joueurs et plus, avec la bande passante mesurée.
 
 ## 10. La base de données (75 %)
@@ -211,16 +218,17 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Événements « joueur chargé » et « joueur parti ».
 - ⏳ Droits selon le métier et le gang.
 
-## 13. Le personnage et l'apparition (33 %)
+## 13. Le personnage et l'apparition (60 %)
 <!-- poids 6 -->
 - ✅ Points de réapparition choisis par le serveur.
 - ✅ La mort comme sur FiveM : à terre, E pour se relever, `/revive`.
 - ✅ Plus de sang ni de blessures sur le corps quand on se relève.
-- ⏳ Deux personnages de base, homme et femme, neutres.
+- ✅ Des corps de base, femme et homme (jeune, jeune 2, âgé), sans personnage de l'histoire.
 - ⏳ Choix du personnage, à part des autres joueurs.
 - ⏳ Création de l'identité (nom, date de naissance).
-- ⏳ Créateur d'apparence (le créateur de la base Reverse).
-- ⏳ Tenues enregistrées.
+- ✅ Créateur de personnage en 5 étapes : corps, parents (mère, père, peau, yeux), détails du visage, cheveux et barbe, tenue, plus « Tout au hasard ».
+- 🔧 Changer un seul vêtement (juste le t-shirt) : le jeu efface le corps, on cherche comment faire. En attendant, des tenues complètes.
+- ✅ Tenues enregistrées et remises à la connexion.
 - ⏳ Choix du lieu d'apparition.
 
 ## 14. Les ressources de base (38 %)
@@ -328,7 +336,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Les fonctions de GTA VI, les événements et les réglages, une page chacun.
 - ⏳ Des recettes pas à pas.
 
-## 24. Les optimisations (tout du long) (50 %)
+## 24. Les optimisations (tout du long) (44 %)
 <!-- poids 3 -->
 - ✅ Réglages graphiques mesurés et mis par défaut.
 - ✅ Préréglages dans le launcher.
@@ -338,6 +346,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Moins de travail à chaque image, mesures avant/après.
 - ⏳ Plus de gel pendant le chargement des textures.
 - ⏳ Tests automatiques en jeu.
+- ⏳ Une horloge précise pour les mesures de vitesse (pas de pas de 15 ms).
 
 ---
 

@@ -1,5 +1,17 @@
 # Nouveautés
 
+## 18/12/2026 (nuit)
+- ✅ **Le créateur de personnage, en 5 étapes.** Plus de liste de passants : on choisit **femme ou homme** et un **âge** (jeune, jeune 2, âgé), puis les **parents** (une mère, un père, de qui tu tiens la peau et les yeux), les **détails du visage** pièce par pièce (teint, forme, menton, yeux, dents, cils), les **cheveux, sourcils et barbe**, la **pilosité et les ongles**, et enfin une **tenue complète** du jeu (ton visage et tes cheveux restent par-dessus). « Tout au hasard » fait un personnage entier en un clic. À gauche, les étapes numérotées ; en bas, « Précédent / Suivant ». On tourne le personnage à la souris, la molette zoome et la caméra se place toute seule sur le visage ou le corps selon l'étape.
+  ![Créateur de personnage, étape Corps](site/captures/createur-perso.jpg)
+  *Étape 1 : une femme « jeune 2 », tirée au hasard.*
+  ![Créateur de personnage, étape Parents](site/captures/createur-parents.jpg)
+  *Étape 2 : une mère et un père au hasard, le visage suit.*
+- ✅ **Des visages cohérents, appris en jeu.** Dans GTA VI, un personnage est un puzzle de pièces (peau, tête, yeux, dents, cheveux…). Le mod regarde les passants autour du joueur et retient leurs visages complets, rangés par sexe : 101 visages sont livrés avec le mod, et la liste grandit en jouant. Les passants nudistes sont écartés (leur corps est une seule pièce que tout vêtement efface).
+- ✅ **Plus de corps invisible.** Testé en jeu : une tête de l'autre sexe ou certaines pièces font disparaître le corps. La forme du visage vient donc toujours du parent du même sexe. Et si le jeu refuse une pièce, le créateur refait tout seul le personnage proprement, sans elle, et ne la propose plus.
+- ✅ Les cases à numéro se vident au clic : on tape directement le numéro voulu.
+- 🔧 Changer un seul vêtement (juste le t-shirt) efface encore le corps : pour l'instant, on choisit des tenues complètes.
+
+
 ## 17/12/2026 (après-midi)
 - ✅ **L'activité Discord « Joue à Reverse GTA VI ».** Pendant que tu joues, ton profil Discord montre « Serveur Rôleplay Privée · Développé par Scrappy » avec le nombre de joueurs (« 1 sur 16 »), notre logo, le temps de jeu et un bouton « Voir la progression » qui ouvre cette page (le bouton se voit depuis le profil des autres, pas le tien : règle de Discord). Le mod parle seulement à l'application Discord de ton PC, rien ne part sur internet et l'adresse du serveur n'est jamais envoyée. Vérifié en jeu.
 - ✅ **Un vrai chargement, sans rien appuyer.** L'écran « choisis ton profil, maintiens Maj » passe tout seul : le mod repère quand le jeu l'affiche et appuie sur A d'une manette virtuelle pendant 2 s (aucune touche du clavier simulée). La barre suit maintenant les vraies étapes, dès le lancement : démarrage du jeu, connexion au serveur, chargement de la ville, préparation de ton personnage, arrivée. Le mod mesure la durée de chaque étape et s'en sert au lancement suivant : la barre avance régulièrement au lieu de rester à 0 % puis de filer d'un coup. Les images de fond sont des plans du jeu, pris par sa caméra cinématique, et l'écran se recompile maintenant depuis ses sources React. Vérifié en jeu deux fois : profil passé sans Maj, barre 14 → 27 → 41 → 59 → 72 → 84 → 92 %, puis le monde.
