@@ -1,6 +1,9 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Le stress.** Un 4e anneau dans le HUD, qui n'apparaît que si on est stressé et passe au rouge à partir de 80. Le stress redescend tout seul (1 point toutes les 2 minutes) ; une barre de chocolat ou un thé le calment. Les scripts QBCore qui donnent du stress marchent tels quels (mêmes événements que leur HUD). Rouler à plus de 160 km/h en fait monter, pas encore essayé en jeu. Testé avec Jade : stress 85 (rouge), un chocolat, 77 (orange), puis 75 quatre minutes plus tard.
+  ![L'anneau du stress, avant et après le chocolat](site/captures/stress-avant-apres.jpg)
+  *À droite des anneaux : le stress à 85 (rouge), puis 77 après une barre de chocolat.*
 - ✅ **Manger et boire.** La faim et la soif baissent doucement (toutes les 5 minutes, environ 6 heures pour avoir faim) et se voient dans les anneaux du HUD, qui passent en rouge quand c'est bas. On mange et on boit avec `/utiliser burger`, `/utiliser eau`… : pain, sandwich, burger, part de pizza, eau, soda, café. Chaque objet dit ce qu'il redonne, dans une liste facile à compléter. L'inventaire est maintenant **à chaque personnage** (Jade et Noah n'ont pas les mêmes poches). L'équipe a `/besoins ID faim soif` pour remettre quelqu'un d'aplomb. Testé avec Jade : faim 15 et soif 30, un burger et une bouteille d'eau, elle remonte à 65 et 70.
   ![Les anneaux du HUD avant et après le repas](site/captures/faim-avant-apres.jpg)
   *Avant (soif 30, faim 15 en rouge) et après un burger et une bouteille d'eau.*
