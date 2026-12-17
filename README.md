@@ -94,7 +94,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Vérifications côté serveur (distances, montants).
 - ⏳ Vérification que le jeu du joueur n'est pas modifié.
 - ⏳ Le serveur décide de tout ce qui touche le jeu des autres (densité de la foule et du trafic…) : le launcher ou le PC du joueur ne peut pas le changer.
-- ⏳ Les codes de triche du jeu coupés en ligne.
+- 🔧 Les codes de triche du jeu coupés en ligne (`set rrp_cheats false`, par défaut). Fait et chargé en jeu ; reste à essayer un vrai code pour le prouver.
 - ⏳ Les touches de l'émulateur coupées en ligne (seuls le serveur et ses ressources décident des touches).
 
 ## 6. La connexion et le chargement, comme FiveM (25 %)
