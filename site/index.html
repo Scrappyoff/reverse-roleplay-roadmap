@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="images/logo-rv.png">
   <!-- Changer le numéro après ?v= à chaque modification du style ou du code : les navigateurs rechargent alors les fichiers. -->
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script>
     // Les animations seulement si le visiteur ne demande pas de les réduire.
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
@@ -35,6 +35,7 @@
       <a href="#projet">Le projet</a>
       <a href="#avancement">Avancement</a>
       <a href="#nouveautes">Nouveautés</a>
+      <a href="#tiktok" hidden>TikTok</a>
       <a href="#captures">Captures</a>
       <a href="#faq">FAQ</a>
     </div>
@@ -159,6 +160,20 @@
       </div>
     </section>
 
+    <!-- Les dernières vidéos TikTok, mises à jour toutes seules (voir .github/workflows/tiktok.yml). -->
+    <section class="sombre" id="tiktok" aria-labelledby="t-tiktok" hidden>
+      <div class="cadre">
+        <header class="tete tete-ligne" data-revele>
+          <div>
+            <h2 class="titre" id="t-tiktok">Sur <span>TikTok</span></h2>
+            <p>Les dernières vidéos de <b>@scrappy_dev</b>, ajoutées ici dès qu'elles sortent.</p>
+          </div>
+          <a class="suivre-tiktok" href="https://www.tiktok.com/@scrappy_dev" target="_blank" rel="noopener">Suivre @scrappy_dev</a>
+        </header>
+        <div class="videos" id="videos"></div>
+      </div>
+    </section>
+
     <!-- Les captures. -->
     <section class="sombre" id="captures" aria-labelledby="t-captures">
       <div class="cadre">
@@ -270,6 +285,6 @@
     <p id="visionneuse-texte"></p>
   </dialog>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

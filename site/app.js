@@ -561,6 +561,49 @@
     document.querySelectorAll("main > [id]").forEach(function (s) { obs.observe(s); });
   }
 
+  /* ---------- TikTok ----------
+   * La liste est dans site/tiktok.json, tenue à jour toute seule par .github/workflows/tiktok.yml.
+   * On la lit d'abord sur GitHub (toujours la dernière version), sinon la copie du site.
+   */
+  var TIKTOK_SOURCES = [
+    "https://raw.githubusercontent.com/Scrappyoff/reverse-roleplay-roadmap/main/site/tiktok.json",
+    "tiktok.json"
+  ];
+  var TIKTOK_MAX = 2;
+
+  function lireTiktok(i) {
+    i = i || 0;
+    if (i >= TIKTOK_SOURCES.length) return Promise.resolve(null);
+    return lire(TIKTOK_SOURCES[i]).then(JSON.parse).catch(function () { return lireTiktok(i + 1); });
+  }
+
+  function afficherTiktok() {
+    lireTiktok().then(function (d) {
+      var videos = (d && d.videos || []).filter(function (v) { return /^\d{15,25}$/.test(v.id); }).slice(0, TIKTOK_MAX);
+      if (!videos.length) return;
+      var box = document.getElementById("videos");
+      videos.forEach(function (v) {
+        var f = el("figure", "video");
+        var cadre = el("div", "video-cadre");
+        var ifr = document.createElement("iframe");
+        ifr.src = "https://www.tiktok.com/player/v1/" + v.id + "?description=1&music_info=1&rel=0";
+        ifr.title = "Vidéo TikTok de @scrappy_dev";
+        ifr.loading = "lazy";
+        ifr.allow = "encrypted-media; fullscreen; picture-in-picture";
+        ifr.setAttribute("allowfullscreen", "");
+        cadre.appendChild(ifr);
+        f.appendChild(cadre);
+        var date = v.date ? new Date(v.date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : "";
+        f.appendChild(el("figcaption", "", (date ? "<small>" + echapper(date) + "</small>" : "") +
+          '<a href="https://www.tiktok.com/@scrappy_dev/video/' + v.id + '" target="_blank" rel="noopener">Voir sur TikTok</a>'));
+        box.appendChild(f);
+      });
+      document.getElementById("tiktok").hidden = false;
+      var lien = document.querySelector('.liens a[href="#tiktok"]');
+      if (lien) lien.hidden = false;
+    });
+  }
+
   /* ---------- Démarrage ---------- */
 
   function lire(url) {
@@ -570,6 +613,7 @@
     });
   }
 
+  afficherTiktok();
   Promise.all([lire(SOURCES.roadmap), lire(SOURCES.nouveautes).catch(function () { return ""; })])
     .then(function (r) {
       var rm = lireRoadmap(r[0]);
