@@ -1,7 +1,7 @@
 # Nouveautés
 
 ## 18/12/2026 (soir, suite)
-- ✅ **F8 enfin lisible.** Les statistiques du moteur (images par seconde, envoi au GPU, mémoire des cartes), répétées toutes les 5 secondes, ne défilent plus dans F8 : on y voit les messages des scripts (connexion, apparence, HUD…). Elles restent dans le journal complet (« Ouvrir le journal »). Page précédente / Page suivante et la molette font remonter l'historique.
+- ✅ **F8 enfin lisible.** Les statistiques du moteur (images par seconde, envoi au GPU, mémoire des cartes), répétées toutes les 5 secondes, ne défilent plus dans F8 : on y voit les messages des scripts (connexion, apparence, HUD…). Elles restent dans le journal complet (« Ouvrir le journal »). Page précédente / Page suivante et la molette font remonter l'historique (avant, la console redescendait toute seule à chaque image).
   ![F8 en jeu : seulement les messages des scripts](site/captures/f8-lisible.jpg)
   *F8 en jeu : connexion, retour à la dernière position, apparence remise.*
 - ✅ **Tenue toujours remise à la connexion.** Si on changeait vite de personnage avant JOUER, deux remises de l'apparence se mélangeaient et le personnage arrivait parfois en tenue de base. Maintenant la plus récente arrête l'autre. Testé en passant vite de Jade à Noah puis à Jade.
