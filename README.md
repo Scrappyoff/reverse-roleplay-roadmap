@@ -14,7 +14,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
 ---
 
-## 1. Un lancement propre, un monde vierge (56 %)
+## 1. Un lancement propre, un monde vierge (53 %)
 <!-- poids 4 -->
 - ✅ Le launcher règle le jeu tout seul (image nette, chargement rapide).
 - ✅ JOUER prépare les shaders puis lance le jeu.
@@ -29,7 +29,8 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - 🔧 Le téléphone, les rappels et les objectifs de l'histoire coupés.
 - 🔧 Plus de notifications de progression de l'histoire (compétences, objets ramassés, missions, activités). Option coupée dans le jeu, à vérifier sur une vraie notification.
 - 🔧 Les astuces du jeu coupées (réglages « aide » et « astuces » éteints en RP) ; à vérifier sur la nage, l'arrivée et la mort.
-- ⏳ Le nom du lieu en bas à gauche (« Maison de Jason ») et les restrictions de l'histoire autour des maisons.
+- 🔧 Le nom du lieu en bas à gauche (« Maison de Jason ») coupé ; à confirmer en jouant.
+- ⏳ Les restrictions de l'histoire autour des maisons (« tu ne peux pas voler dans ce quartier »).
 - ✅ Les outils d'essai retirés : plus de panneau de test, de touche de test ni de réglages d'essai dans le mod et le serveur. Ce qui tourne chez les joueurs, c'est seulement le vrai jeu.
 - ⏳ Le profil choisi tout seul (plus besoin d'appuyer sur Maj).
 - ⏳ Plus d'écrans multijoueur ni de confidentialité au lancement.
