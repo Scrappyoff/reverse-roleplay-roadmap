@@ -1,5 +1,8 @@
 # Nouveautés
 
+## 17/12/2026 (après-midi)
+- **Plus de notifications de progression de l'histoire en RP.** Le jeu n'affiche plus « compétence en hausse », « objet ramassé », les objectifs de mission ni les activités. Le mod coupe l'interrupteur général que le jeu lit pour ces messages, comme si on décochait l'option dans les paramètres. Cela touche seulement les réglages du RP : le Solo n'est pas touché. Vérifié dans le journal du jeu (option active avant, coupée ensuite) ; arrivée en jeu normale, aucun plantage.
+
 ## 17/12/2026 (matin)
 - **Le code du mod fait le grand tri : 4 100 lignes de tests en moins.** Sur environ 70 réglages de développement, ne restent que ceux du launcher. Les autres sont partis avec leur code (pilote de tests automatiques, enregistreurs, sondes de recherche, essais abandonnés), ou sont devenus des valeurs fixes quand ils servaient vraiment (par exemple 20 s avant de réapparaître). Même comportement en jeu, mais un mod plus léger, plus simple à relire, et rien qu'un joueur puisse réactiver chez lui. Vérifié : aucune alerte à la compilation, tous les tests passent, et le jeu démarre normalement (arrivée, pages NUI, scripts de l'histoire bloqués).
 - **Grand ménage : tout ce qui servait aux tests est retiré.** Le panneau d'essai F3, la touche F2 « ma position » et les messages de diagnostic au spawn ne sont plus là ; dans le mod, une vingtaine d'interrupteurs de test (coups simulés, mort forcée, voiture d'essai, sondes de recherche) sont partis aussi. Le but : une base propre et stable avant d'attaquer le serveur. Rien n'est perdu, c'est archivé à part. Vérifié en jeu : arrivée, menu F4, voiture sortie du menu et console F8 marchent comme avant.

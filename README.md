@@ -14,7 +14,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
 ---
 
-## 1. Un lancement propre, un monde vierge (67 %)
+## 1. Un lancement propre, un monde vierge (59 %)
 <!-- poids 4 -->
 - ✅ Le launcher règle le jeu tout seul (image nette, chargement rapide).
 - ✅ JOUER prépare les shaders puis lance le jeu.
@@ -27,6 +27,8 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Plus de ralenti quand on ouvre la roue des armes ou de la radio.
 - 🔧 Les aides du jeu (« F » pour ouvrir, entrer…) et les roues sont de nouveau affichées, sans la minicarte ni l'argent de l'histoire.
 - 🔧 Le téléphone, les rappels et les objectifs de l'histoire coupés.
+- 🔧 Plus de notifications de progression de l'histoire (compétences, objets ramassés, missions, activités). Option coupée dans le jeu, à vérifier sur une vraie notification.
+- ⏳ Les astuces du jeu (application Fitness à l'arrivée, conseils à la mort), le nom du quartier en bas à gauche et l'aide « Plonger ».
 - ✅ Les outils d'essai retirés : plus de panneau de test, de touche de test ni de réglages d'essai dans le mod et le serveur. Ce qui tourne chez les joueurs, c'est seulement le vrai jeu.
 - ⏳ Le profil choisi tout seul (plus besoin d'appuyer sur Maj).
 - ⏳ Plus d'écrans multijoueur ni de confidentialité au lancement.
