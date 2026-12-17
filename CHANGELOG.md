@@ -4,7 +4,7 @@
 - ✅ **Les vêtements pièce par pièce.** Dans l'étape « Tenue » du créateur, après la tenue complète, une liste « Pièce par pièce » : chapeau, haut, débardeur, chemise, hoodie, pantalon, short, jupe, robe, chaussures, collier, montre, bracelet… On change un vêtement sans toucher au reste, et tout est gardé avec le personnage (choix du personnage, arrivée en ville).
   ![Vêtements pièce par pièce dans le créateur](site/captures/createur-vetements.jpg)
   *Une casquette, un débardeur camouflage, une jupe rayée et un collier, choisis un par un.*
-- ✅ **Seulement des vêtements qui vont.** Les listes viennent des 40 tenues de chaque corps de base (femme et homme, 3 âges), relevées dans le jeu : 810 vêtements en tout. Une jupe remplace un pantalon ou un short, des bottes remplacent des chaussures.
+- ✅ **Seulement des vêtements qui vont.** Les listes viennent des 40 tenues de chaque corps de base (femme et homme, 3 âges), relevées dans le jeu : 810 vêtements en tout. Une jupe remplace un pantalon ou un short (testé).
 - ✅ **Fini le corps invisible en changeant plusieurs vêtements d'affilée.** Chaque changement repart de la tenue complète et remet tous tes choix d'un coup (le jeu perdait la peau du personnage quand on empilait les pièces). Testé : pantalon, jupe, casquette, débardeur, chaussures et collier à la suite, puis le personnage retrouvé intact au choix du personnage et en ville.
 
 ## 18/12/2026 (soir)
