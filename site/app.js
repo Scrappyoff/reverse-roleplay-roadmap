@@ -458,9 +458,13 @@
 
   /* ---------- Galerie ---------- */
 
-  function afficherGalerie(jours) {
+  function afficherGalerie(jours, extra) {
     var box = document.getElementById("galerie");
     var images = [];
+    // Les captures en jeu listées dans site/captures/captures.json (pas besoin du CHANGELOG).
+    ((extra && extra.captures) || []).forEach(function (c) {
+      if (/^captures\/[\w.-]+\.(jpe?g|png|webp)$/i.test(c.src)) images.push({ src: c.src, titre: c.titre || "", jour: c.legende || "En jeu" });
+    });
     jours.forEach(function (j) {
       j.points.forEach(function (p) {
         p.images.forEach(function (img) { images.push({ src: img.src, titre: img.alt || p.titre || court(p.texte), jour: dateLongue(j.titre) }); });
@@ -614,7 +618,8 @@
   }
 
   afficherTiktok();
-  Promise.all([lire(SOURCES.roadmap), lire(SOURCES.nouveautes).catch(function () { return ""; })])
+  Promise.all([lire(SOURCES.roadmap), lire(SOURCES.nouveautes).catch(function () { return ""; }),
+    lire("captures/captures.json").then(JSON.parse).catch(function () { return null; })])
     .then(function (r) {
       var rm = lireRoadmap(r[0]);
       var jours = lireNouveautes(r[1]);
@@ -623,7 +628,7 @@
       afficherEtapes(rm);
       brancherFiltres();
       afficherJournal(jours);
-      afficherGalerie(jours);
+      afficherGalerie(jours, r[2]);
       afficherDons();
       animer();
     })

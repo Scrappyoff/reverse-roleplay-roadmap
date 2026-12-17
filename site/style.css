@@ -495,3 +495,14 @@ h1 code, h2 code, h3 code, h4 code { font: inherit; background: none; padding: 0
 .tiktok-une .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
 .tiktok-une .video { width: auto; }
 @media (max-width: 560px) { .tiktok-une .videos { grid-template-columns: 1fr; } }
+
+/* Captures en jeu : la première en grand, les autres autour. */
+#captures { padding-bottom: clamp(3rem, 6vw, 4.2rem); }
+.galerie .cadre-img:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+.cadre-img figcaption b { font-size: clamp(1.2rem, 1.8vw, 1.6rem); }
+.galerie .cadre-img:first-child figcaption b { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+@media (max-width: 560px) { .galerie .cadre-img:first-child { grid-column: auto; grid-row: auto; aspect-ratio: 16 / 9; } .cadre-img { aspect-ratio: 16 / 9; } }
+
+/* Accueil : une vraie capture du jeu derrière le coucher de soleil. */
+.bloc { background: var(--encre) url("captures/station-service.jpg") 60% 55% / cover no-repeat; }
+.bloc::before { opacity: .72; }

@@ -1,0 +1,10 @@
+{
+  "captures": [
+    { "src": "captures/station-service.jpg", "titre": "Une station-service, de nuit", "legende": "Filmé en jeu" },
+    { "src": "captures/chat-rp.jpg", "titre": "Le chat RP : « Scrappy sort son téléphone »", "legende": "Le chat" },
+    { "src": "captures/a-terre.jpg", "titre": "À terre, comme sur FiveM", "legende": "La mort" },
+    { "src": "captures/en-voiture.jpg", "titre": "En voiture, avec le GPS", "legende": "Filmé en jeu" },
+    { "src": "captures/ville-de-nuit.jpg", "titre": "La ville, rien qu'à nous", "legende": "Le monde vide" },
+    { "src": "captures/au-volant.jpg", "titre": "Au volant", "legende": "Filmé en jeu" }
+  ]
+}
