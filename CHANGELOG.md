@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 18/12/2026 (soir, suite)
+- ✅ **Sauvegarde au départ vérifiée.** Jade téléportée au centre-ville, quelques pas, on quitte : la base de données garde bien le centre-ville, et « Dernière position » l'y ramène. Le personnage est aussi sauvé toutes les 5 minutes.
 - ✅ **Choisir où apparaître.** Dans le choix du personnage, JOUER demande maintenant « Où apparaître ? » : là où on s'était arrêté, ou un lieu du serveur (le porche, la plage, le centre-ville). Le serveur choisit ses lieux dans server.cfg (`rrp_lieux`, ou `off` pour ne pas proposer de choix). Testé avec Jade : « La plage », elle arrive sur le sable face aux tours, avec sa tenue.
   ![Où apparaître ? Dernière position, le porche, la plage, le centre-ville](site/captures/choix-lieu.jpg)
   *Après JOUER : choisir son lieu d'arrivée.*
