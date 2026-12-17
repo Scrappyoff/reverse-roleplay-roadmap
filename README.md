@@ -6,9 +6,9 @@ Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : 
 
 On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 42 %**
+**Avancement global : 43 %**
 
-`████████░░░░░░░░░░░░` 42 %
+`████████░░░░░░░░░░░░` 43 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
@@ -331,14 +331,14 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Ajouter des cartes et des intérieurs.
 - ⏳ Les envoyer aux joueurs, avec un cache.
 
-## 23. La documentation (33 %)
+## 23. La documentation (100 %)
 <!-- poids 2 -->
 - ✅ Cette feuille de route publique et les annonces Discord.
 - ✅ Le manuel des scripts.
-- ⏳ Le manuel du joueur.
-- ⏳ Le manuel du serveur.
-- ⏳ Les fonctions de GTA VI, les événements et les réglages, une page chacun.
-- ⏳ Des recettes pas à pas.
+- ✅ Le manuel du joueur.
+- ✅ Le manuel du serveur.
+- ✅ Les fonctions de GTA VI, les événements et les réglages, une page chacun.
+- ✅ Des recettes pas à pas.
 
 ## 24. Les optimisations (tout du long) (44 %)
 <!-- poids 3 -->
