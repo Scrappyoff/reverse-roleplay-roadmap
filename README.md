@@ -6,9 +6,9 @@ Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : 
 
 On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 34 %**
+**Avancement global : 35 %**
 
-`██████░░░░░░░░░░░░░░` 34 %
+`███████░░░░░░░░░░░░░` 35 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
@@ -263,12 +263,12 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Le ciblage avec Alt, comme ox_target.
 - ⏳ Menu radial.
 
-## 17. L'interface (29 %)
+## 17. L'interface (43 %)
 <!-- poids 4 -->
 - ✅ Launcher Reverse Roleplay.
-- ✅ Le HUD de l'histoire caché (argent, minicarte).
-- ⏳ Le HUD Reverse (santé, faim, soif, voix).
-- ⏳ HUD du véhicule.
+- 🔧 Le HUD de l'histoire caché (argent, minicarte) : la minicarte et les barres reviennent encore en voiture ou avec la flèche Bas.
+- ✅ Le HUD Reverse : vie, armure, faim, soif, argent liquide et banque, métier (la voix s'y ajoutera avec la voix).
+- ✅ HUD du véhicule : vitesse en km/h et moteur.
 - ⏳ Notre menu Échap.
 - ⏳ Notre carte.
 - ⏳ Réglages du joueur enregistrés.

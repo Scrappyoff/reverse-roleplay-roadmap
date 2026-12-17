@@ -1,5 +1,16 @@
 # Nouveautés
 
+## 18/12/2026 (nuit, suite)
+- ✅ **Le HUD de Reverse Roleplay.** Repris du HUD de la base Reverse, aux couleurs violettes du serveur, en ressource `rrp-hud` :
+  - en bas à droite, une capsule avec la **vie**, l'**armure** (quand on en a), la **soif** et la **faim** (celles du framework), qui clignotent quand elles sont basses ; le **micro** s'y ajoutera avec la voix ;
+  - en haut à droite, l'**argent liquide**, la **banque** (avec « + 120 $ » ou « − 50 $ » quelques secondes à chaque changement) et le **métier** ;
+  - en voiture, un **compteur** en bas au centre : la vitesse en km/h et l'état du moteur ;
+  - `/hud` pour le cacher, `/cinema` pour des bandes noires sans HUD ; il se cache tout seul dans le créateur de personnage.
+  ![HUD Reverse Roleplay en voiture](site/captures/hud-reverse.jpg)
+  *En voiture sur la plage : compteur, argent et métier, vie, soif et faim.*
+- 🔧 La minicarte et les barres de GTA reviennent encore en voiture ou avec la flèche Bas : on cherche comment les couper pour de bon.
+
+
 ## 18/12/2026 (nuit)
 - ✅ **Le créateur de personnage, en 5 étapes.** Plus de liste de passants : on choisit **femme ou homme** et un **âge** (jeune, jeune 2, âgé), puis les **parents** (une mère, un père, de qui tu tiens la peau et les yeux), les **détails du visage** pièce par pièce (teint, forme, menton, yeux, dents, cils), les **cheveux, sourcils et barbe**, la **pilosité et les ongles**, et enfin une **tenue complète** du jeu (ton visage et tes cheveux restent par-dessus). « Tout au hasard » fait un personnage entier en un clic. À gauche, les étapes numérotées ; en bas, « Précédent / Suivant ». On tourne le personnage à la souris, la molette zoome et la caméra se place toute seule sur le visage ou le corps selon l'étape.
   ![Créateur de personnage, étape Corps](site/captures/createur-perso.jpg)
