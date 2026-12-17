@@ -1,6 +1,10 @@
 # Nouveautés
 
 ## 18/12/2026 (soir, suite)
+- ✅ **F8 enfin lisible.** Les statistiques du moteur (images par seconde, envoi au GPU, mémoire des cartes), répétées toutes les 5 secondes, ne défilent plus dans F8 : on y voit les messages des scripts (connexion, apparence, HUD…). Elles restent dans le journal complet (« Ouvrir le journal »). Page précédente / Page suivante et la molette font remonter l'historique.
+  ![F8 en jeu : seulement les messages des scripts](site/captures/f8-lisible.jpg)
+  *F8 en jeu : connexion, retour à la dernière position, apparence remise.*
+- ✅ **Tenue toujours remise à la connexion.** Si on changeait vite de personnage avant JOUER, deux remises de l'apparence se mélangeaient et le personnage arrivait parfois en tenue de base. Maintenant la plus récente arrête l'autre. Testé en passant vite de Jade à Noah puis à Jade.
 - 🔧 **Fini la minicarte et les barres de GTA.** La flèche Bas ne fait plus revenir l'interface de GTA (minicarte, heure, barres de vie en haut à gauche) : il ne reste que le HUD Reverse. Le mod lit la liste des écrans que le jeu dessine et retire ceux nommés « hud » et « minimap » dès que le jeu les remet. La carte de pause marche toujours. Testé à pied ; reste la voiture et les aides « F » du jeu. F8 `rrp_hud_jeu` les remet pour comparer.
   ![Flèche Bas pressée : plus rien de GTA à l'écran](site/captures/sans-hud-gta.jpg)
   *Flèche Bas pressée : seul le HUD Reverse reste (en haut à droite).*

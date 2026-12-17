@@ -120,9 +120,10 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ On peut cliquer sur l'écran de chargement (touches, musique), et le jeu derrière ne reçoit rien pendant ce temps.
 - ⏳ Suivre chaque fichier chargé par le jeu (le « Loading game xx % » de FiveM).
 
-## 7. La console F8 et les outils de dev (53 %)
+## 7. La console F8 et les outils de dev (56 %)
 <!-- poids 3 -->
 - ✅ Console F8 comme FiveM (ImGui, couleurs, historique, Tab).
+- ✅ F8 lisible : les statistiques du moteur répétées toutes les 5 s (images, GPU, mémoire) n'y défilent plus, seuls les messages utiles restent.
 - ✅ `connect`, `quit`, `disconnect`, `bind`, `cl_drawfps`, `set`.
 - ✅ Resource Monitor, fenêtre Réseau.
 - ✅ Noclip (N).
