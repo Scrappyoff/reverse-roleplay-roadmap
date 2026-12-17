@@ -463,7 +463,7 @@
     var images = [];
     // Les captures en jeu listées dans site/captures/captures.json (pas besoin du CHANGELOG).
     ((extra && extra.captures) || []).forEach(function (c) {
-      if (/^captures\/[\w.-]+\.(jpe?g|png|webp)$/i.test(c.src)) images.push({ src: c.src, titre: c.titre || "", jour: c.legende || "En jeu" });
+      if (/^captures\/[\w.-]+\.(jpe?g|png|webp)$/i.test(c.src)) images.push({ src: c.src, titre: c.titre || "", jour: c.legende || "En jeu", cadrage: /^(left|right|center|top|bottom)( (left|right|center|top|bottom))?$/.test(c.cadrage || "") ? c.cadrage : "" });
     });
     jours.forEach(function (j) {
       j.points.forEach(function (p) {
@@ -482,6 +482,7 @@
       f.dataset.revele = "";
       var v = el("div", "vue photo");
       v.style.backgroundImage = 'url("' + x.src + '")';
+      if (x.cadrage) v.style.backgroundPosition = x.cadrage;
       var z = el("button", "zoom");
       z.type = "button";
       z.setAttribute("aria-label", "Voir en grand : " + x.titre);

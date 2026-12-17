@@ -11,7 +11,7 @@ Les images de ce dossier s'affichent dans la galerie « En images » du site.
    { "src": "captures/mon-image.jpg", "titre": "Ce qu'on voit", "legende": "Filmé en jeu" }
    ```
 
-   La première de la liste s'affiche en grand.
+   La première de la liste s'affiche en grand. Si le sujet est sur un bord (un menu à gauche par exemple), ajoute `"cadrage": "left"`.
 
 ## Mettre une capture sur une nouveauté
 

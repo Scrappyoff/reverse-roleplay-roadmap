@@ -1,10 +1,10 @@
 {
   "captures": [
-    { "src": "captures/station-service.jpg", "titre": "Une station-service, de nuit", "legende": "Filmé en jeu" },
-    { "src": "captures/chat-rp.jpg", "titre": "Le chat RP : « Scrappy sort son téléphone »", "legende": "Le chat" },
-    { "src": "captures/a-terre.jpg", "titre": "À terre, comme sur FiveM", "legende": "La mort" },
-    { "src": "captures/en-voiture.jpg", "titre": "En voiture, avec le GPS", "legende": "Filmé en jeu" },
-    { "src": "captures/ville-de-nuit.jpg", "titre": "La ville, rien qu'à nous", "legende": "Le monde vide" },
-    { "src": "captures/au-volant.jpg", "titre": "Au volant", "legende": "Filmé en jeu" }
+    { "src": "captures/menu-admin.jpg", "titre": "Le menu admin F4 : joueurs, téléport, véhicules, armes…", "legende": "Menu admin", "cadrage": "left" },
+    { "src": "captures/launcher.jpg", "titre": "Notre launcher : un clic et t'es en jeu", "legende": "Launcher" },
+    { "src": "captures/resource-monitor.jpg", "titre": "Le Resource Monitor : le CPU de chaque ressource", "legende": "Console F8", "cadrage": "left top" },
+    { "src": "captures/spawn-voitures.jpg", "titre": "Faire apparaître une voiture depuis le menu", "legende": "Menu admin", "cadrage": "left" },
+    { "src": "captures/chat-rp.jpg", "titre": "Le chat RP, avec /me : « Scrappy sort son téléphone »", "legende": "Chat RP" },
+    { "src": "captures/a-terre.jpg", "titre": "La mort et la réanimation, comme sur FiveM", "legende": "Mort / revive" }
   ]
 }

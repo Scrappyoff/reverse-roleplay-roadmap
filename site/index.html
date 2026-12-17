@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="images/logo-rv.png">
   <!-- Changer le numéro après ?v= à chaque modification du style ou du code : les navigateurs rechargent alors les fichiers. -->
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <script>
     // Les animations seulement si le visiteur ne demande pas de les réduire.
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
@@ -33,10 +33,10 @@
     <a class="marque" href="#haut"><img src="images/logo-rv.png" alt="" width="34" height="34"><span>Reverse Roleplay</span></a>
     <div class="liens">
       <a href="#tiktok" hidden>TikTok</a>
+      <a href="#captures">En images</a>
       <a href="#projet">Le projet</a>
       <a href="#avancement">Avancement</a>
       <a href="#nouveautes">Nouveautés</a>
-      <a href="#captures">Captures</a>
       <a href="#faq">FAQ</a>
     </div>
     <div class="actions">
@@ -84,6 +84,16 @@
     </section>
 
     <!-- L'état du serveur, comme la une d'un journal. -->
+    <!-- Les captures. -->
+    <section class="sombre" id="captures" aria-labelledby="t-captures">
+      <div class="cadre">
+        <header class="tete" data-revele>
+          <h2 class="titre" id="t-captures">En images</h2>
+          <p>Ce qu'on a codé nous-mêmes, filmé en jeu.</p>
+        </header>
+        <div class="galerie" id="galerie"></div>
+      </div>
+    </section>
     <section class="papier grain" id="etat" aria-label="Où on en est">
       <div class="cadre">
         <div class="une" data-revele>
@@ -174,16 +184,6 @@
       </div>
     </section>
 
-    <!-- Les captures. -->
-    <section class="sombre" id="captures" aria-labelledby="t-captures">
-      <div class="cadre">
-        <header class="tete" data-revele>
-          <h2 class="titre" id="t-captures">En images</h2>
-          <p>Les fonctionnalités en capture, au fil des nouveautés.</p>
-        </header>
-        <div class="galerie" id="galerie"></div>
-      </div>
-    </section>
     <!-- Soutenir le projet. -->
     <section class="soutien grain" id="soutenir" aria-labelledby="t-soutenir">
       <div class="cadre">
@@ -285,6 +285,6 @@
     <p id="visionneuse-texte"></p>
   </dialog>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
