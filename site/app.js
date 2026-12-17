@@ -15,6 +15,11 @@
   var JOURS_VISIBLES = 3;
   // Lien d'invitation Discord affiché en haut à droite (vide = bouton caché). Jamais le webhook !
   var DISCORD_INVITE = "https://discord.gg/reversevi";
+  // Liens de don, section « Soutenir ». Colle ton lien entre les guillemets : le bouton apparaît tout seul.
+  // Laisse vide ce que tu n'utilises pas. (Jamais de numéro de compte ni d'IBAN ici : le site est public.)
+  var DONS = [
+    { nom: "Buy Me a Coffee", detail: "buymeacoffee.com/scrappy.dev", url: "https://buymeacoffee.com/scrappy.dev" }
+  ];
   // Animations seulement si le visiteur ne demande pas de les réduire (classe posée dans index.html).
   var ANIM = document.documentElement.classList.contains("anim");
 
@@ -210,6 +215,40 @@
 
   /* ---------- La une ---------- */
 
+  /* ---------- Chiffres de l'accueil ---------- */
+
+  function afficherChiffres(rm, jours, pct) {
+    var tous = [], faits = 0;
+    rm.etapes.forEach(function (e) { e.points.forEach(function (p) { tous.push(p); if (p.statut.cle === "fait") faits++; }); });
+    document.getElementById("c-pct").textContent = pct;
+    document.getElementById("c-fait").textContent = faits + " / " + tous.length;
+    document.getElementById("c-etapes").textContent = rm.etapes.length;
+    document.getElementById("t-avancement").textContent = "Les " + rm.etapes.length + " étapes";
+    document.getElementById("c-maj").textContent = jours.length ? dateLongue(jours[0].titre).replace(/,.*$/, "") : "–";
+  }
+
+  /* ---------- Soutenir ---------- */
+
+  function afficherDons() {
+    var box = document.getElementById("don-boutons");
+    var actifs = DONS.filter(function (d) { return /^https:\/\//.test(d.url); });
+    actifs.forEach(function (d, i) {
+      var a = el("a", "don-bouton" + (i === 0 ? " principal" : ""), "<b>" + echapper(d.nom) + "</b><small>" + echapper(d.detail) + "</small>");
+      a.href = d.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      box.appendChild(a);
+    });
+    if (!actifs.length) {
+      document.getElementById("don-note").textContent = "La page de don ouvre très bientôt. En attendant, passe sur le Discord : c'est déjà un vrai coup de main.";
+      var a = el("a", "don-bouton principal", "<b>Rejoindre le Discord</b><small>discord.gg/reversevi</small>");
+      a.href = DISCORD_INVITE;
+      a.target = "_blank";
+      a.rel = "noopener";
+      box.appendChild(a);
+    }
+  }
+
   function afficherUne(rm, jours) {
     var pct = rm.global !== null ? rm.global : moyenne(rm.etapes);
     var phrase = pct >= 100 ? "Le serveur est <em>prêt</em>." :
@@ -224,6 +263,7 @@
     barre.setAttribute("aria-valuenow", pct);
     if (!ANIM) barre.style.setProperty("--p", pct);
     document.getElementById("global").dataset.cible = pct;
+    afficherChiffres(rm, jours, pct);
 
     var maj = rm.etapes.length + " étapes jusqu'à l'ouverture, dans l'esprit de FiveM.";
     if (jours.length) maj += " Mis à jour le " + dateLongue(jours[0].titre) + ".";
@@ -540,9 +580,11 @@
       brancherFiltres();
       afficherJournal(jours);
       afficherGalerie(jours);
+      afficherDons();
       animer();
     })
     .catch(function () {
+      afficherDons();
       document.getElementById("etapes").innerHTML =
         '<li class="attente">Impossible de lire la feuille de route. Ouvre le site depuis GitHub Pages ou avec <code>site/apercu.ps1</code>.</li>';
       document.getElementById("journal").innerHTML = "";

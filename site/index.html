@@ -31,9 +31,14 @@
   <nav class="nav" aria-label="Menu">
     <a class="marque" href="#haut"><img src="images/logo-rv.png" alt="" width="34" height="34"><span>Reverse Roleplay</span></a>
     <div class="liens">
+      <a href="#projet">Le projet</a>
       <a href="#avancement">Avancement</a>
       <a href="#nouveautes">Nouveautés</a>
       <a href="#captures">Captures</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="actions">
+      <a class="btn-soutenir" href="#soutenir">Soutenir</a>
       <a class="discord" id="discord" href="#" target="_blank" rel="noopener" hidden>Discord</a>
     </div>
   </nav>
@@ -44,12 +49,22 @@
       <div class="bloc grain">
         <span class="soleil" aria-hidden="true"></span>
         <img class="logo-geant" src="images/logo-rv.png" alt="" width="220" height="220">
-        <div>
+        <div class="hero-texte">
           <small>Serveur RP privé · GTA VI</small>
           <h1 class="titre">Reverse <span>Roleplay</span></h1>
+          <p class="pitch">Le RP de GTA VI, dans l'esprit de FiveM. Un monde propre, des ressources en Lua et notre propre framework, écrits par nous de A à Z.</p>
+          <div class="cta">
+            <a class="rejoindre" id="discord-hero" href="#" target="_blank" rel="noopener" hidden>Rejoindre le Discord <b>discord.gg/reversevi</b></a>
+            <a class="soutenir-hero" href="#soutenir">Soutenir le projet</a>
+          </div>
         </div>
-        <a class="rejoindre" id="discord-hero" href="#" target="_blank" rel="noopener" hidden>Rejoindre le Discord <b>discord.gg/reversevi</b></a>
       </div>
+      <dl class="chiffres" aria-label="En bref">
+        <div><dt>Avancement</dt><dd><span id="c-pct">–</span> %</dd></div>
+        <div><dt>Tâches finies</dt><dd id="c-fait">–</dd></div>
+        <div><dt>Étapes</dt><dd id="c-etapes">–</dd></div>
+        <div><dt>Mis à jour</dt><dd id="c-maj">–</dd></div>
+      </dl>
     </header>
 
     <!-- L'état du serveur, comme la une d'un journal. -->
@@ -87,11 +102,38 @@
       </div>
     </section>
 
+    <!-- Le projet en trois idées. -->
+    <section class="sombre" id="projet" aria-labelledby="t-projet">
+      <div class="cadre">
+        <header class="tete" data-revele>
+          <h2 class="titre" id="t-projet">Le projet</h2>
+          <p>Ce qu'on construit, en trois idées.</p>
+        </header>
+        <div class="trois">
+          <article class="idee" data-revele>
+            <span class="num titre">01</span>
+            <h3 class="titre">Un monde propre</h3>
+            <p>On part d'un GTA VI vidé de l'histoire : pas de missions, pas de passants imposés, 0 $ au départ. La ville est à nous.</p>
+          </article>
+          <article class="idee" data-revele>
+            <span class="num titre">02</span>
+            <h3 class="titre">Comme FiveM</h3>
+            <p>Des ressources en Lua, un serveur à part avec son panneau admin, une console F8 : les habitudes de FiveM, sur le nouveau jeu.</p>
+          </article>
+          <article class="idee" data-revele>
+            <span class="num titre">03</span>
+            <h3 class="titre">Notre framework</h3>
+            <p>Joueurs, argent, métiers, inventaire : un framework RP fait maison par-dessus. On s'inspire des meilleurs, tout le code est à nous.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Les 16 étapes, comme un tableau imprimé. -->
     <section class="papier etapes-section" id="avancement" aria-labelledby="t-avancement">
       <div class="cadre">
         <header class="tete" data-revele>
-          <h2 class="titre" id="t-avancement">Les 16 étapes</h2>
+          <h2 class="titre" id="t-avancement">Les étapes</h2>
           <p>On avance dans l'ordre : chaque étape s'appuie sur la précédente. Clique sur une étape pour voir le détail.</p>
         </header>
         <div class="filtres" role="group" aria-label="Montrer">
@@ -126,12 +168,99 @@
         <div class="galerie" id="galerie"></div>
       </div>
     </section>
+    <!-- Soutenir le projet. -->
+    <section class="soutien grain" id="soutenir" aria-labelledby="t-soutenir">
+      <div class="cadre">
+        <header class="tete" data-revele>
+          <h2 class="titre" id="t-soutenir">Soutenir <span>le projet</span></h2>
+          <p>Reverse Roleplay est fait par passion, sur notre temps libre. Si tu veux nous aider à aller plus vite, voilà où va ton soutien.</p>
+        </header>
+        <div class="postes">
+          <article class="poste" data-revele>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="12" rx="2"/><rect x="8" y="28" width="32" height="12" rx="2"/><circle cx="15" cy="14" r="1.8"/><circle cx="15" cy="34" r="1.8"/><path d="M24 14h10M24 34h10"/></svg>
+            <h3 class="titre">L'hébergement</h3>
+            <p>Le serveur de jeu, la base de données et le site, en ligne jour et nuit.</p>
+          </article>
+          <article class="poste" data-revele>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="15"/><path d="M24 17v9l6 4M19 6h10"/></svg>
+            <h3 class="titre">Le temps</h3>
+            <p>Des soirées et des week-ends entiers à coder, tester en jeu et corriger.</p>
+          </article>
+          <article class="poste" data-revele>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l4.5 13.5L42 24l-13.5 4.5L24 42l-4.5-13.5L6 24l13.5-4.5z"/></svg>
+            <h3 class="titre">L'IA</h3>
+            <p>L'abonnement à Claude, l'assistant IA qui nous aide à écrire et vérifier le code.</p>
+          </article>
+          <article class="poste" data-revele>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 16h20a8 8 0 0 1 8 8v6a6 6 0 0 1-10.6 3.8L28 30h-8l-3.4 3.8A6 6 0 0 1 6 30v-6a8 8 0 0 1 8-8z"/><path d="M15 22v6M12 25h6"/><circle cx="32" cy="23" r="1.6"/><circle cx="35" cy="27" r="1.6"/></svg>
+            <h3 class="titre">Les outils</h3>
+            <p>Les logiciels, les tests sur plusieurs PC et tout ce qu'il faut pour que ça tourne bien.</p>
+          </article>
+        </div>
+
+        <div class="don" data-revele>
+          <div class="don-texte">
+            <h3 class="titre">Faire un don</h3>
+            <p id="don-note">Un café, une fois ou tous les mois : chaque don nous aide à payer le serveur et à avancer plus vite.</p>
+          </div>
+          <div class="don-boutons" id="don-boutons"></div>
+        </div>
+
+        <div class="gratuit" data-revele>
+          <h3 class="etiquette">Aider sans payer</h3>
+          <ul>
+            <li><b>Rejoins le Discord</b> et suis chaque avancée.</li>
+            <li><b>Partage le site</b> à tes potes qui font du RP.</li>
+            <li><b>Donne ton avis</b> sur ce qui arrive, on lit tout.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Les questions qu'on nous pose. -->
+    <section class="papier" id="faq" aria-labelledby="t-faq">
+      <div class="cadre etroit">
+        <header class="tete" data-revele>
+          <h2 class="titre" id="t-faq">Questions</h2>
+        </header>
+        <div class="questions">
+          <details data-revele>
+            <summary>C'est quoi, Reverse Roleplay ?</summary>
+            <p>Un serveur RP privé pour GTA VI, pensé comme sur FiveM : on prend le jeu, on retire l'histoire, et on construit par-dessus un vrai serveur RP avec nos propres ressources.</p>
+          </details>
+          <details data-revele>
+            <summary>Quand est-ce que ça ouvre ?</summary>
+            <p>Quand les étapes de la feuille de route seront finies. On ne donne pas de date au hasard : suis l'avancement juste au-dessus, il est mis à jour à chaque progrès.</p>
+          </details>
+          <details data-revele>
+            <summary>Comment être au courant ?</summary>
+            <p>Rejoins le Discord : chaque avancée y est annoncée automatiquement, avec un lien vers cette page.</p>
+          </details>
+          <details data-revele>
+            <summary>Que veut dire « testé en jeu » ?</summary>
+            <p>Que la fonctionnalité a été vérifiée en vrai, dans le jeu, et pas seulement écrite. Le pourcentage ne compte que les tâches faites <b>et</b> testées.</p>
+          </details>
+          <details data-revele>
+            <summary>C'est officiel ?</summary>
+            <p>Non. C'est un projet de fans, sans lien avec Rockstar Games ni Take-Two.</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="pied">
-    <img src="images/logo-rv.png" alt="" width="30" height="30">
-    <p>Reverse Roleplay · projet de fans, sans lien avec Rockstar Games.<br>
-      Cette page se met à jour toute seule à chaque avancée. <b>by Scrappy</b></p>
+    <div class="pied-haut">
+      <a class="marque" href="#haut"><img src="images/logo-rv.png" alt="" width="34" height="34"><span>Reverse Roleplay</span></a>
+      <nav aria-label="Liens du bas">
+        <a href="#avancement">Avancement</a>
+        <a href="#nouveautes">Nouveautés</a>
+        <a href="#soutenir">Soutenir</a>
+        <a href="#faq">FAQ</a>
+        <a id="discord-pied" href="https://discord.gg/reversevi" target="_blank" rel="noopener">Discord</a>
+      </nav>
+    </div>
+    <p>Projet de fans, sans lien avec Rockstar Games. Cette page se met à jour toute seule à chaque avancée. <b>by Scrappy</b></p>
   </footer>
 
   <dialog class="visionneuse" id="visionneuse" aria-label="Image en grand">
