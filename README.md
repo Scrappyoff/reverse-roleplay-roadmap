@@ -60,7 +60,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Rechargement à chaud d'une ressource côté jeu, sans relancer.
 - ⏳ Les clés `ui_page`, `files`, `loadscreen` du manifeste.
 
-## 3. Les fonctions de GTA VI pour les scripts (38 %)
+## 3. Les fonctions de GTA VI pour les scripts (43 %)
 <!-- poids 5 -->
 - ✅ Les fonctions du jeu appelées depuis l'intérieur de ses scripts (comme ViceHook).
 - ✅ Nos fonctions maison : `RevivePlayer`, `IsPlayerDowned`.
@@ -71,7 +71,8 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ `GetCurrentPedWeapon` / `GetSelectedPedWeapon` : l'arme en main, avec la vraie fonction de GTA VI.
 - ⏳ Créer et supprimer des personnages, véhicules et objets depuis Lua.
 - ⏳ Animations et tâches (`TaskPlayAnim`, entrer dans un véhicule…).
-- 🔧 Blips sur la carte : `AddBlipForCoord`, le nom, le style, `RemoveBlip` (le jeu les crée, reste à les montrer sur la carte) ; marqueurs et texte à l'écran à faire.
+- ✅ Blips sur la carte : `AddBlipForCoord`, le nom, les couleurs (`SetBlipColour`), le style, `RemoveBlip`.
+- ⏳ Catégories de la légende pour nos blips, toutes les icônes nommées, marqueurs et texte à l'écran.
 - ⏳ Fonctions qui renvoient plusieurs valeurs (pointeurs) et textes.
 - ⏳ Une page de doc par fonction, générée automatiquement.
 - ⏳ Un traceur de fonctions dans F8.

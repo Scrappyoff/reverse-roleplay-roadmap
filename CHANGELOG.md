@@ -1,6 +1,9 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Les blips des scripts sur la carte, en couleur, et ton pseudo sur ta flèche.** Les scripts posent des points sur la carte comme sur FiveM (`AddBlipForCoord`, nom, `SetBlipColour`, `RemoveBlip`) ; le jeu les effaçait tout seul, maintenant ils restent. La flèche du joueur porte son pseudo au lieu de « Lucia ». On a aussi lu toute la table des blips du jeu : 1 101 types (magasins, arrêts de bus, garages, activités, braquages…), 256 icônes et leurs couleurs. Testé : `/oxblip blue` puis `/oxblip green`, les deux points apparaissent côte à côte avec leur nom.
+  ![Un point bleu et un point vert à côté de la flèche du joueur](site/captures/blips-couleurs.jpg)
+  *Deux blips posés par un script, en bleu et en vert, sur la carte de pause.*
 - ✅ **Toutes les animations du jeu, les animaux bien posés, et les premiers blips des scripts.**
   - **292 974 animations** dans 51 113 dictionnaires : la lecture des fichiers du jeu est terminée et tout est cherchable avec `animfind`. Exemple : `animfind yoga` en trouve 78, Jade s'assoit en tailleur.
   - **Les animaux dans le visualiseur** : la caméra se règle sur la taille de la créature (le jeu donne 1,26 × 0,85 m pour un boxer), et les petits animaux sont posés au sol sans être figés. Le chien s'assoit tout seul au lieu de rester raide.
