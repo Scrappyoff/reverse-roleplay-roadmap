@@ -137,7 +137,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Infos du véhicule à l'écran (vitesse, rapport, régime, état).
 - ⏳ L'inspecteur : tout sur ce qu'on vise (modèle, état, propriétaire).
 - ⏳ Créateur de zones et outil pour placer des objets.
-- ⏳ Navigateurs de personnages, véhicules et objets.
+- 🔧 Navigateurs de personnages, véhicules et objets (« RRP Explorer ») : `spawnveh`, `spawnped`, `pedmodel`, et les listes complètes `classify`, `dumpvehicles`, `dumpitems` (318 véhicules et 27 114 objets nommés). Reste : chercher, tourner, les animations.
 
 ## 8. Les pages web en jeu (NUI) (63 %)
 <!-- poids 8 -->
@@ -325,7 +325,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
 ## 22. Ajouter du contenu (recherche) (0 %)
 <!-- poids 3 -->
-- ⏳ Comprendre les archives du jeu.
+- 🔧 Comprendre les archives du jeu : tout listé, les modèles reconnus par le jeu (278 175 objets, 2 715 personnages).
 - ⏳ Remplacer des textures.
 - ⏳ Ajouter des véhicules et des vêtements.
 - ⏳ Ajouter des cartes et des intérieurs.

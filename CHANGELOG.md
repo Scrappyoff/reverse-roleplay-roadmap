@@ -1,6 +1,13 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Nouvel ordre de travail : d'abord tout connaître du jeu.** On se perdait en commençant des chantiers partout. Maintenant : l'inventaire complet du moteur, puis des outils pour tout voir, puis la base Reverse Roleplay reprise ressource par ressource, une à la fois. Premiers résultats, tirés des fichiers et de la mémoire du jeu :
+  - **Les modèles** : 278 175 objets de la carte, 2 715 personnages, et le jeu confirme lui-même ce qui est quoi (2 713 personnages, 45 501 objets prêts tout de suite).
+  - **318 véhicules avec leur vrai nom** (marque et modèle) : 226 voitures, 32 bateaux, 20 motos, 12 hélicoptères, 11 avions, 7 urgences, 7 vélos, 3 quads.
+  - **27 114 objets du jeu, dont 131 armes, avec leur nom** : nourriture et boissons, cigarettes, sacs, documents, accessoires d'armes, couleurs… La base de notre inventaire.
+  - **Premiers outils de la console F8** : faire apparaître un véhicule ou un personnage par son numéro (le personnage arrive habillé avec une tenue du jeu, sinon il était invisible), écrire les listes. Parmi les « personnages » il y a aussi des animaux.
+  ![Un personnage du jeu affiché par son numéro](site/captures/explorer-spawnped.jpg)
+  *`spawnped 00877b07824e6d74` : un homme en salopette apparaît devant Jade, habillé et immobile.*
 - ✅ **Le cœur du framework RP est complet.** Deux derniers morceaux :
   - **Les droits selon le métier et le gang.** Une commande peut être réservée à un métier, à partir d'un grade, seulement en service, ou à un gang, en une ligne (`RRP_CommandeMetier`). Testé avec Jade, pizzaiolo : en service `/pizza_promo` lance « Promo lancée : -20 % ce soir ! » ; hors service, « Tu n'as pas le droit d'utiliser cette commande. »
   - **Les listes partagées.** Les objets de notre inventaire sont aussi ceux que voient les scripts QBCore (labels, poids, images). Avant, la liste était vide parce que tous les objets d'origine étaient désactivés dans notre base ; maintenant `/listes` compte 13 objets, 23 métiers, 7 gangs et 729 véhicules.
