@@ -1,11 +1,11 @@
 name: TikTok sur le site
 
-# Toutes les 3 heures, on regarde les dernières vidéos de @scrappy_dev.
+# Toutes les 30 minutes (GitHub en saute parfois), on regarde les dernières vidéos de @scrappy_dev.
 # S'il y en a une nouvelle, site/tiktok.json est mis à jour et le site l'affiche tout seul.
 # (Le dossier site/ est ignoré par l'annonce Discord : pas de message pour ça.)
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
