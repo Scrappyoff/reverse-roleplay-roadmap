@@ -1,6 +1,14 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Toutes les animations du jeu, les animaux bien posés, et les premiers blips des scripts.**
+  - **292 974 animations** dans 51 113 dictionnaires : la lecture des fichiers du jeu est terminée et tout est cherchable avec `animfind`. Exemple : `animfind yoga` en trouve 78, Jade s'assoit en tailleur.
+  - **Les animaux dans le visualiseur** : la caméra se règle sur la taille de la créature (le jeu donne 1,26 × 0,85 m pour un boxer), et les petits animaux sont posés au sol sans être figés. Le chien s'assoit tout seul au lieu de rester raide.
+  - 🔧 **Blips pour les scripts, comme FiveM** : `AddBlipForCoord`, le nom du blip, `SetBlipSprite` avec les styles de GTA VI, `RemoveBlip`. Le jeu les crée bien (testé avec `/oxblip`) ; reste à les voir sur la carte.
+  ![« 1/78 … yoga » : Jade assise en tailleur](site/captures/explorer-yoga.jpg)
+  *`animfind yoga` : une des 78 animations de yoga, trouvée dans la liste complète.*
+  ![Un boxer assis, filmé à sa hauteur](site/captures/explorer-chien.jpg)
+  *`spawnped` sur un chien : caméra à sa taille, il s'assoit tout seul.*
 - ✅ **Les explorateurs d'objets et d'animations, avec les vrais noms du jeu.** Les modèles n'étaient que des numéros ; on a retrouvé comment le jeu fabrique ces numéros à partir des noms, et donc nommé presque tout :
   - **174 961 objets nommés** (sur 278 175), dont 13 466 accessoires utilisables : chaises, tables, bières, nourriture, outils… `propfind chair` les garde, `propnext` / `propprev` les fait défiler, chacun posé au sol devant le personnage avec son nom (« 1/230 prop_am_chair_arm_01a »).
   - **Les animations avec leur nom**, lues dans les fichiers du jeu (des dizaines de milliers, la liste se termine) : `animfind kneel inspect` les cherche par mots, l'animation se joue tout de suite en boucle, `stopanim` l'arrête. Il y en a plus de 3 000 de danse, 4 000 pour fumer, 6 400 avec le téléphone.

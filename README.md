@@ -71,7 +71,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ `GetCurrentPedWeapon` / `GetSelectedPedWeapon` : l'arme en main, avec la vraie fonction de GTA VI.
 - ⏳ Créer et supprimer des personnages, véhicules et objets depuis Lua.
 - ⏳ Animations et tâches (`TaskPlayAnim`, entrer dans un véhicule…).
-- ⏳ Blips sur la carte, marqueurs et texte à l'écran.
+- 🔧 Blips sur la carte : `AddBlipForCoord`, le nom, le style, `RemoveBlip` (le jeu les crée, reste à les montrer sur la carte) ; marqueurs et texte à l'écran à faire.
 - ⏳ Fonctions qui renvoient plusieurs valeurs (pointeurs) et textes.
 - ⏳ Une page de doc par fonction, générée automatiquement.
 - ⏳ Un traceur de fonctions dans F8.
