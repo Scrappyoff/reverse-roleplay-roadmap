@@ -6,9 +6,9 @@ Refaite en entier le 16/12/2026 au soir, après une étude complète de FiveM : 
 
 On avance **dans l'ordre** : chaque étape s'appuie sur la précédente. La page est mise à jour à chaque avancée, et chaque mise à jour est annoncée sur le Discord.
 
-**Avancement global : 43 %**
+**Avancement global : 45 %**
 
-`████████░░░░░░░░░░░░` 43 %
+`█████████░░░░░░░░░░░` 45 %
 
 Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
@@ -187,23 +187,23 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Tables créées par chaque ressource.
 - ✅ Journal des requêtes lentes (plus de 150 ms, réglable).
 
-## 11. La bibliothèque des scripts, comme ox_lib (38 %)
+## 11. La bibliothèque des scripts, comme ox_lib (54 %)
 <!-- poids 6 -->
 - ✅ Callbacks entre jeu et serveur (`lib.callback`).
 - ✅ Notifications (affichées par nos notifications Reverse).
 - ✅ Barres de progression, en français.
-- 🔧 Menus : le contextuel marche (testé), celui au clavier pas encore essayé.
+- ✅ Menus : le contextuel (à la souris) et celui au clavier (flèches, Entrée, choix gauche / droite).
 - ✅ Fenêtres de saisie et d'alerte.
 - ✅ Texte d'aide à l'écran.
-- ⏳ Zones (boîte, sphère, polygone) et points.
+- ✅ Zones (boîte, sphère, polygone) et points : entrer, sortir, être tout près (essayé en jeu avec une sphère et un point ; boîtes et polygones vérifiés par les tests).
 - 🔧 Langues : ox_lib en français (`setr ox:locale "fr"`), le reste à vérifier.
-- ⏳ Commandes avec aide et droits, touches réglables.
+- 🔧 Commandes avec aide et paramètres (`lib.addCommand`, testé) ; touches réglables pas encore.
 - 🔧 Trouver le joueur, le véhicule ou l'objet le plus proche : les personnages oui, les autres joueurs pas encore visibles des scripts.
 - ⏳ Chargement des modèles et animations.
 - ⏳ Rayon depuis la caméra.
 - ⏳ Propriétés des véhicules (lire et appliquer).
 
-## 12. Le cœur du framework RP (87 %)
+## 12. Le cœur du framework RP (100 %)
 <!-- poids 8 -->
 - ✅ Argent liquide et banque par joueur.
 - ✅ Un métier simple.
@@ -215,11 +215,11 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Gangs.
 - ✅ Faim et soif : elles baissent avec le temps, on mange et on boit avec les objets de l'inventaire.
 - ✅ Stress.
-- ⏳ Listes partagées : objets, métiers, véhicules.
+- ✅ Listes partagées : objets (ceux de notre inventaire), métiers, gangs, véhicules.
 - ✅ Paie.
 - ✅ Sauvegarde régulière (toutes les 5 minutes) et au départ du joueur : il revient là où il était.
 - ✅ Événements « joueur chargé » et « joueur parti ».
-- ⏳ Droits selon le métier et le gang.
+- ✅ Droits selon le métier et le gang : une commande réservée à un métier, un grade, au service ou à un gang.
 
 ## 13. Le personnage et l'apparition (100 %)
 <!-- poids 6 -->
