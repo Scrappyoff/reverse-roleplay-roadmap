@@ -1,6 +1,9 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Le visualiseur de personnages a sa caméra, et le serveur passe en plein jour.** Quand on fait apparaître un personnage pour le regarder, il prend notre place et une caméra le filme de face (plus de cinématique automatique de GTA qui part dans tous les sens). Le serveur peut maintenant figer l'heure (midi) et garder le soleil pour tout le monde, réglé dans `server.cfg`. La revue de tous les personnages du jeu (2 715, animaux compris) tourne à la plage, une photo par personnage.
+
+  ![Les 16 premiers personnages du jeu, photographiés à la plage](site/captures/explorer-pedcycle-plage.jpg)
 - ✅ **Nouvel ordre de travail : d'abord tout connaître du jeu.** On se perdait en commençant des chantiers partout. Maintenant : l'inventaire complet du moteur, puis des outils pour tout voir, puis la base Reverse Roleplay reprise ressource par ressource, une à la fois. Premiers résultats, tirés des fichiers et de la mémoire du jeu :
   - **Les modèles** : 278 175 objets de la carte, 2 715 personnages, et le jeu confirme lui-même ce qui est quoi (2 713 personnages, 45 501 objets prêts tout de suite).
   - **318 véhicules avec leur vrai nom** (marque et modèle) : 226 voitures, 32 bateaux, 20 motos, 12 hélicoptères, 11 avions, 7 urgences, 7 vélos, 3 quads.
