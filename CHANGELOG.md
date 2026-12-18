@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Carte nettoyée : plus de Street Food ni d'arrêts de bus.** Ces points venaient de la liste de la carte du mode histoire, et le jeu les recréait toutes les 10 secondes. Ils sont maintenant envoyés hors de la carte dès qu'ils apparaissent : la carte reste libre pour les blips du serveur. Testé en jeu, ils ont disparu de la carte et de la légende.
 - ✅ **Les blips des scripts sur la carte, en couleur, et ton pseudo sur ta flèche.** Les scripts posent des points sur la carte comme sur FiveM (`AddBlipForCoord`, nom, `SetBlipColour`, `RemoveBlip`) ; le jeu les effaçait tout seul, maintenant ils restent. La flèche du joueur porte son pseudo au lieu de « Lucia ». On a aussi lu toute la table des blips du jeu : 1 101 types (magasins, arrêts de bus, garages, activités, braquages…), 256 icônes et leurs couleurs. Testé : `/oxblip blue` puis `/oxblip green`, les deux points apparaissent côte à côte avec leur nom.
   ![Un point bleu et un point vert à côté de la flèche du joueur](site/captures/blips-couleurs.jpg)
   *Deux blips posés par un script, en bleu et en vert, sur la carte de pause.*
