@@ -1,6 +1,17 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Les explorateurs d'objets et d'animations, avec les vrais noms du jeu.** Les modèles n'étaient que des numéros ; on a retrouvé comment le jeu fabrique ces numéros à partir des noms, et donc nommé presque tout :
+  - **174 961 objets nommés** (sur 278 175), dont 13 466 accessoires utilisables : chaises, tables, bières, nourriture, outils… `propfind chair` les garde, `propnext` / `propprev` les fait défiler, chacun posé au sol devant le personnage avec son nom (« 1/230 prop_am_chair_arm_01a »).
+  - **Les animations avec leur nom**, lues dans les fichiers du jeu (des dizaines de milliers, la liste se termine) : `animfind kneel inspect` les cherche par mots, l'animation se joue tout de suite en boucle, `stopanim` l'arrête. Il y en a plus de 3 000 de danse, 4 000 pour fumer, 6 400 avec le téléphone.
+  - **Les scénarios du jeu** (`scenario`) : bras croisés, canette en main, mains jointes, main sur la tête… les gestes que font les passants, l'objet apparaît tout seul. La base d'un futur menu d'emotes, sans rien télécharger.
+  - **Véhicules, personnages et animaux nommés** : `spawnveh buffalo6` fait apparaître la Buffalo ; 2 497 personnages et 330 animaux ont leur nom (chiens, cerfs, panthères, oiseaux, poissons…).
+  ![« 1/3 … kneel@inspect … » : le personnage accroupi inspecte le sol](site/captures/explorer-animfind.jpg)
+  *`animfind kneel inspect female base` : l'animation est trouvée par son nom et jouée aussitôt.*
+  ![« 1/230 prop_am_chair_arm_01a posé devant toi »](site/captures/explorer-propfind.jpg)
+  *`propfind chair` : le premier des 230 fauteuils et chaises du jeu, posé au sol.*
+  ![Les bras croisés, un scénario du jeu](site/captures/explorer-scenario.jpg)
+  *`scenario 6` : les bras croisés, un des gestes des passants.*
 - ✅ **Le visualiseur de personnages a sa caméra, et le serveur passe en plein jour.** Quand on fait apparaître un personnage pour le regarder, il prend notre place et une caméra le filme de face (plus de cinématique automatique de GTA qui part dans tous les sens). Le serveur peut maintenant figer l'heure (midi) et garder le soleil pour tout le monde, réglé dans `server.cfg`. La revue de tous les personnages du jeu (2 715, animaux compris) tourne à la plage, une photo par personnage.
 
   ![Les 16 premiers personnages du jeu, photographiés à la plage](site/captures/explorer-pedcycle-plage.jpg)

@@ -120,7 +120,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ On peut cliquer sur l'écran de chargement (touches, musique), et le jeu derrière ne reçoit rien pendant ce temps.
 - ⏳ Suivre chaque fichier chargé par le jeu (le « Loading game xx % » de FiveM).
 
-## 7. La console F8 et les outils de dev (56 %)
+## 7. La console F8 et les outils de dev (63 %)
 <!-- poids 3 -->
 - ✅ Console F8 comme FiveM (ImGui, couleurs, historique, Tab).
 - ✅ F8 lisible : les statistiques du moteur répétées toutes les 5 s (images, GPU, mémoire) n'y défilent plus, seuls les messages utiles restent ; la molette et Page précédente remontent l'historique.
@@ -137,7 +137,10 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Infos du véhicule à l'écran (vitesse, rapport, régime, état).
 - ⏳ L'inspecteur : tout sur ce qu'on vise (modèle, état, propriétaire).
 - ⏳ Créateur de zones et outil pour placer des objets.
-- 🔧 Navigateurs de personnages, véhicules et objets (« RRP Explorer ») : `spawnveh`, `spawnped`, `pedmodel`, et les listes complètes `classify`, `dumpvehicles`, `dumpitems` (318 véhicules et 27 114 objets nommés). Reste : chercher, tourner, les animations.
+- ✅ Faire apparaître par le **nom** : `spawnveh buffalo6`, `spawnped`, `pedmodel`, `spawnprop prop_am_bbq_02a` (véhicules, personnages, animaux et objets nommés comme dans les fichiers du jeu).
+- ✅ Explorateur d'objets : `propfind chair` puis `propnext` / `propprev`, l'objet posé au sol devant soi avec son nom (13 466 accessoires), `delprop` pour tout retirer.
+- ✅ Explorateur d'animations : `animfind kneel inspect` puis `animnext` / `animprev`, joué en boucle sur le personnage, `stopanim` ; les « scénarios » du jeu avec `scenario` (bras croisés, canette en main, mains jointes…).
+- 🔧 Navigateurs de personnages, véhicules et objets (« RRP Explorer ») : listes complètes `classify`, `dumpvehicles`, `dumpitems`. Reste : tourner l'objet montré, une vraie fenêtre de recherche.
 
 ## 8. Les pages web en jeu (NUI) (63 %)
 <!-- poids 8 -->
