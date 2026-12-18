@@ -173,6 +173,8 @@
   }
 
   function decouper(texte) {
+    // Les nouveautés peuvent commencer par un statut (✅ 🔧 ⏳ ❌) : il ne sert à rien sur le site.
+    texte = texte.replace(/^(?:\u2705|\uD83D\uDD27|\u23F3|\u274C)\uFE0F?\s*/, "");
     var point = { titre: "", texte: texte, etiquette: "", teste: /test[ée]s? en jeu|test[ée] avec/i.test(texte) };
     var b = texte.match(/^\*\*(.+?)\*\*\s*[:：]?\s*(.*)$/);
     if (b) { point.titre = b[1]; point.texte = b[2].charAt(0).toUpperCase() + b[2].slice(1); return point; }
@@ -397,14 +399,17 @@
     var d0 = jours[0].titre.match(/^(\d{1,2})\/(\d{1,2})/);
     if (d0) document.getElementById("t-date").textContent = "/ " + (+d0[1]) + " " + MOIS_COURT[+d0[2] - 1];
 
+    var derniere = cleDate(jours[0].titre);
     jours.forEach(function (j, i) {
       var jour = el("section", "jour");
+      jour.id = "jour-" + i;
       jour.dataset.revele = "";
       if (i >= JOURS_VISIBLES) jour.hidden = true;
       var d = j.titre.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(?:\((.*)\))?/);
       jour.appendChild(el("h3", "titre", d
         ? (+d[1]) + " " + MOIS[+d[2] - 1] + (d[4] ? " <small>" + echapper(d[4]) + "</small>" : "")
         : echapper(j.titre)));
+      if (derniere && cleDate(j.titre) === derniere) jour.querySelector("h3").insertAdjacentHTML("beforeend", ' <span class="neuf">Nouveau</span>');
 
       var phares = j.points.filter(function (p) { return p.titre || p.images.length; });
       var breves = j.points.filter(function (p) { return !p.titre && !p.images.length; });
@@ -424,6 +429,8 @@
       box.appendChild(jour);
     });
 
+    afficherReperes(jours, derniere);
+
     var plus = document.getElementById("voir-plus");
     if (jours.length > JOURS_VISIBLES) {
       plus.hidden = false;
@@ -433,6 +440,44 @@
         plus.hidden = true;
       });
     }
+  }
+
+  // Une puce par jour en haut des nouveautés : on saute directement au jour voulu.
+  function afficherReperes(jours, derniere) {
+    var nav = document.getElementById("reperes");
+    var vus = {};
+    jours.forEach(function (j, i) {
+      var c = cleDate(j.titre);
+      if (!c) return;
+      if (!vus[c]) {
+        vus[c] = { i: i, n: 0 };
+        var a = el("a", "puce" + (c === derniere ? " actif" : ""));
+        a.href = "#jour-" + i;
+        a.dataset.cle = c;
+        nav.appendChild(a);
+      }
+      vus[c].n += j.points.length;
+    });
+    nav.querySelectorAll("a").forEach(function (a) {
+      var c = +a.dataset.cle;
+      a.innerHTML = echapper((c % 100) + " " + MOIS_COURT[Math.floor(c / 100) % 100 - 1]) + " <span>" + vus[c].n + "</span>";
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var cible = document.getElementById("jour-" + vus[c].i);
+        // Les jours plus anciens sont repliés : on les déplie jusqu'à celui-là.
+        document.querySelectorAll("#journal .jour").forEach(function (x, k) { if (k <= vus[c].i) x.hidden = false; });
+        if (!document.querySelector("#journal .jour[hidden]")) document.getElementById("voir-plus").hidden = true;
+        cible.querySelectorAll("[data-revele]").forEach(function (x) { x.classList.add("vu"); });
+        cible.classList.add("vu");
+        nav.querySelectorAll("a").forEach(function (x) { x.classList.toggle("actif", x === a); });
+        cible.scrollIntoView({ behavior: ANIM ? "smooth" : "auto", block: "start" });
+      });
+    });
+    nav.hidden = Object.keys(vus).length < 2;
+    // Dans le menu : le nombre de nouveautés du dernier jour.
+    var n = derniere && vus[derniere] ? vus[derniere].n : 0;
+    var lien = document.querySelector('.liens a[href="#nouveautes"]');
+    if (lien && n) lien.insertAdjacentHTML("beforeend", ' <span class="pastille" title="Nouveautés du dernier jour">' + n + "</span>");
   }
 
   function article(p, jour) {
@@ -445,7 +490,7 @@
       var z = el("button", "zoom");
       z.type = "button";
       z.setAttribute("aria-label", "Voir la capture en grand : " + titre);
-      z.addEventListener("click", function () { ouvrir(p.images[0].src, p.images[0].alt || titre); });
+      z.addEventListener("click", function () { ouvrirImage(p.images[0].src, p.images[0].alt || titre); });
       a.appendChild(z);
       a.appendChild(vue);
     } else {
@@ -474,55 +519,223 @@
     return a;
   }
 
-  /* ---------- Galerie ---------- */
+  /* ---------- Bibliothèque d'images ----------
+     Toutes les captures : celles des nouveautés (CHANGELOG) et celles de captures/captures.json.
+     Rangées par jour, la plus récente d'abord, avec des filtres par thème. */
+
+  var THEMES = [
+    { cle: "perso", nom: "Personnages", re: /personnage|cr[ée]ateur|apparence|cheveux|v[êe]tement|visage|parents|\bped|spawnped/i },
+    { cle: "survie", nom: "Survie", re: /faim|soif|stress|manger|boire|nage|nager|mort|r[ée]anim|revive|a-terre/i },
+    { cle: "metiers", nom: "Métiers & gangs", re: /m[ée]tier|gang|pizz|paie|salaire|droit/i },
+    { cle: "objets", nom: "Inventaire", re: /inventaire|objet/i },
+    { cle: "ecrans", nom: "HUD & écrans", re: /hud|notif|chargement|[ée]cran|nui|f8|touches|fen[êe]tre|chat|launcher/i },
+    { cle: "outils", nom: "Outils", re: /admin|menu|resource|ox_?lib|zone|saisie|explor|spawn|voiture|position|lieu/i }
+  ];
+  var AUTRE = { cle: "monde", nom: "Le monde" };
+  var PAR_PAGE = 12;
+
+  function themeDe(texte) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].re.test(texte)) return THEMES[i];
+    return AUTRE;
+  }
+
+  function cleDate(titre) {
+    var d = (titre || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    return d ? +d[3] * 10000 + +d[2] * 100 + +d[1] : 0;
+  }
+
+  function texteDate(cle) {
+    return cle ? (cle % 100) + " " + MOIS[Math.floor(cle / 100) % 100 - 1] : "En jeu";
+  }
+
+  var biblio = { toutes: [], filtre: "tout", montrees: PAR_PAGE, recente: 0 };
 
   function afficherGalerie(jours, extra) {
-    var box = document.getElementById("galerie");
-    var images = [];
-    // Les captures en jeu listées dans site/captures/captures.json (pas besoin du CHANGELOG).
-    ((extra && extra.captures) || []).forEach(function (c) {
-      if (/^captures\/[\w.-]+\.(jpe?g|png|webp)$/i.test(c.src)) images.push({ src: c.src, titre: c.titre || "", jour: c.legende || "En jeu", cadrage: /^(left|right|center|top|bottom)( (left|right|center|top|bottom))?$/.test(c.cadrage || "") ? c.cadrage : "" });
-    });
+    var vues = {};
+    var liste = [];
+    function ajouter(x) {
+      if (vues[x.src]) return;
+      vues[x.src] = true;
+      x.rang = liste.length;
+      x.theme = themeDe([x.titre, x.sujet, x.src].join(" "));
+      liste.push(x);
+    }
     jours.forEach(function (j) {
       j.points.forEach(function (p) {
-        p.images.forEach(function (img) { images.push({ src: img.src, titre: img.alt || p.titre || court(p.texte), jour: dateLongue(j.titre) }); });
+        p.images.forEach(function (img) {
+          ajouter({ src: img.src, titre: img.alt || p.titre || court(p.texte), sujet: p.titre || court(p.texte), date: cleDate(j.titre), cadrage: "" });
+        });
       });
     });
-    if (!images.length) {
-      // Pas encore de vraies captures : on cache la section et son lien dans le menu.
+    ((extra && extra.captures) || []).forEach(function (c) {
+      if (!/^captures\/[\w.-]+\.(jpe?g|png|webp)$/i.test(c.src)) return;
+      ajouter({ src: c.src, titre: c.titre || "", sujet: c.legende || "", date: cleDate(c.date),
+        cadrage: /^(left|right|center|top|bottom)( (left|right|center|top|bottom))?$/.test(c.cadrage || "") ? c.cadrage : "" });
+    });
+    // La plus récente d'abord ; à date égale, l'ordre du journal.
+    liste.sort(function (a, b) { return b.date - a.date || a.rang - b.rang; });
+
+    if (!liste.length) {
       document.getElementById("captures").hidden = true;
       var lien = document.querySelector('.liens a[href="#captures"]');
       if (lien) lien.hidden = true;
       return;
     }
-    images.forEach(function (x) {
-      var f = el("figure", "cadre-img");
-      f.dataset.revele = "";
-      var v = el("div", "vue photo");
-      v.style.backgroundImage = 'url("' + x.src + '")';
-      if (x.cadrage) v.style.backgroundPosition = x.cadrage;
-      var z = el("button", "zoom");
-      z.type = "button";
-      z.setAttribute("aria-label", "Voir en grand : " + x.titre);
-      z.addEventListener("click", function () { ouvrir(x.src, x.titre); });
-      f.appendChild(v);
-      f.appendChild(z);
-      f.appendChild(el("figcaption", "", "<small>" + echapper(x.jour) + "</small><b>" + enLigne(x.titre) + "</b>"));
-      box.appendChild(f);
+    biblio.toutes = liste;
+    biblio.recente = liste[0].date;
+    document.getElementById("biblio-compte").textContent = pluriel(liste.length, "capture", "captures");
+    afficherFiltresBiblio();
+    afficherBiblio(false);
+  }
+
+  function afficherFiltresBiblio() {
+    var box = document.getElementById("biblio-filtres");
+    box.innerHTML = "";
+    var n = {};
+    biblio.toutes.forEach(function (x) { n[x.theme.cle] = (n[x.theme.cle] || 0) + 1; });
+    var choix = [{ cle: "tout", nom: "Tout", n: biblio.toutes.length }];
+    THEMES.concat([AUTRE]).forEach(function (t) { if (n[t.cle]) choix.push({ cle: t.cle, nom: t.nom, n: n[t.cle] }); });
+    choix.forEach(function (c) {
+      var b = el("button", "puce" + (c.cle === biblio.filtre ? " actif" : ""), echapper(c.nom) + " <span>" + c.n + "</span>");
+      b.type = "button";
+      b.setAttribute("aria-pressed", c.cle === biblio.filtre);
+      b.addEventListener("click", function () {
+        if (biblio.filtre === c.cle) return;
+        biblio.filtre = c.cle;
+        biblio.montrees = PAR_PAGE;
+        box.querySelectorAll(".puce").forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle("actif", on);
+          x.setAttribute("aria-pressed", on);
+        });
+        afficherBiblio(true);
+      });
+      box.appendChild(b);
     });
+  }
+
+  function imagesFiltrees() {
+    return biblio.filtre === "tout" ? biblio.toutes
+      : biblio.toutes.filter(function (x) { return x.theme.cle === biblio.filtre; });
+  }
+
+  function afficherBiblio(animer) {
+    var box = document.getElementById("galerie");
+    var liste = imagesFiltrees();
+    var montrees = liste.slice(0, biblio.montrees);
+    box.innerHTML = "";
+    var groupe = null, grille = null, rang = 0;
+    montrees.forEach(function (x, i) {
+      if (!groupe || groupe.date !== x.date) {
+        var nb = liste.filter(function (y) { return y.date === x.date; }).length;
+        groupe = el("section", "biblio-jour");
+        groupe.date = x.date;
+        groupe.appendChild(el("h3", "titre",
+          echapper(texteDate(x.date)) + " <small>" + pluriel(nb, "capture", "captures") + "</small>" +
+          (x.date && x.date === biblio.recente ? ' <span class="neuf">Nouveau</span>' : "")));
+        grille = el("div", "biblio-grille");
+        groupe.appendChild(grille);
+        box.appendChild(groupe);
+      }
+      grille.appendChild(vignette(x, i, liste, animer ? rang++ : -1));
+    });
+
+    var plus = document.getElementById("biblio-plus");
+    var reste = liste.length - montrees.length;
+    plus.hidden = reste <= 0;
+    if (reste > 0) plus.textContent = "Voir " + Math.min(reste, PAR_PAGE) + " captures de plus (" + reste + " restantes)";
+  }
+
+  document.getElementById("biblio-plus").addEventListener("click", function () {
+    var avant = biblio.montrees;
+    biblio.montrees += PAR_PAGE;
+    afficherBiblio(false);
+    // Seules les nouvelles vignettes arrivent en douceur.
+    var toutes = document.querySelectorAll("#galerie .vignette");
+    for (var i = avant; i < toutes.length; i++) {
+      toutes[i].style.setProperty("--i", i - avant);
+      toutes[i].classList.add("entre");
+    }
+  });
+
+  function vignette(x, i, liste, rang) {
+    var f = el("figure", "vignette");
+    if (rang >= 0) { f.style.setProperty("--i", Math.min(rang, 11)); f.classList.add("entre"); }
+    else f.dataset.revele = "";
+    var b = el("button", "vignette-image");
+    b.type = "button";
+    b.setAttribute("aria-label", "Voir en grand : " + texteBrut(x.titre));
+    var img = el("img");
+    img.src = x.src;
+    img.alt = "";
+    img.loading = i < 4 ? "eager" : "lazy";
+    img.decoding = "async";
+    if (x.cadrage) img.style.objectPosition = x.cadrage;
+    img.addEventListener("load", function () { f.classList.add("chargee"); });
+    if (img.complete) f.classList.add("chargee");
+    b.appendChild(img);
+    b.appendChild(el("span", "theme", echapper(x.theme.nom)));
+    b.addEventListener("click", function () { ouvrir(liste, i); });
+    f.appendChild(b);
+    f.appendChild(el("figcaption", "", enLigne(x.titre)));
+    return f;
+  }
+
+  // Les images des cartes de nouveautés s'ouvrent dans la même visionneuse.
+  function ouvrirImage(src, titre) {
+    var i = biblio.toutes.findIndex(function (x) { return x.src === src; });
+    if (i >= 0) ouvrir(biblio.toutes, i);
+    else ouvrir([{ src: src, titre: titre, date: 0, theme: AUTRE }], 0);
   }
 
   /* ---------- Visionneuse ---------- */
 
   var dlg = document.getElementById("visionneuse");
-  function ouvrir(src, texte) {
-    document.getElementById("visionneuse-img").src = src;
-    document.getElementById("visionneuse-img").alt = texte;
-    document.getElementById("visionneuse-texte").textContent = texte;
-    if (dlg.showModal) dlg.showModal(); else window.open(src, "_blank");
+  var vis = { liste: [], i: 0 };
+
+  function ouvrir(liste, i) {
+    vis.liste = liste;
+    montrerImage(i, 0);
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); }
+    else window.open(liste[i].src, "_blank");
   }
+
+  function montrerImage(i, sens) {
+    var n = vis.liste.length;
+    vis.i = (i + n) % n;
+    var x = vis.liste[vis.i];
+    var img = document.getElementById("visionneuse-img");
+    img.classList.remove("glisse-g", "glisse-d");
+    void img.offsetWidth;
+    if (sens) img.classList.add(sens > 0 ? "glisse-d" : "glisse-g");
+    img.src = x.src;
+    img.alt = texteBrut(x.titre);
+    document.getElementById("visionneuse-texte").innerHTML = enLigne(x.titre);
+    document.getElementById("visionneuse-info").textContent =
+      [x.date ? texteDate(x.date) : "", x.theme ? x.theme.nom : "", n > 1 ? (vis.i + 1) + " / " + n : ""].filter(Boolean).join(" · ");
+    dlg.classList.toggle("seule", n < 2);
+    // On prépare l'image suivante pour qu'elle s'affiche tout de suite.
+    if (n > 1) (new Image()).src = vis.liste[(vis.i + 1) % n].src;
+  }
+
   document.getElementById("fermer").addEventListener("click", function () { dlg.close(); });
+  document.getElementById("vis-prec").addEventListener("click", function () { montrerImage(vis.i - 1, -1); });
+  document.getElementById("vis-suiv").addEventListener("click", function () { montrerImage(vis.i + 1, 1); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("keydown", function (e) {
+    if (vis.liste.length < 2) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); montrerImage(vis.i - 1, -1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); montrerImage(vis.i + 1, 1); }
+  });
+  // Au doigt : on glisse vers la gauche ou la droite.
+  var depart = null;
+  dlg.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") depart = { x: e.clientX, y: e.clientY }; });
+  dlg.addEventListener("pointerup", function (e) {
+    if (!depart || vis.liste.length < 2) { depart = null; return; }
+    var dx = e.clientX - depart.x, dy = e.clientY - depart.y;
+    depart = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) montrerImage(vis.i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  });
 
   /* ---------- Mouvement ---------- */
 

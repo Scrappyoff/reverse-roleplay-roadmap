@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="images/logo-rv.png">
   <!-- Changer le numéro après ?v= à chaque modification du style ou du code : les navigateurs rechargent alors les fichiers. -->
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <script>
     // Les animations seulement si le visiteur ne demande pas de les réduire.
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
@@ -95,9 +95,11 @@
       <div class="cadre">
         <header class="tete" data-revele>
           <h2 class="titre" id="t-captures">En images</h2>
-          <p>Ce qu'on a codé nous-mêmes, filmé en jeu.</p>
+          <p>Ce qu'on a codé nous-mêmes, filmé en jeu. <span id="biblio-compte"></span>, les plus récentes en premier.</p>
         </header>
+        <div class="biblio-filtres" id="biblio-filtres" role="group" aria-label="Trier les captures par thème"></div>
         <div class="galerie" id="galerie"></div>
+        <div class="plus"><button type="button" class="bouton" id="biblio-plus" hidden></button></div>
       </div>
     </section>
     <section class="papier grain" id="etat" aria-label="Où on en est">
@@ -185,6 +187,7 @@
           <h2 class="titre" id="t-nouveautes">Nouveautés <span id="t-date"></span></h2>
           <p><span class="tampon">Testé en jeu</span> veut dire vérifié en vrai, dans le jeu.</p>
         </header>
+        <nav class="reperes" id="reperes" aria-label="Aller à un jour" hidden></nav>
         <div id="journal"><p class="attente">Chargement…</p></div>
         <div class="plus"><button type="button" class="bouton" id="voir-plus" hidden></button></div>
       </div>
@@ -287,10 +290,17 @@
 
   <dialog class="visionneuse" id="visionneuse" aria-label="Image en grand">
     <button type="button" class="fermer" id="fermer" aria-label="Fermer">×</button>
-    <img id="visionneuse-img" alt="">
-    <p id="visionneuse-texte"></p>
+    <div class="vis-cadre">
+      <img id="visionneuse-img" alt="">
+      <button type="button" class="vis-fleche vis-prec" id="vis-prec" aria-label="Image précédente">‹</button>
+      <button type="button" class="vis-fleche vis-suiv" id="vis-suiv" aria-label="Image suivante">›</button>
+    </div>
+    <div class="vis-legende">
+      <small id="visionneuse-info"></small>
+      <p id="visionneuse-texte"></p>
+    </div>
   </dialog>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

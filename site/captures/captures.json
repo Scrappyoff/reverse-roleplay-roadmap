@@ -1,10 +1,10 @@
 {
   "captures": [
-    { "src": "captures/menu-admin.jpg", "titre": "Le menu admin F4 : joueurs, téléport, véhicules, armes…", "legende": "Menu admin", "cadrage": "left" },
-    { "src": "captures/launcher.jpg", "titre": "Notre launcher : un clic et t'es en jeu", "legende": "Launcher" },
-    { "src": "captures/resource-monitor.jpg", "titre": "Le Resource Monitor : le CPU de chaque ressource", "legende": "Console F8", "cadrage": "left top" },
-    { "src": "captures/spawn-voitures.jpg", "titre": "Faire apparaître une voiture depuis le menu", "legende": "Menu admin", "cadrage": "left" },
-    { "src": "captures/chat-rp.jpg", "titre": "Le chat RP, avec /me : « Scrappy sort son téléphone »", "legende": "Chat RP" },
-    { "src": "captures/a-terre.jpg", "titre": "La mort et la réanimation, comme sur FiveM", "legende": "Mort / revive" }
+    { "src": "captures/menu-admin.jpg", "titre": "Le menu admin F4 : joueurs, téléport, véhicules, armes…", "legende": "Menu admin", "date": "17/12/2026", "cadrage": "left" },
+    { "src": "captures/launcher.jpg", "titre": "Notre launcher : un clic et t'es en jeu", "legende": "Launcher", "date": "17/12/2026" },
+    { "src": "captures/resource-monitor.jpg", "titre": "Le Resource Monitor : le CPU de chaque ressource", "legende": "Console F8", "date": "17/12/2026", "cadrage": "left top" },
+    { "src": "captures/spawn-voitures.jpg", "titre": "Faire apparaître une voiture depuis le menu", "legende": "Menu admin", "date": "17/12/2026", "cadrage": "left" },
+    { "src": "captures/chat-rp.jpg", "titre": "Le chat RP, avec /me : « Scrappy sort son téléphone »", "legende": "Chat RP", "date": "17/12/2026" },
+    { "src": "captures/a-terre.jpg", "titre": "La mort et la réanimation, comme sur FiveM", "legende": "Mort / revive", "date": "17/12/2026" }
   ]
 }
