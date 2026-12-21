@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **La légende de la carte parle de toi, plus de l'histoire.** Les textes du jeu sont remplacés à la source : « Explorer la Leonida » a disparu de la liste et de sa bulle, et la catégorie « Personnel » affiche ton pseudo au lieu de « Lucia ». Street Food est parti. 🔧 Les arrêts de bus sont revenus dans « Véhicules », et une ligne vide reste dans « Histoire » ; ⏳ ensuite : les onglets INFOS / PROGRESSION et le « $0 ».
 - ✅ **Un vrai écran de chargement, plus simple et plus rapide.**
   - La préparation graphique est lue directement dans le moteur : « 54 851 / 111 984 pipelines · reste moins d'une minute », puis les ressources du serveur une par une. Plus de barre qui fait semblant.
   - Un design minimaliste : un petit bloc en bas (étape, barre fine, pourcentage, 5 points) sur les images du serveur en plein écran et en pleine qualité. Le logo violet, les astuces et le bouton des touches sont partis.
