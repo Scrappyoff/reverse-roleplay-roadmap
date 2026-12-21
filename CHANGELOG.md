@@ -5,7 +5,7 @@
 - ✅ **Un vrai écran de chargement, plus simple et plus rapide.**
   - La préparation graphique est lue directement dans le moteur : « 54 851 / 111 984 pipelines · reste moins d'une minute », puis les ressources du serveur une par une. Plus de barre qui fait semblant.
   - Un design minimaliste : un petit bloc en bas (étape, barre fine, pourcentage, 5 points) sur les images du serveur en plein écran et en pleine qualité. Le logo violet, les astuces et le bouton des touches sont partis.
-  - L'écran « Sélecteur de profil » restait bloqué sous l'écran de chargement : les appuis du mod (Maj, et X de la manette) passent maintenant : vérifié sans toucher au clavier, chargement complet en 65 s.
+  - L'écran « Sélecteur de profil » restait bloqué sous l'écran de chargement : les appuis du mod (Maj, et X de la manette) passent maintenant : vérifié sans toucher au clavier, chargement complet en 65 s. Ça passe aussi quand le jeu n'est pas la fenêtre au premier plan (avant, il restait bloqué dès que tu faisais autre chose sur le PC) : le moteur ne lit les touches que si sa fenêtre est devant, le mod lui répond « oui, je suis devant » pendant les 2 secondes de l'appui seulement. Vérifié : jeu derrière le launcher, profil passé, dans le monde en 56 s.
 - ✅ **Le serveur RP sur le Vodka officiel 0.8.1**, le même que le solo (avant, une vieille copie basée sur 0.7.6). Les compteurs de pipelines y sont retrouvés par leur code. Lancement complet testé : 100 s au lieu de 216 s.
 - ✅ **Le launcher s'appelle « Reverse ».** Le mode « Serveur RP » garde son nom.
 - ⏳ **Ajouté à la roadmap** : un pure mode comme FiveM contre les mods et les tricheurs, et un bouton « Télécharger » dans la page Système du launcher pour chaque composant manquant ou pas à jour.

@@ -128,7 +128,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ On peut cliquer sur l'écran de chargement (touches, musique), et le jeu derrière ne reçoit rien pendant ce temps.
 - ✅ La vraie préparation graphique sur l'écran de chargement : le nombre de pipelines faits et restants, lu directement dans le moteur (aussi dans le Vodka officiel 0.8.1, retrouvé par son code), avec le temps restant ; les ressources du serveur une par une.
 - ✅ Un écran de chargement minimaliste : un petit bloc en bas (étape, barre fine, pourcentage, 5 points) et les images du serveur en plein écran, en pleine qualité.
-- ✅ L'écran « Sélecteur de profil » passé tout seul même sous l'écran de chargement (Maj et X de la manette), sans toucher au clavier : vérifié sur le Vodka officiel 0.8.1.
+- ✅ L'écran « Sélecteur de profil » passé tout seul même sous l'écran de chargement (Maj et X de la manette), sans toucher au clavier, et même quand une autre fenêtre est devant le jeu : vérifié sur le Vodka officiel 0.8.1.
 - ⏳ Suivre chaque fichier chargé par le jeu (le « Loading game xx % » de FiveM).
 
 ## 7. La console F8 et les outils de dev (63 %)
