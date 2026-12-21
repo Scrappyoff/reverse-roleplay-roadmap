@@ -1,6 +1,7 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Un éditeur en direct pour changer le jeu sans le redémarrer.** Le mod relit un fichier de règles chaque seconde (cacher ou remplacer un texte) et répond à des commandes : chercher des octets, lire, écrire, relever ce que l'écran demande. Fini la recompilation et le redémarrage à chaque essai. Local, réservé au développement. Premier résultat en jeu : les noms des onglets INFOS / PROGRESSION de la carte ont disparu en direct ; ils restent encore accessibles avec Tab / Q, ce sera la suite.
 - ✅ **La légende de la carte parle de toi, plus de l'histoire.** Les textes du jeu sont remplacés à la source : « Explorer la Leonida » a disparu de la liste et de sa bulle, et la catégorie « Personnel » affiche ton pseudo au lieu de « Lucia ». Street Food est parti. 🔧 Les arrêts de bus sont revenus dans « Véhicules », et une ligne vide reste dans « Histoire » ; ⏳ ensuite : les onglets INFOS / PROGRESSION et le « $0 ».
 - ✅ **Un vrai écran de chargement, plus simple et plus rapide.**
   - La préparation graphique est lue directement dans le moteur : « 54 851 / 111 984 pipelines · reste moins d'une minute », puis les ressources du serveur une par une. Plus de barre qui fait semblant.

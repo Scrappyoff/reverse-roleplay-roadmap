@@ -77,7 +77,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Blips sur la carte : `AddBlipForCoord`, le nom, les couleurs (`SetBlipColour`), le style, `RemoveBlip`.
 - 🔧 Carte vidée des points du mode histoire : Street Food parti ; les arrêts de bus sont revenus dans « Véhicules ».
 - ✅ Légende de la carte : « Explorer la Leonida » retiré de la liste et de sa bulle, ton pseudo à la place de « Lucia » dans « Personnel ». Les textes du jeu sont remplacés à la source.
-- ⏳ Légende de la carte : cacher la catégorie « Histoire » (ligne vide qui reste) et les onglets INFOS / PROGRESSION, retirer le « $0 » de l'argent de l'histoire.
+- 🔧 Légende de la carte : les noms des onglets INFOS / PROGRESSION sont cachés, mais on y accède encore avec Tab / Q (à désactiver pour de bon). Reste aussi la catégorie « Histoire » (ligne vide) et le « $0 » de l'argent de l'histoire (un nombre mis en forme, pas un texte).
 - ⏳ Catégories de la légende pour nos blips, toutes les icônes nommées, marqueurs et texte à l'écran.
 - ⏳ Fonctions qui renvoient plusieurs valeurs (pointeurs) et textes.
 - ⏳ Une page de doc par fonction, générée automatiquement.
@@ -131,7 +131,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ L'écran « Sélecteur de profil » passé tout seul même sous l'écran de chargement (Maj et X de la manette), sans toucher au clavier, et même quand une autre fenêtre est devant le jeu : vérifié sur le Vodka officiel 0.8.1.
 - ⏳ Suivre chaque fichier chargé par le jeu (le « Loading game xx % » de FiveM).
 
-## 7. La console F8 et les outils de dev (63 %)
+## 7. La console F8 et les outils de dev (65 %)
 <!-- poids 3 -->
 - ✅ Console F8 comme FiveM (ImGui, couleurs, historique, Tab).
 - ✅ F8 lisible : les statistiques du moteur répétées toutes les 5 s (images, GPU, mémoire) n'y défilent plus, seuls les messages utiles restent ; la molette et Page précédente remontent l'historique.
@@ -152,6 +152,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Explorateur d'objets : `propfind chair` puis `propnext` / `propprev`, l'objet posé au sol devant soi avec son nom (13 466 accessoires), `delprop` pour tout retirer.
 - ✅ Explorateur d'animations : `animfind kneel inspect` puis `animnext` / `animprev`, joué en boucle sur le personnage, `stopanim` ; les « scénarios » du jeu avec `scenario` (bras croisés, canette en main, mains jointes…).
 - 🔧 Navigateurs de personnages, véhicules et objets (« RRP Explorer ») : listes complètes `classify`, `dumpvehicles`, `dumpitems`. Reste : tourner l'objet montré, une vraie fenêtre de recherche.
+- ✅ **Éditeur en direct** (local, développement seulement) : on change les textes et les règles du jeu pendant qu'il tourne, sans redémarrer. Un fichier de règles rechargé toutes les secondes (cacher ou remplacer un texte) et des commandes pour chercher, lire et écrire des octets en mémoire ou relever ce que l'écran demande. Testé en jeu : les noms des onglets INFOS / PROGRESSION ont disparu en direct.
 
 ## 8. Les pages web en jeu (NUI) (63 %)
 <!-- poids 8 -->
