@@ -18,6 +18,9 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 <!-- poids 4 -->
 - ✅ Le launcher règle le jeu tout seul (image nette, chargement rapide).
 - ✅ JOUER prépare les shaders puis lance le jeu.
+- ✅ Le serveur RP tourne sur le Vodka officiel 0.8.1, le même que le solo (avant : notre vieille copie basée sur 0.7.6). Chargement complet en 100 s au lieu de 216 s.
+- ✅ Le launcher s'appelle juste « Reverse » (le mode « Serveur RP » garde son nom).
+- ⏳ Dans la page Système du launcher, un bouton « Télécharger » sur chaque composant manquant ou pas à jour (Vodka, DLSS, FSR, Streamline, DLSS 5…) et sur la mise à jour du launcher : un clic, et il se télécharge et s'installe tout seul, avec sa barre de progression.
 - ✅ Les scripts de l'histoire sont refusés au lancement (missions, contacts, boutiques, activités, événements de rue).
 - ✅ L'argent de l'histoire est retiré : 0 $ au départ.
 - ✅ Plus de sauvegarde automatique en RP.
@@ -91,7 +94,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ File d'attente avec priorités.
 - ⏳ Journal des connexions (adresse masquée).
 
-## 5. Sécurité et identité (21 %)
+## 5. Sécurité et identité (20 %)
 <!-- poids 5 -->
 - ✅ Une licence par PC.
 - ✅ Les droits comme FiveM (`add_ace`, `add_principal`, `command.<nom>`).
@@ -103,12 +106,13 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Liste blanche des événements qu'un joueur peut envoyer.
 - ⏳ Vérifications côté serveur (distances, montants).
 - ⏳ Vérification que le jeu du joueur n'est pas modifié.
+- ⏳ **Pure mode comme FiveM** (`sv_pureLevel`, réglé par le serveur) : en ligne, seuls notre mod et les ressources envoyées par le serveur sont chargés. Les fichiers du jeu, les mods, les chargeurs (ASI, DLL à côté du jeu) et les ressources du joueur sont vérifiés (empreinte signée), sinon pas de connexion. Contre les moddeurs et les tricheurs.
 - ⏳ Le serveur décide de tout ce qui touche le jeu des autres (densité de la foule et du trafic…) : le launcher ou le PC du joueur ne peut pas le changer.
 - 🔧 Les codes de triche du jeu coupés en ligne (`set rrp_cheats false`, par défaut). Fait et chargé en jeu ; reste à essayer un vrai code pour le prouver.
 - ⏳ Les touches de l'émulateur coupées en ligne (seuls le serveur et ses ressources décident des touches).
 - 🔧 Les réglages de développement du mod ignorés en ligne : seul le launcher peut en poser, sauf si le serveur autorise les tests (`setr rrp_tests true`). Fait ; reste à essayer un faux réglage pour le prouver.
 
-## 6. La connexion et le chargement, comme FiveM (73 %)
+## 6. La connexion et le chargement, comme FiveM (71 %)
 <!-- poids 4 -->
 - ✅ Chaque étape du chargement affichée dans F8.
 - ✅ Les messages du serveur pendant la connexion (attente, refus).
@@ -120,6 +124,9 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Le joueur caché par l'écran jusqu'à son point d'apparition, puis un fondu.
 - ✅ Une barre de progression qui suit les vraies étapes du lancement (démarrage, connexion, ville, personnage, arrivée), avec les mêmes messages que FiveM et des durées apprises d'un lancement à l'autre.
 - ✅ On peut cliquer sur l'écran de chargement (touches, musique), et le jeu derrière ne reçoit rien pendant ce temps.
+- ✅ La vraie préparation graphique sur l'écran de chargement : le nombre de pipelines faits et restants, lu directement dans le moteur (aussi dans le Vodka officiel 0.8.1, retrouvé par son code), avec le temps restant ; les ressources du serveur une par une.
+- ✅ Un écran de chargement minimaliste : un petit bloc en bas (étape, barre fine, pourcentage, 5 points) et les images du serveur en plein écran, en pleine qualité.
+- 🔧 L'écran « Sélecteur de profil » passé tout seul même sous l'écran de chargement (Maj et X de la manette) : il restait bloqué dessous ; à vérifier au prochain lancement.
 - ⏳ Suivre chaque fichier chargé par le jeu (le « Loading game xx % » de FiveM).
 
 ## 7. La console F8 et les outils de dev (63 %)

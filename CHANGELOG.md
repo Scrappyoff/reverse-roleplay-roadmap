@@ -1,6 +1,13 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Un vrai écran de chargement, plus simple et plus rapide.**
+  - La préparation graphique est lue directement dans le moteur : « 54 851 / 111 984 pipelines · reste moins d'une minute », puis les ressources du serveur une par une. Plus de barre qui fait semblant.
+  - Un design minimaliste : un petit bloc en bas (étape, barre fine, pourcentage, 5 points) sur les images du serveur en plein écran et en pleine qualité. Le logo violet, les astuces et le bouton des touches sont partis.
+  - L'écran « Sélecteur de profil » restait bloqué sous l'écran de chargement : les appuis du mod (Maj, et X de la manette) passent maintenant. 🔧 À confirmer sur un nouveau lancement.
+- ✅ **Le serveur RP sur le Vodka officiel 0.8.1**, le même que le solo (avant, une vieille copie basée sur 0.7.6). Les compteurs de pipelines y sont retrouvés par leur code. Lancement complet testé : 100 s au lieu de 216 s.
+- ✅ **Le launcher s'appelle « Reverse ».** Le mode « Serveur RP » garde son nom.
+- ⏳ **Ajouté à la roadmap** : un pure mode comme FiveM contre les mods et les tricheurs, et un bouton « Télécharger » dans la page Système du launcher pour chaque composant manquant ou pas à jour.
 - ✅ **Carte nettoyée : plus de Street Food ni d'arrêts de bus.** Ces points venaient de la liste de la carte du mode histoire, et le jeu les recréait toutes les 10 secondes. Ils sont maintenant envoyés hors de la carte dès qu'ils apparaissent : la carte reste libre pour les blips du serveur. Testé en jeu, ils ont disparu de la carte et de la légende.
 - ✅ **Les blips des scripts sur la carte, en couleur, et ton pseudo sur ta flèche.** Les scripts posent des points sur la carte comme sur FiveM (`AddBlipForCoord`, nom, `SetBlipColour`, `RemoveBlip`) ; le jeu les effaçait tout seul, maintenant ils restent. La flèche du joueur porte son pseudo au lieu de « Lucia ». On a aussi lu toute la table des blips du jeu : 1 101 types (magasins, arrêts de bus, garages, activités, braquages…), 256 icônes et leurs couleurs. Testé : `/oxblip blue` puis `/oxblip green`, les deux points apparaissent côte à côte avec leur nom.
   ![Un point bleu et un point vert à côté de la flèche du joueur](site/captures/blips-couleurs.jpg)
