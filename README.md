@@ -112,7 +112,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ⏳ Les touches de l'émulateur coupées en ligne (seuls le serveur et ses ressources décident des touches).
 - 🔧 Les réglages de développement du mod ignorés en ligne : seul le launcher peut en poser, sauf si le serveur autorise les tests (`setr rrp_tests true`). Fait ; reste à essayer un faux réglage pour le prouver.
 
-## 6. La connexion et le chargement, comme FiveM (71 %)
+## 6. La connexion et le chargement, comme FiveM (79 %)
 <!-- poids 4 -->
 - ✅ Chaque étape du chargement affichée dans F8.
 - ✅ Les messages du serveur pendant la connexion (attente, refus).
@@ -126,7 +126,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ On peut cliquer sur l'écran de chargement (touches, musique), et le jeu derrière ne reçoit rien pendant ce temps.
 - ✅ La vraie préparation graphique sur l'écran de chargement : le nombre de pipelines faits et restants, lu directement dans le moteur (aussi dans le Vodka officiel 0.8.1, retrouvé par son code), avec le temps restant ; les ressources du serveur une par une.
 - ✅ Un écran de chargement minimaliste : un petit bloc en bas (étape, barre fine, pourcentage, 5 points) et les images du serveur en plein écran, en pleine qualité.
-- 🔧 L'écran « Sélecteur de profil » passé tout seul même sous l'écran de chargement (Maj et X de la manette) : il restait bloqué dessous ; à vérifier au prochain lancement.
+- ✅ L'écran « Sélecteur de profil » passé tout seul même sous l'écran de chargement (Maj et X de la manette), sans toucher au clavier : vérifié sur le Vodka officiel 0.8.1.
 - ⏳ Suivre chaque fichier chargé par le jeu (le « Loading game xx % » de FiveM).
 
 ## 7. La console F8 et les outils de dev (63 %)
