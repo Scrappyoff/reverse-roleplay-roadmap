@@ -14,11 +14,13 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
 ---
 
-## 1. Un lancement propre, un monde vierge (67 %)
+## 1. Un lancement propre, un monde vierge (65 %)
 <!-- poids 4 -->
 - ✅ Le launcher règle le jeu tout seul (image nette, chargement rapide).
 - ✅ JOUER prépare les shaders puis lance le jeu.
-- ✅ Le serveur RP tourne sur le Vodka officiel 0.8.1, le même que le solo (avant : notre vieille copie basée sur 0.7.6). Chargement complet en 100 s au lieu de 216 s.
+- ✅ Le moteur du jeu est Tequila (solo testé en jeu), livré avec le launcher : plus de téléchargement de Vodka, le launcher n'affiche plus que la version livrée.
+- ✅ Le launcher en 4 pages : Jouer, Réglages, Mon PC, Journaux. Mon PC réunit les mises à jour, les composants et la config du PC ; la page Jouer montre si tout est prêt, trois profils en un clic et la dernière partie (durée, saccades). Vérifié à l'écran.
+- 🔧 Mon PC repère les composants qui manquent (Visual C++ de Microsoft, planification GPU…) et les installe en un clic ; la détection est testée, l'installation de Visual C++ pas encore.
 - ✅ Le launcher s'appelle juste « Reverse » (le mode « Serveur RP » garde son nom).
 - ⏳ Dans la page Système du launcher, un bouton « Télécharger » sur chaque composant manquant ou pas à jour (Vodka, DLSS, FSR, Streamline, DLSS 5…) et sur la mise à jour du launcher : un clic, et il se télécharge et s'installe tout seul, avec sa barre de progression.
 - ✅ Les scripts de l'histoire sont refusés au lancement (missions, contacts, boutiques, activités, événements de rue).
