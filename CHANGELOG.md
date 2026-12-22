@@ -1,6 +1,11 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Reverse AC : une vraie fenêtre quand on est écarté du serveur.** Le jeu se ferme tout de suite et une fenêtre « Reverse AC » explique pourquoi : une pastille « Accès refusé », le titre, la raison dans son bloc, un bouton pour copier la raison et un bouton « Fermer ». Elle reprend le style du launcher (animations d'entrée, logo rond Reverse AC). Essayée en vraie partie.
+  ![La fenêtre Reverse AC après une expulsion](site/captures/reverse-ac-expulse.jpg)
+  *La fenêtre Reverse AC (raison d'exemple).*
+- ✅ **L'anti-triche vérifie aussi la liste des ressources du serveur.** Le jeu envoie l'empreinte de la liste reçue et de chaque fichier du cache ; si l'un d'eux est modifié, le joueur est écarté. Un joueur honnête reste accepté (essayé en vraie partie). Les fichiers de rattrapage laissés par une mise à jour (`.old`, `.new`, `.bak`) partent en quarantaine.
+- ✅ **La miniature de la barre des tâches montre notre écran de chargement.** En survolant le bouton du jeu pendant le chargement, on voit le visuel Reverse (et plus l'image de chargement de GTA) ; ensuite la vue en direct revient. C'est une image fixe : la barre n'y avance pas.
 - ✅ **Un nouveau launcher, plus clair et animé.** Quatre pages au lieu de cinq : Jouer, Réglages, Mon PC, Journaux. Mon PC réunit les mises à jour, les composants et la config du PC (planification GPU, mémoire, disque, Visual C++). Sur la page Jouer, une pastille dit si tout est prêt, trois profils (Fluide, Équilibré, Qualité) règlent le jeu en un clic, et une ligne résume la dernière partie : durée, saccades de 100 ms ou plus, la pire. Le cadre du menu glisse d'une page à l'autre, les lignes apparaissent l'une après l'autre, les notifications ne cachent plus le bouton JOUER, la barre de défilement est fine, les textes et boutons sont alignés.
   ![La page Mon PC : composants, options et un bouton « Tout revérifier »](site/captures/launcher-mon-pc-composants.jpg)
   *Mon PC : les composants du launcher, du mod et du moteur au même endroit.*
