@@ -1,6 +1,10 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Un dossier d'installation propre et protégé.** Après l'installation, on ne voit plus que le launcher : le moteur, le mod et les fichiers du serveur sont cachés. Le Setup les « scelle » (empreinte de chaque fichier, signée) : au clic sur JOUER et avant chaque mise à jour, le launcher vérifie que rien n'a été modifié, ajouté ou supprimé. Sinon il refuse de lancer et dit quel fichier pose problème. Il ne télécharge plus rien pour remplacer un moteur supprimé.
+- ✅ **Le dossier du jeu est vérifié sur le serveur RP.** Le launcher garde une référence signée des fichiers qui peuvent changer le comportement du jeu (exécutable, DLL, scripts) et des dossiers à la racine. Un fichier modifié ou ajouté, ou un dossier comme `scripts` ou `mods`, bloque le lancement. Après une vraie mise à jour du jeu, la référence se renouvelle seule si chaque fichier changé a une signature Windows valide. Le solo reste libre.
+- ✅ **Premier lancement d'un nouvel utilisateur testé de bout en bout.** Installation sur un profil vierge, assistant, préparation, connexion au serveur : le joueur reste accepté par l'anti-triche. Corrigés au passage : le moteur livré s'installe sans rien télécharger du projet Vodka, le script des composants (DLSS, Direct3D 12, FSR) ne plantait plus, un texte de l'assistant était coupé, et plusieurs textes parlaient encore de téléchargement.
+- ✅ **L'image du jeu chargée par le moteur ne fait plus expulser les joueurs honnêtes.** Son nom change à chaque version du jeu ou du moteur ; la liste blanche du serveur ne l'épingle plus par son nom (le dossier du jeu est vérifié à part).
 - ✅ **Reverse AC : une vraie fenêtre quand on est écarté du serveur.** Le jeu se ferme tout de suite et une fenêtre « Reverse AC » explique pourquoi : une pastille « Accès refusé », le titre, la raison dans son bloc, un bouton pour copier la raison et un bouton « Fermer ». Elle reprend le style du launcher (animations d'entrée, logo rond Reverse AC). Essayée en vraie partie.
   ![La fenêtre Reverse AC après une expulsion](site/captures/reverse-ac-expulse.jpg)
   *La fenêtre Reverse AC (raison d'exemple).*
