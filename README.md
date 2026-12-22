@@ -14,7 +14,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
 ---
 
-## 1. Un lancement propre, un monde vierge (62 %)
+## 1. Un lancement propre, un monde vierge (67 %)
 <!-- poids 4 -->
 - ✅ Le launcher règle le jeu tout seul (image nette, chargement rapide).
 - ✅ JOUER prépare les shaders puis lance le jeu.
@@ -25,7 +25,8 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - 🔧 Dans la page Mon PC du launcher, un bouton « Télécharger » sur chaque composant (Direct3D 12, DLSS, FSR, Streamline…) et « Tout télécharger » pour ce qui manque ; les boutons s'affichent, le téléchargement d'un composant absent reste à essayer. Reste aussi la mise à jour du launcher.
 - ✅ « Tout revérifier » ne fige plus le launcher : les vérifications de Windows tournent en arrière-plan.
 - 🔧 La mémoire virtuelle de Windows se règle toute seule (16–32 Go, accord administrateur, redémarrage) quand elle est trop petite ; pas encore appliquée pour de vrai.
-- 🔧 Mode pur du serveur RP : un anti-triche maison vérifie les fichiers du jeu à l'entrée et refuse les mods ; écrit et testé en code, pas encore essayé avec une vraie connexion.
+- ✅ Mode pur du serveur RP : un anti-triche maison vérifie les fichiers du jeu et l'état du PC (Secure Boot…) à l'entrée, rapport signé ; essayé en vraie partie : un fichier inconnu est refusé et le jeu se ferme.
+- ✅ Serveur hors ligne : le launcher le dit avant de lancer le jeu.
 - ✅ Les scripts de l'histoire sont refusés au lancement (missions, contacts, boutiques, activités, événements de rue).
 - ✅ L'argent de l'histoire est retiré : 0 $ au départ.
 - ✅ Plus de sauvegarde automatique en RP.
