@@ -14,7 +14,7 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 
 ---
 
-## 1. Un lancement propre, un monde vierge (65 %)
+## 1. Un lancement propre, un monde vierge (64 %)
 <!-- poids 4 -->
 - ✅ Le launcher règle le jeu tout seul (image nette, chargement rapide).
 - ✅ JOUER prépare les shaders puis lance le jeu.
@@ -22,7 +22,9 @@ Légende : ✅ fait et testé · 🔧 en cours · ⏳ à faire
 - ✅ Le launcher en 4 pages : Jouer, Réglages, Mon PC, Journaux. Mon PC réunit les mises à jour, les composants et la config du PC ; la page Jouer montre si tout est prêt, trois profils en un clic et la dernière partie (durée, saccades). Vérifié à l'écran.
 - 🔧 Mon PC repère les composants qui manquent (Visual C++ de Microsoft, planification GPU…) et les installe en un clic ; la détection est testée, l'installation de Visual C++ pas encore.
 - ✅ Le launcher s'appelle juste « Reverse » (le mode « Serveur RP » garde son nom).
-- ⏳ Dans la page Système du launcher, un bouton « Télécharger » sur chaque composant manquant ou pas à jour (Vodka, DLSS, FSR, Streamline, DLSS 5…) et sur la mise à jour du launcher : un clic, et il se télécharge et s'installe tout seul, avec sa barre de progression.
+- 🔧 Dans la page Mon PC du launcher, un bouton « Télécharger » sur chaque composant (Direct3D 12, DLSS, FSR, Streamline…) et « Tout télécharger » pour ce qui manque ; les boutons s'affichent, le téléchargement d'un composant absent reste à essayer. Reste aussi la mise à jour du launcher.
+- ✅ « Tout revérifier » ne fige plus le launcher : les vérifications de Windows tournent en arrière-plan.
+- 🔧 La mémoire virtuelle de Windows se règle toute seule (16–32 Go, accord administrateur, redémarrage) quand elle est trop petite ; pas encore appliquée pour de vrai.
 - ✅ Les scripts de l'histoire sont refusés au lancement (missions, contacts, boutiques, activités, événements de rue).
 - ✅ L'argent de l'histoire est retiré : 0 $ au départ.
 - ✅ Plus de sauvegarde automatique en RP.

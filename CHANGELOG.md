@@ -2,6 +2,13 @@
 
 ## 18/12/2026 (nuit)
 - ✅ **Un nouveau launcher, plus clair et animé.** Quatre pages au lieu de cinq : Jouer, Réglages, Mon PC, Journaux. Mon PC réunit les mises à jour, les composants et la config du PC (planification GPU, mémoire, disque, Visual C++). Sur la page Jouer, une pastille dit si tout est prêt, trois profils (Fluide, Équilibré, Qualité) règlent le jeu en un clic, et une ligne résume la dernière partie : durée, saccades de 100 ms ou plus, la pire. Le cadre du menu glisse d'une page à l'autre, les lignes apparaissent l'une après l'autre, les notifications ne cachent plus le bouton JOUER, la barre de défilement est fine, les textes et boutons sont alignés.
+  ![La page Mon PC : composants, options et un bouton « Tout revérifier »](site/captures/launcher-mon-pc-composants.jpg)
+  *Mon PC : les composants du launcher, du mod et du moteur au même endroit.*
+  ![La config du PC : planification GPU, Visual C++, pilote NVIDIA, mémoire, disque](site/captures/launcher-mon-pc-config.jpg)
+  *La config du PC, vérifiée sans que la fenêtre se fige.*
+- ✅ **« Tout revérifier » ne fige plus le launcher.** Les vérifications de Windows (registre, pilote, mémoire, composants) se font en arrière-plan ; la page montre des emplacements le temps qu'elles finissent.
+- 🔧 **Un bouton « Télécharger » pour chaque composant** (Direct3D 12, SDL3, DLSS, Streamline, FSR, MFG Unlocker, Ray Reconstruction, DLSS INT8) et « Tout télécharger » pour ce qui manque : le script vérifie l'empreinte et la signature de chaque fichier. Les boutons « Réinstaller » s'affichent ; le téléchargement d'un composant absent reste à essayer. Le moteur livré prépare aussi ses composants tout seul au premier lancement, sans passer par Vodka.
+- 🔧 **La mémoire virtuelle se règle toute seule.** Si le fichier d'échange de Windows est trop petit, un bouton le règle à 16–32 Go (accord administrateur, puis redémarrage), à condition d'avoir 50 Go libres. Sur ce PC il est déjà à 32 Go : le réglage n'a pas encore été appliqué pour de vrai.
 - ✅ **Tequila remplace Vodka, sans téléchargement.** Le moteur est livré avec le launcher (solo testé en jeu) : au démarrage, plus de téléchargement de Vodka ni de préparation des shaders par un autre moteur ; le launcher le dit dans son journal. Les restes de Vodka (choix de version, mise à jour du moteur) disparaissent des pages.
 - 🔧 **Installer ce qui manque.** Mon PC détecte Visual C++ (Microsoft) et propose de l'installer en un clic, avec l'accord de l'administrateur de Windows. La détection est testée ; l'installation n'a pas encore été essayée.
 - ⏳ **Les saccades en voiture à grande vitesse** : réglage automatique des threads de dessin appliqué, à retester en roulant vite.
