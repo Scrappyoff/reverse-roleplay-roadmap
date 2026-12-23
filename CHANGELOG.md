@@ -1,6 +1,8 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Launcher 3.1.2 : plus aucun nom de moteur à l'écran.** La barre latérale, la pastille de l'accueil, la ligne du bas, les étapes de préparation, les réglages et les messages parlent du « moteur », sans nom ni numéro de version. Les 142 tests du launcher passent.
+- ✅ **Nouveau choix de test dans Paramètres › Avancé : « Aucun mod chargé (test) ».** Il sert à mesurer si les mods ralentissent le jeu. Par défaut rien ne change ; les textes des réglages « Pipelines gardés en RAM » et « Optimisations du processeur avec les mods » disent maintenant ce que nos mesures ont montré.
 - ✅ **Le cache des ressources du serveur est chiffré.** Chaque fichier reçu du serveur est stocké chiffré (ChaCha20-Poly1305), avec une clé protégée par ton compte Windows. Le jeu le lit directement en mémoire ; un fichier modifié à la main est refusé et retéléchargé. Les anciens caches se chiffrent tout seuls, une seule fois, avec une progression affichée. Testé sur 2 211 fichiers.
 - ✅ **Les réglages et l'état du launcher sont chiffrés** avec ton compte Windows : on ne peut plus les lire ni les copier d'une machine à l'autre.
 - ✅ **Mise à jour automatique du launcher testée de bout en bout (3.0.9 vers 3.1.1).** Les joueurs de l'édition Solo n'ont rien à réinstaller : le launcher vérifie la signature de l'admin, se remplace et redémarre.
