@@ -1,6 +1,9 @@
 # Nouveautés
 
 ## 18/12/2026 (nuit)
+- ✅ **Launcher 3.1.2 : choix du moteur sur la page Jouer.** Deux pastilles « Tequila » et « Vodka » à côté des profils : Vodka reprend la version de ton app Vodka officielle et la suit quand elle se met à jour. Le choix se change jeu fermé et s'applique au JOUER suivant.
+- ✅ **Un bouton « Par défaut » sur chaque réglage modifié.** Dès qu'une valeur diffère de celle par défaut, une petite flèche circulaire apparaît à gauche et la remet en un clic (essayé sur le cache DirectStorage).
+- ✅ **De vraies icônes et des boutons retravaillés.** Les icônes viennent de la bibliothèque Phosphor Icons (licence MIT) à la place de dessins à la main ; les cartes Discord et « Me soutenir » ont un dégradé, une pastille d'icône et une flèche qui glisse au survol. Le bouton de soutien ouvre la page Buy Me a Coffee.
 - ✅ **Launcher 3.1.2 : plus aucun nom de moteur à l'écran.** La barre latérale, la pastille de l'accueil, la ligne du bas, les étapes de préparation, les réglages et les messages parlent du « moteur », sans nom ni numéro de version. Les 142 tests du launcher passent.
 - ✅ **Nouveau choix de test dans Paramètres › Avancé : « Aucun mod chargé (test) ».** Il sert à mesurer si les mods ralentissent le jeu. Par défaut rien ne change ; les textes des réglages « Pipelines gardés en RAM » et « Optimisations du processeur avec les mods » disent maintenant ce que nos mesures ont montré.
 - ✅ **Le cache des ressources du serveur est chiffré.** Chaque fichier reçu du serveur est stocké chiffré (ChaCha20-Poly1305), avec une clé protégée par ton compte Windows. Le jeu le lit directement en mémoire ; un fichier modifié à la main est refusé et retéléchargé. Les anciens caches se chiffrent tout seuls, une seule fois, avec une progression affichée. Testé sur 2 211 fichiers.
